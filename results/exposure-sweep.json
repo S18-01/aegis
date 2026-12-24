@@ -1,0 +1,5594 @@
+{
+  "rows": [
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "aliases": [
+        "CVE-2019-20477"
+      ],
+      "summary": "Deserialization of Untrusted Data in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.1",
+      "built": "5.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.1",
+      "built": "5.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.1",
+      "built": "5.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-2c2j-9gv5-cj73",
+      "aliases": [
+        "CVE-2025-54121"
+      ],
+      "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.47.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-82w8-qh3p-5jfq",
+      "aliases": [
+        "CVE-2026-54283"
+      ],
+      "summary": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+      "severity": "HIGH",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-86qp-5c8j-p5mr",
+      "aliases": [
+        "CVE-2026-48710"
+      ],
+      "summary": "Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.0.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-f96h-pmfr-66vw",
+      "aliases": [
+        "CVE-2024-47874"
+      ],
+      "summary": "Starlette Denial of service (DoS) via multipart/form-data",
+      "severity": "HIGH",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.40.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-jp82-jpqv-5vv3",
+      "aliases": [
+        "CVE-2026-54282"
+      ],
+      "summary": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
+      "severity": "LOW",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.3.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-wqp7-x3pw-xc5r",
+      "aliases": [
+        "CVE-2026-48818"
+      ],
+      "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+      "severity": "HIGH",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.1.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-x746-7m8f-x49c",
+      "aliases": [
+        "CVE-2026-48817"
+      ],
+      "summary": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.1.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-billing"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205"
+      ],
+      "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+      "severity": "LOW",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205"
+      ],
+      "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways",
+      "severity": "LOW",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516"
+      ],
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201"
+      ],
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326"
+      ],
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "in the build; the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-3pjw-73gf-8qr5",
+      "aliases": [
+        "CVE-2026-59888"
+      ],
+      "summary": "jackson-databind: @JsonIgnore on a Record property is bypassed with a PropertyNamingStrategy",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-53cv-4frm-9p27",
+      "aliases": [
+        "CVE-2026-47889"
+      ],
+      "summary": "Spring Framework Jetty reactive adapter drops the SameSite response-cookie attribute",
+      "severity": "HIGH",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": null,
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-549f-4rpc-3rw9",
+      "aliases": [
+        "CVE-2026-59281"
+      ],
+      "summary": "Spring Framework Cross-site Scripting via EscapedErrors",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "7.0.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols (version 6.2.1 could not be compared)"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5gvw-p9qm-jgwh",
+      "aliases": [
+        "CVE-2026-59889"
+      ],
+      "summary": "jackson-databind: @JsonView bypassed for @JsonUnwrapped container properties on deserialization",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5jmj-h7xm-6q6v",
+      "aliases": [
+        "CVE-2026-54515"
+      ],
+      "summary": "jackson-databind has case-insensitive deserialization bypasses per-property @JsonIgnoreProperties",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-6r3c-xf4w-jxjm",
+      "aliases": [
+        "CVE-2025-41234"
+      ],
+      "summary": "Spring Framework vulnerable to a reflected file download (RFD)",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "6.2.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-7m2p-62gw-p8qq",
+      "aliases": [
+        "CVE-2026-41854"
+      ],
+      "summary": "Spring Framework Server-Side Request Forgery via UriComponentsBuilder",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "6.2.19",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-ccgv-vj62-xf9h",
+      "aliases": [
+        "CVE-2024-22243"
+      ],
+      "summary": "Spring Web vulnerable to Open Redirect or Server Side Request Forgery",
+      "severity": "HIGH",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": null,
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cxp5-3px4-pw24",
+      "aliases": [
+        "CVE-2026-91777"
+      ],
+      "summary": "jackson-databind quadratic forward-reference completion ",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.11",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-g6hf-f9cq-q7w7",
+      "aliases": [
+        "CVE-2013-6429"
+      ],
+      "summary": "Cross-Site Request Forgery in Spring Framework",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.2.5.RELEASE",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-gx83-3vf8-gh7j",
+      "aliases": [
+        "CVE-2026-83557"
+      ],
+      "summary": "jackson-databind: Comparable missing from DefaultBaseTypeLimitingValidator's unsafe base types (incomplete PolymorphicTypeValidator denylist)",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-hgj6-7826-r7m5",
+      "aliases": [
+        "CVE-2026-54514"
+      ],
+      "summary": "jackson-databind: InetSocketAddress deserialization triggers eager DNS resolution (SSRF)",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-j3rv-43j4-c7qm",
+      "aliases": [
+        "CVE-2026-54512"
+      ],
+      "summary": "jackson-databind has a PolymorphicTypeValidator bypass via generic type parameters that allows arbitrary class instantiation",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-mhm7-754m-9p8w",
+      "aliases": [],
+      "summary": "jackson-databind: `@JsonView` bypass for creator properties with `@JsonTypeInfo(include=As.EXTERNAL_PROPERTY)`",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-q4xh-88c3-wmh7",
+      "aliases": [
+        "CVE-2026-68497"
+      ],
+      "summary": "jackson-databind: Duration XMLGregorianCalendar Unbounded Number Parse DoS",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rmj7-2vxq-3g9f",
+      "aliases": [
+        "CVE-2026-54513"
+      ],
+      "summary": "jackson-databind has an array subtype allowlist bypass in BasicPolymorphicTypeValidator (allowIfSubTypeIsArray)",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-vvgp-rfg2-7rr6",
+      "aliases": [
+        "CVE-2026-77310"
+      ],
+      "summary": "jackson-databind: Incomplete fix for CVE-2026-54514: eager DNS resolution (SSRF) still present in InetAddress deserialization",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-wjgm-6hv5-3cvf",
+      "aliases": [
+        "CVE-2026-19032"
+      ],
+      "summary": "jackson-databind: Path Deserialization Missing Scheme Allowlist for FileSystemProvider Resolution",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-wv8q-qhhj-9h54",
+      "aliases": [
+        "CVE-2026-91776"
+      ],
+      "summary": "jackson-databind retains every unknown raw type ID ",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.18.11",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-xjrf-8x4f-43h4",
+      "aliases": [
+        "CVE-2013-6430"
+      ],
+      "summary": "Improper Neutralization of Input During Web Page Generation in Spring Framework",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.2.2.RELEASE",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "the advisory names no vulnerable symbols"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.32.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.32.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645"
+      ],
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.33.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516"
+      ],
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "3.1.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 3.1.2, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201"
+      ],
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 3.1.2, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "3.1.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 3.1.2, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "3.1.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 3.1.2, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326"
+      ],
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 3.1.2, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.32.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.32.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645"
+      ],
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.33.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists 2.31.0, but it is never imported in the source and never loaded by the build (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-2wp2-chmh-r934",
+      "aliases": [
+        "CVE-2018-17142"
+      ],
+      "summary": "golang.org/x/net/html NULL Pointer Dereference vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20180925071336-cf3bd585ca2a",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-39qc-96h7-956f",
+      "aliases": [
+        "CVE-2019-9514"
+      ],
+      "summary": "golang.org/x/net/http vulnerable to a reset flood",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20190813141303-74dc4d7220e7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-4r78-hx75-jjj2",
+      "aliases": [
+        "CVE-2018-17847"
+      ],
+      "summary": "golang.org/x/net/html has Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20190125002852-4b62a64f59f7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-5cv4-jp36-h3mw",
+      "aliases": [
+        "CVE-2026-25680"
+      ],
+      "summary": "Go Net HTML parser is vulnerable to denial of service",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.55.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-5p4h-3377-7w67",
+      "aliases": [
+        "CVE-2018-17075"
+      ],
+      "summary": "golang.org/x/net/html NULL Pointer Dereference vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20180816102801-aaf60122140d",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-69cg-p879-7622",
+      "aliases": [
+        "CVE-2022-27664"
+      ],
+      "summary": "golang.org/x/net/http2 Denial of Service vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20220906165146-f3363e06e74c",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-83g2-8m93-v3w7",
+      "aliases": [
+        "CVE-2021-33194"
+      ],
+      "summary": "golang.org/x/net/html Infinite Loop vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20210520170846-37e1c6afe023",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-fcf9-6fv2-fc5v",
+      "aliases": [
+        "CVE-2018-17143"
+      ],
+      "summary": "golang.org/x/net/html has Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20180921000356-2f5d2388922f",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-fxg5-wq6x-vr4w",
+      "aliases": [
+        "CVE-2022-41721"
+      ],
+      "summary": "golang.org/x/net/http2/h2c vulnerable to request smuggling attack",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.1.1-0.20221104162952-702349b0e862",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-h86h-8ppg-mxmh",
+      "aliases": [
+        "CVE-2021-31525"
+      ],
+      "summary": "golang.org/x/net/http/httpguts vulnerable to Uncontrolled Recursion",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20210428140749-89ef3d95e781",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-hgr8-6h9x-f7q9",
+      "aliases": [
+        "CVE-2019-9512"
+      ],
+      "summary": "golang.org/x/net/http vulnerable to ping floods",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20190813141303-74dc4d7220e7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-mv93-wvcp-7m7r",
+      "aliases": [
+        "CVE-2018-17848"
+      ],
+      "summary": "golang.org/x/net/html Improper Validation of Array Index vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20190125002852-4b62a64f59f7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-qxp5-gwg8-xv66",
+      "aliases": [
+        "CVE-2025-22870"
+      ],
+      "summary": "HTTP Proxy bypass using IPv6 Zone IDs in golang.org/x/net",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.36.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-vfw5-hrgq-h5wf",
+      "aliases": [
+        "CVE-2018-17846"
+      ],
+      "summary": "x/net/html Vulnerable to DoS During HTML Parsing",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.0.0-20190125091013-d26f9f9a57f3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-vvgc-356p-c3xw",
+      "aliases": [
+        "CVE-2025-22872"
+      ],
+      "summary": "golang.org/x/net vulnerable to Cross-site Scripting",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.38.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "declared-only",
+      "why": "SBOM lists v0.33.0, but it is not linked into the binary (VEX: component_not_present)"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-652x-xj99-gmcc",
+      "aliases": [
+        "CVE-2014-1830"
+      ],
+      "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.3.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-cfj3-7x9c-4p3h",
+      "aliases": [
+        "CVE-2014-1829"
+      ],
+      "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.3.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681"
+      ],
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.31.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-pg2w-x9wp-vw92",
+      "aliases": [
+        "CVE-2015-2296"
+      ],
+      "summary": "Python Requests Session Fixation",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.6.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-rprw-h62v-c2w7",
+      "aliases": [
+        "CVE-2017-18342"
+      ],
+      "summary": "PyYAML insecurely deserializes YAML strings leading to arbitrary code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.1",
+      "built": "5.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.1 is outside the affected range"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "GHSA-x84v-xcm2-53pg",
+      "aliases": [
+        "CVE-2018-18074"
+      ],
+      "summary": "Insufficiently Protected Credentials in Requests",
+      "severity": "HIGH",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.20.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "aliases": [
+        "CVE-2019-20477"
+      ],
+      "summary": "Deserialization of Untrusted Data in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-462w-v97r-4m45",
+      "aliases": [
+        "CVE-2019-10906"
+      ],
+      "summary": "Jinja2 sandbox escape via string formatting",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-8r7q-cvjq-x353",
+      "aliases": [
+        "CVE-2014-1402"
+      ],
+      "summary": "Incorrect Privilege Assignment in Jinja2",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-fqh9-2qgg-h84h",
+      "aliases": [
+        "CVE-2014-0012"
+      ],
+      "summary": "Insecure Temporary File in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-g3rq-g295-4j3m",
+      "aliases": [
+        "CVE-2020-28493"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.11.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-hj2j-77xm-mc5v",
+      "aliases": [
+        "CVE-2016-10745"
+      ],
+      "summary": "Jinja2 sandbox escape vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.8.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "GHSA-rprw-h62v-c2w7",
+      "aliases": [
+        "CVE-2017-18342"
+      ],
+      "summary": "PyYAML insecurely deserializes YAML strings leading to arbitrary code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "aliases": [
+        "CVE-2019-20477"
+      ],
+      "summary": "Deserialization of Untrusted Data in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "6.0.1",
+      "built": "6.0.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.0.1 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-3w57-8xmc-8v26",
+      "aliases": [
+        "CVE-2026-63349"
+      ],
+      "summary": "AnyIO run_process/open_process ignores extra_groups and can retain parent supplementary groups",
+      "severity": "HIGH",
+      "package": "pkg:pypi/anyio",
+      "declared": null,
+      "built": "4.16.0",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "4.14.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "4.16.0 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-5jqp-qgf6-3pvh",
+      "aliases": [
+        "CVE-2021-29510"
+      ],
+      "summary": "Use of \"infinity\" as an input to datetime and date fields causes infinite loop in pydantic",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/pydantic",
+      "declared": null,
+      "built": "2.14.4",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "1.6.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.14.4 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-5p39-cfhj-2xmp",
+      "aliases": [
+        "CVE-2026-64847"
+      ],
+      "summary": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/anyio",
+      "declared": null,
+      "built": "4.16.0",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "4.14.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "4.16.0 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "6.0.1",
+      "built": "6.0.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.0.1 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-74m5-2c7w-9w3x",
+      "aliases": [
+        "CVE-2023-30798"
+      ],
+      "summary": "MultipartParser denial of service with too many fields or files",
+      "severity": "HIGH",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.25.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "0.36.3 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-7f5h-v6xp-fcq8",
+      "aliases": [
+        "CVE-2025-62727"
+      ],
+      "summary": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``",
+      "severity": "HIGH",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.49.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "0.36.3 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-82r6-8w77-94w6",
+      "aliases": [
+        "CVE-2026-63374"
+      ],
+      "summary": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/anyio",
+      "declared": null,
+      "built": "4.16.0",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "4.14.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "4.16.0 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-8h2j-cgx8-6xv7",
+      "aliases": [
+        "CVE-2021-32677"
+      ],
+      "summary": "Cross-Site Request Forgery (CSRF) in FastAPI",
+      "severity": "HIGH",
+      "package": "pkg:pypi/fastapi",
+      "declared": "0.110.0",
+      "built": "0.110.0",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.65.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "0.110.0 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "6.0.1",
+      "built": "6.0.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.0.1 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-mr82-8j83-vxmv",
+      "aliases": [
+        "CVE-2024-3772"
+      ],
+      "summary": "Pydantic regular expression denial of service",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/pydantic",
+      "declared": null,
+      "built": "2.14.4",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "2.4.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.14.4 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-rprw-h62v-c2w7",
+      "aliases": [
+        "CVE-2017-18342"
+      ],
+      "summary": "PyYAML insecurely deserializes YAML strings leading to arbitrary code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "6.0.1",
+      "built": "6.0.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.0.1 is outside the affected range"
+    },
+    {
+      "service": "search-api",
+      "advisory": "GHSA-v5gw-mw7f-84px",
+      "aliases": [
+        "CVE-2023-29159"
+      ],
+      "summary": "Starlette has Path Traversal vulnerability in StaticFiles",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/starlette",
+      "declared": null,
+      "built": "0.36.3",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "0.27.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "0.36.3 is outside the affected range"
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "aliases": [
+        "CVE-2019-20477"
+      ],
+      "summary": "Deserialization of Untrusted Data in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-billing"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-billing"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "GHSA-rprw-h62v-c2w7",
+      "aliases": [
+        "CVE-2017-18342"
+      ],
+      "summary": "PyYAML insecurely deserializes YAML strings leading to arbitrary code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-billing"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199"
+      ],
+      "summary": " Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069"
+      ],
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-3p3h-qghp-hvh2",
+      "aliases": [
+        "CVE-2020-28724"
+      ],
+      "summary": "Open Redirect in werkzeug",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.11.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-462w-v97r-4m45",
+      "aliases": [
+        "CVE-2019-10906"
+      ],
+      "summary": "Jinja2 sandbox escape via string formatting",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-4grg-w6v8-c28g",
+      "aliases": [
+        "CVE-2025-47278"
+      ],
+      "summary": "Flask uses fallback key instead of current signing key",
+      "severity": "LOW",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-562c-5r94-xh97",
+      "aliases": [
+        "CVE-2018-1000656"
+      ],
+      "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.12.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-5wv5-4vpf-pj6m",
+      "aliases": [
+        "CVE-2019-1010083"
+      ],
+      "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "1.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-652x-xj99-gmcc",
+      "aliases": [
+        "CVE-2014-1830"
+      ],
+      "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.3.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860"
+      ],
+      "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-8r7q-cvjq-x353",
+      "aliases": [
+        "CVE-2014-1402"
+      ],
+      "summary": "Incorrect Privilege Assignment in Jinja2",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-cfj3-7x9c-4p3h",
+      "aliases": [
+        "CVE-2014-1829"
+      ],
+      "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.3.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516"
+      ],
+      "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-f9vj-2wh5-fj8j",
+      "aliases": [
+        "CVE-2024-49766"
+      ],
+      "summary": "Werkzeug safe_join not safe on Windows",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-fqh9-2qgg-h84h",
+      "aliases": [
+        "CVE-2014-0012"
+      ],
+      "summary": "Insecure Temporary File in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-g3rq-g295-4j3m",
+      "aliases": [
+        "CVE-2020-28493"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.11.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201"
+      ],
+      "summary": "Jinja has a sandbox breakout through malicious filenames",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-gq9m-qvpx-68hc",
+      "aliases": [
+        "CVE-2019-14806"
+      ],
+      "summary": "Pallets Werkzeug Insufficient Entropy",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.15.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-h2fp-xgx6-xh6f",
+      "aliases": [
+        "CVE-2016-10516"
+      ],
+      "summary": "Pallets Werkzeug cross-site scripting vulnerability",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.11.11",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-hgf8-39gv-g3f2",
+      "aliases": [
+        "CVE-2025-66221"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-hj2j-77xm-mc5v",
+      "aliases": [
+        "CVE-2016-10745"
+      ],
+      "summary": "Jinja2 sandbox escape vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.8.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-hrfv-mqp8-q5rw",
+      "aliases": [
+        "CVE-2023-46136"
+      ],
+      "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-j544-7q9p-6xp8",
+      "aliases": [
+        "CVE-2019-14322"
+      ],
+      "summary": "Pallets Werkzeug vulnerable to Path Traversal",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.15.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681"
+      ],
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.31.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-m2qf-hxjv-5gpq",
+      "aliases": [
+        "CVE-2023-30861"
+      ],
+      "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.3.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-pg2w-x9wp-vw92",
+      "aliases": [
+        "CVE-2015-2296"
+      ],
+      "summary": "Python Requests Session Fixation",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-px8h-6qxv-m22q",
+      "aliases": [
+        "CVE-2023-23934"
+      ],
+      "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+      "severity": "LOW",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.2.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326"
+      ],
+      "summary": "Jinja has a sandbox breakout through indirect reference to format method",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": null,
+      "built": "3.1.6",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.6 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-q34m-jh98-gwm2",
+      "aliases": [
+        "CVE-2024-49767"
+      ],
+      "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-x84v-xcm2-53pg",
+      "aliases": [
+        "CVE-2018-18074"
+      ],
+      "summary": "Insufficiently Protected Credentials in Requests",
+      "severity": "HIGH",
+      "package": "pkg:pypi/requests",
+      "declared": "2.31.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "never imported in the source and never loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.20.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.31.0 is outside the affected range"
+    },
+    {
+      "service": "catalog-api",
+      "advisory": "GHSA-xg9f-g7g7-2323",
+      "aliases": [
+        "CVE-2023-25577"
+      ],
+      "summary": "High resource usage when parsing multipart form data with many fields",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-catalog"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.2.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199"
+      ],
+      "summary": " Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069"
+      ],
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-3p3h-qghp-hvh2",
+      "aliases": [
+        "CVE-2020-28724"
+      ],
+      "summary": "Open Redirect in werkzeug",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.11.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "aliases": [
+        "CVE-2019-20477"
+      ],
+      "summary": "Deserialization of Untrusted Data in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-462w-v97r-4m45",
+      "aliases": [
+        "CVE-2019-10906"
+      ],
+      "summary": "Jinja2 sandbox escape via string formatting",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-4grg-w6v8-c28g",
+      "aliases": [
+        "CVE-2025-47278"
+      ],
+      "summary": "Flask uses fallback key instead of current signing key",
+      "severity": "LOW",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-562c-5r94-xh97",
+      "aliases": [
+        "CVE-2018-1000656"
+      ],
+      "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.12.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-5wv5-4vpf-pj6m",
+      "aliases": [
+        "CVE-2019-1010083"
+      ],
+      "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "1.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.3.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860"
+      ],
+      "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-8r7q-cvjq-x353",
+      "aliases": [
+        "CVE-2014-1402"
+      ],
+      "summary": "Incorrect Privilege Assignment in Jinja2",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-f9vj-2wh5-fj8j",
+      "aliases": [
+        "CVE-2024-49766"
+      ],
+      "summary": "Werkzeug safe_join not safe on Windows",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-fqh9-2qgg-h84h",
+      "aliases": [
+        "CVE-2014-0012"
+      ],
+      "summary": "Insecure Temporary File in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-g3rq-g295-4j3m",
+      "aliases": [
+        "CVE-2020-28493"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.11.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-gq9m-qvpx-68hc",
+      "aliases": [
+        "CVE-2019-14806"
+      ],
+      "summary": "Pallets Werkzeug Insufficient Entropy",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.15.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-h2fp-xgx6-xh6f",
+      "aliases": [
+        "CVE-2016-10516"
+      ],
+      "summary": "Pallets Werkzeug cross-site scripting vulnerability",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.11.11",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-hgf8-39gv-g3f2",
+      "aliases": [
+        "CVE-2025-66221"
+      ],
+      "summary": "Werkzeug safe_join() allows Windows special device names",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.1.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-hj2j-77xm-mc5v",
+      "aliases": [
+        "CVE-2016-10745"
+      ],
+      "summary": "Jinja2 sandbox escape vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:pypi/jinja2",
+      "declared": "3.1.2",
+      "built": "3.1.2",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.8.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.2 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-hrfv-mqp8-q5rw",
+      "aliases": [
+        "CVE-2023-46136"
+      ],
+      "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-j544-7q9p-6xp8",
+      "aliases": [
+        "CVE-2019-14322"
+      ],
+      "summary": "Pallets Werkzeug vulnerable to Path Traversal",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.15.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-m2qf-hxjv-5gpq",
+      "aliases": [
+        "CVE-2023-30861"
+      ],
+      "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+      "severity": "HIGH",
+      "package": "pkg:pypi/flask",
+      "declared": "2.2.5",
+      "built": "2.2.5",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.3.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.2.5 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-px8h-6qxv-m22q",
+      "aliases": [
+        "CVE-2023-23934"
+      ],
+      "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass",
+      "severity": "LOW",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.2.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-q34m-jh98-gwm2",
+      "aliases": [
+        "CVE-2024-49767"
+      ],
+      "summary": "Werkzeug possible resource exhaustion when parsing file data in forms",
+      "severity": "MODERATE",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.0.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-rprw-h62v-c2w7",
+      "aliases": [
+        "CVE-2017-18342"
+      ],
+      "summary": "PyYAML insecurely deserializes YAML strings leading to arbitrary code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "5.3.1 is outside the affected range"
+    },
+    {
+      "service": "checkout-api",
+      "advisory": "GHSA-xg9f-g7g7-2323",
+      "aliases": [
+        "CVE-2023-25577"
+      ],
+      "summary": "High resource usage when parsing multipart form data with many fields",
+      "severity": "HIGH",
+      "package": "pkg:pypi/werkzeug",
+      "declared": null,
+      "built": "3.1.9",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.2.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "3.1.9 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-27xj-rqx5-2255",
+      "aliases": [
+        "CVE-2020-11619"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-288c-cq4h-88gq",
+      "aliases": [
+        "CVE-2020-25649"
+      ],
+      "summary": "XML External Entity (XXE) Injection in Jackson Databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-2rmj-mq67-h97g",
+      "aliases": [
+        "CVE-2024-38809"
+      ],
+      "summary": "Spring Framework DoS via conditional HTTP request",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.3.38",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-2wrp-6fg6-hmc5",
+      "aliases": [
+        "CVE-2024-22262"
+      ],
+      "summary": "Spring Framework URL Parsing with Host Validation",
+      "severity": "HIGH",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.3.34",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-3wrr-7qpf-2prh",
+      "aliases": [
+        "CVE-2026-50193"
+      ],
+      "summary": "jackson-databind: Deeply nested JsonNode throws StackOverflowError for toString()",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.14.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-3x8x-79m2-3w2w",
+      "aliases": [
+        "CVE-2021-46877"
+      ],
+      "summary": "jackson-databind possible Denial of Service if using JDK serialization to serialize JsonNode",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.12.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-4gc7-5j7h-4qph",
+      "aliases": [
+        "CVE-2024-38820"
+      ],
+      "summary": "Spring Framework DataBinder Case Sensitive Match Exception",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "6.1.14",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-4gq5-ch57-c2mg",
+      "aliases": [
+        "CVE-2018-14719"
+      ],
+      "summary": "Arbitrary Code Execution in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-4w82-r329-3q67",
+      "aliases": [
+        "CVE-2020-8840"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-4wrc-f8pq-fpqp",
+      "aliases": [
+        "CVE-2016-1000027"
+      ],
+      "summary": "Pivotal Spring Framework contains unsafe Java deserialization methods",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "6.0.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-57j2-w4cx-62h2",
+      "aliases": [
+        "CVE-2020-36518"
+      ],
+      "summary": "Deeply nested json in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.13.2.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-58pp-9c76-5625",
+      "aliases": [
+        "CVE-2020-11112"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5949-rw7g-wx7w",
+      "aliases": [
+        "CVE-2021-20190"
+      ],
+      "summary": "Deserialization of untrusted data in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5hh8-q8hv-fr38",
+      "aliases": [
+        "CVE-2026-54517"
+      ],
+      "summary": "jackson-databind has @JsonView bypass for setterless creator properties",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.21.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5p34-5m6p-p58g",
+      "aliases": [
+        "CVE-2020-9546"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5r5r-6hpj-8gg9",
+      "aliases": [
+        "CVE-2020-35728"
+      ],
+      "summary": "Serialization gadget exploit in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-5ww9-j83m-q7qx",
+      "aliases": [
+        "CVE-2019-12086"
+      ],
+      "summary": "Information exposure in FasterXML jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.9",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-645p-88qh-w398",
+      "aliases": [
+        "CVE-2018-14718"
+      ],
+      "summary": "Arbitrary Code Execution in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-6fpp-rgj9-8rwc",
+      "aliases": [
+        "CVE-2019-14379"
+      ],
+      "summary": "Deserialization of untrusted data in FasterXML jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.9.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-6v7w-535j-rq5m",
+      "aliases": [
+        "CVE-2015-3192"
+      ],
+      "summary": "Pivotal Spring Framework DoS Attack with XML Input",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "3.2.14",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-6wqp-v4v6-c87c",
+      "aliases": [
+        "CVE-2018-12023"
+      ],
+      "summary": "Deserialization of Untrusted Data",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.9.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-758m-v56v-grj4",
+      "aliases": [
+        "CVE-2020-10969"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-85cw-hj65-qqv9",
+      "aliases": [
+        "CVE-2019-16335"
+      ],
+      "summary": "Polymorphic Typing issue in FasterXML jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-89qr-369f-5m5x",
+      "aliases": [
+        "CVE-2020-36182"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-8c4j-34r4-xr8g",
+      "aliases": [
+        "CVE-2020-36180"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-8w26-6f25-cm9x",
+      "aliases": [
+        "CVE-2020-36185"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-95cm-88f5-f2c7",
+      "aliases": [
+        "CVE-2020-10672"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9fxm-vc8v-hj55",
+      "aliases": [
+        "CVE-2026-54516"
+      ],
+      "summary": "jackson-databind's renamed @JsonIgnore'd setters can deserialize via private fields",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.21.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9gcm-f4x3-8jpw",
+      "aliases": [
+        "CVE-2018-11039"
+      ],
+      "summary": "Spring Framework Cross Site Tracing (XST)",
+      "severity": "MODERATE",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.0.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9gph-22xh-8x98",
+      "aliases": [
+        "CVE-2020-36179"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9m6f-7xcq-8vf8",
+      "aliases": [
+        "CVE-2020-36183"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9mxf-g3x6-wv74",
+      "aliases": [
+        "CVE-2018-14721"
+      ],
+      "summary": "Server-Side Request Forgery (SSRF) in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-9vvp-fxw6-jcxr",
+      "aliases": [
+        "CVE-2020-11113"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-c265-37vj-cwcc",
+      "aliases": [
+        "CVE-2020-14062"
+      ],
+      "summary": "Deserialization of untrusted data in Jackson Databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-c2q3-4qrh-fm48",
+      "aliases": [
+        "CVE-2020-14061"
+      ],
+      "summary": "Deserialization of untrusted data in Jackson Databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-c8hm-7hpq-7jhg",
+      "aliases": [
+        "CVE-2018-19362"
+      ],
+      "summary": "com.fasterxml.jackson.core:jackson-databind vulnerable to Deserialization of Untrusted Data",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cf6r-3wgc-h863",
+      "aliases": [
+        "CVE-2019-14892"
+      ],
+      "summary": "Polymorphic deserialization of malicious object in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.3",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cggj-fvv3-cqwv",
+      "aliases": [
+        "CVE-2018-7489"
+      ],
+      "summary": "FasterXML jackson-databind allows unauthenticated remote code execution ",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.8.11.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cjjf-94ff-43w7",
+      "aliases": [
+        "CVE-2018-12022"
+      ],
+      "summary": "jackson-databind Deserialization of Untrusted Data vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.9.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cmfg-87vq-g5g4",
+      "aliases": [
+        "CVE-2019-12814"
+      ],
+      "summary": "Deserialization of untrusted data in FasterXML jackson-databind",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.9.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-cvm9-fjm9-3572",
+      "aliases": [
+        "CVE-2020-36181"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-f3j5-rmmp-3fc5",
+      "aliases": [
+        "CVE-2019-17267"
+      ],
+      "summary": "Improper Input Validation in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-f9hv-mg5h-xcw9",
+      "aliases": [
+        "CVE-2018-19360"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind due to polymorphic deserialization",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-f9xh-2qgp-cq57",
+      "aliases": [
+        "CVE-2020-36188"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-fmmc-742q-jg75",
+      "aliases": [
+        "CVE-2019-16943"
+      ],
+      "summary": "jackson-databind polymorphic typing issue",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-fqwf-pjwf-7vqv",
+      "aliases": [
+        "CVE-2020-10673"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-gfwj-fwqj-fp3v",
+      "aliases": [
+        "CVE-2021-22118"
+      ],
+      "summary": "Improper Privilege Management in Spring Framework",
+      "severity": "HIGH",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.2.15",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-gjmw-vf9h-g25v",
+      "aliases": [
+        "CVE-2019-17531"
+      ],
+      "summary": "jackson-databind polymorphic typing issue",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-gwp4-hfv6-p7hw",
+      "aliases": [
+        "CVE-2019-14439"
+      ],
+      "summary": "Deserialization of untrusted data in FasterXML jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.9.2",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-gww7-p5w4-wrfv",
+      "aliases": [
+        "CVE-2019-20330"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-h3cw-g4mq-c5x2",
+      "aliases": [
+        "CVE-2020-24616"
+      ],
+      "summary": "Code Injection in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.6",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-h4rc-386g-6m85",
+      "aliases": [
+        "CVE-2020-11620"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-h592-38cm-4ggp",
+      "aliases": [
+        "CVE-2017-15095"
+      ],
+      "summary": "jackson-databind vulnerable to deserialization flaw leading to unauthenticated remote code execution",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.8.11",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-h822-r4r5-v8jg",
+      "aliases": [
+        "CVE-2019-14540"
+      ],
+      "summary": "Polymorphic Typing issue in FasterXML jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-hgjh-9rj2-g67j",
+      "aliases": [
+        "CVE-2024-22259"
+      ],
+      "summary": "Spring Framework URL Parsing with Host Validation Vulnerability",
+      "severity": "HIGH",
+      "package": "pkg:maven/org.springframework/spring-web",
+      "declared": "6.2.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "6.1.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.2.1 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-j823-4qch-3rgm",
+      "aliases": [
+        "CVE-2020-14060"
+      ],
+      "summary": "Deserialization of untrusted data in Jackson Databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-jjjh-jjxp-wpff",
+      "aliases": [
+        "CVE-2022-42003"
+      ],
+      "summary": "Uncontrolled Resource Consumption in Jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.12.7.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-m6x4-97wx-4q27",
+      "aliases": [
+        "CVE-2020-36184"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-mc6h-4qgp-37qh",
+      "aliases": [
+        "CVE-2020-14195"
+      ],
+      "summary": "Deserialization of untrusted data in Jackson Databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-mph4-vhrx-mv67",
+      "aliases": [
+        "CVE-2019-12384"
+      ],
+      "summary": "Deserialization of Untrusted Data in FasterXML jackson-databind",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.9.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-mx7p-6679-8g3q",
+      "aliases": [
+        "CVE-2019-16942"
+      ],
+      "summary": "Polymorphic Typing in FasterXML jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-mx9v-gmh4-mgqw",
+      "aliases": [
+        "CVE-2018-19361"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.9.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-p43x-xfjf-5jhr",
+      "aliases": [
+        "CVE-2020-9548"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-q93h-jc49-78gg",
+      "aliases": [
+        "CVE-2020-9547"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-qjw2-hr98-qgfh",
+      "aliases": [
+        "CVE-2020-24750"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.5",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-qmqc-x3r4-6v39",
+      "aliases": [
+        "CVE-2019-14893"
+      ],
+      "summary": "Polymorphic deserialization of malicious object in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-qr7j-h6gg-jmgc",
+      "aliases": [
+        "CVE-2018-11307"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.7.9.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-qxxx-2pp7-5hmx",
+      "aliases": [
+        "CVE-2017-7525"
+      ],
+      "summary": "jackson-databind is vulnerable to a deserialization flaw",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.6.7.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-r3gr-cxrf-hg25",
+      "aliases": [
+        "CVE-2020-35491"
+      ],
+      "summary": "Serialization gadgets exploit in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-r695-7vr9-jgc2",
+      "aliases": [
+        "CVE-2020-36187"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rcqc-6cw3-h962",
+      "aliases": [
+        "CVE-2026-54518"
+      ],
+      "summary": "jackson-databind has a @JsonView bypass for unwrapped creator parameters",
+      "severity": "MODERATE",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.21.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rf6r-2c4q-2vwg",
+      "aliases": [
+        "CVE-2020-10968"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rfx6-vp9g-rh7v",
+      "aliases": [
+        "CVE-2017-17485"
+      ],
+      "summary": "jackson-databind vulnerable to remote code execution due to incorrect deserialization and blocklist bypass",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rgv9-q543-rqg4",
+      "aliases": [
+        "CVE-2022-42004"
+      ],
+      "summary": "Uncontrolled Resource Consumption in FasterXML jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.12.7.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-rpr3-cw39-3pxh",
+      "aliases": [
+        "CVE-2020-10650"
+      ],
+      "summary": "jackson-databind vulnerable to unsafe deserialization",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-v3xw-c963-f5hc",
+      "aliases": [
+        "CVE-2020-11111"
+      ],
+      "summary": "jackson-databind mishandles the interaction between serialization gadgets and typing",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-v585-23hc-c647",
+      "aliases": [
+        "CVE-2020-36186"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-vfqx-33qm-g869",
+      "aliases": [
+        "CVE-2020-36189"
+      ],
+      "summary": "Unsafe Deserialization in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-w3f4-3q6j-rh82",
+      "aliases": [
+        "CVE-2018-5968"
+      ],
+      "summary": "Deserialization of Untrusted Data in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.8.11.1",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-wh8g-3j2c-rqj5",
+      "aliases": [
+        "CVE-2020-35490"
+      ],
+      "summary": "Serialization gadgets exploit in jackson-databind",
+      "severity": "HIGH",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.10.8",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "ledger-java",
+      "advisory": "GHSA-x2w5-5m2g-7h5m",
+      "aliases": [
+        "CVE-2018-14720"
+      ],
+      "summary": "XML External Entity Reference (XXE) in jackson-databind",
+      "severity": "CRITICAL",
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+      "declared": "2.18.2",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-ledger"
+      ],
+      "deploy": "blocked",
+      "fix_version": "2.9.7",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "2.18.2 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-2wrh-6pvc-2jm9",
+      "aliases": [
+        "CVE-2023-3978"
+      ],
+      "summary": "Improper rendering of text nodes in golang.org/x/net/html",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.13.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-4374-p667-p6c8",
+      "aliases": [
+        "CVE-2023-39325"
+      ],
+      "summary": "HTTP/2 rapid reset can cause excessive work in net/http",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.17.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-4v7x-pqxf-cx7m",
+      "aliases": [
+        "CVE-2023-45288"
+      ],
+      "summary": "net/http, x/net/http2: close connections when receiving too many headers",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.23.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-qppj-fm5r-hxr3",
+      "aliases": [
+        "CVE-2023-44487"
+      ],
+      "summary": "HTTP/2 Stream Cancellation Attack",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.17.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-vvpx-j8f3-3w6h",
+      "aliases": [
+        "CVE-2022-41723"
+      ],
+      "summary": "golang.org/x/net vulnerable to Uncontrolled Resource Consumption",
+      "severity": "HIGH",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.7.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    },
+    {
+      "service": "payments-go",
+      "advisory": "GHSA-xrjj-mj9h-534m",
+      "aliases": [
+        "CVE-2022-41717"
+      ],
+      "summary": "golang.org/x/net/http2 vulnerable to possible excessive memory growth",
+      "severity": "MODERATE",
+      "package": "pkg:golang/golang.org/x/net",
+      "declared": "v0.33.0",
+      "built": null,
+      "in_build": "no",
+      "build_evidence": "not linked into the binary",
+      "owners": [
+        "@team-payments"
+      ],
+      "deploy": "blocked",
+      "fix_version": "0.4.0",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "v0.33.0 is outside the affected range"
+    }
+  ],
+  "summary": {
+    "exposed": 0,
+    "exposed-unproven": 40,
+    "present-unreachable": 0,
+    "declared-only": 26,
+    "not-affected": 176,
+    "services_matched": 8,
+    "sbom_drift": 0,
+    "transitive_only": 7,
+    "sbom_scanner_alerts": 59,
+    "aegis_actionable": 40,
+    "actionable_on_admitted_services": 11,
+    "owners_to_notify": [
+      "@team-billing",
+      "@team-catalog",
+      "@team-checkout",
+      "@team-ledger",
+      "@team-platform",
+      "@team-reporting",
+      "@team-search"
+    ],
+    "advisories_in_database": 38877,
+    "advisories_touching_fleet": 179,
+    "seconds": 2.01,
+    "services": 8
+  }
+}

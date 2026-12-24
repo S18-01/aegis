@@ -1,0 +1,20 @@
+{
+  "verified": false,
+  "deny": [
+    "build did not complete: /home/claude/aegis-work/examples/fleet/ledger-java/src/StatementController.java:1: error: package org.springframework.web.bind.annotation does not exist"
+  ],
+  "warn": [],
+  "info": [],
+  "not_in_build": [],
+  "used": [],
+  "signature": "ed25519",
+  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "source": {
+    "digest": {
+      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+    },
+    "dirty": false,
+    "path": "examples/fleet/ledger-java",
+    "uri": "git+file:///home/claude/aegis-work@local"
+  }
+}

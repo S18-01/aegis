@@ -401,6 +401,23 @@ def match_parsed(det: dict, pm: Parsed, filename: str = "<src>") -> list[Match]:
     return out
 
 
-def match_source(det: dict, source: str, filename: str = "<src>") -> list[Match]:
+_PARSE_CACHE: "dict[tuple[int, str], Parsed | None]" = {}
+_PARSE_CACHE_MAX = 512
+
+
+def _parse_cached(source: str, filename: str):
+    k = (hash(source), filename)
+    if k in _PARSE_CACHE:
+        pm = _PARSE_CACHE.pop(k)
+        _PARSE_CACHE[k] = pm  # most recently used last
+        return pm
     pm = parse(source, filename)
+    _PARSE_CACHE[k] = pm
+    if len(_PARSE_CACHE) > _PARSE_CACHE_MAX:
+        _PARSE_CACHE.pop(next(iter(_PARSE_CACHE)))
+    return pm
+
+
+def match_source(det: dict, source: str, filename: str = "<src>") -> list[Match]:
+    pm = _parse_cached(source, filename)
     return match_parsed(det, pm, filename) if pm else []

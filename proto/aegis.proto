@@ -13,6 +13,7 @@ message DependencyRef { string service = 1; string package = 2; }
 message OwnerRef { string owner = 1; }
 message Question { string question = 1; }
 message ListRequest {}
+message ExposureRequest { string package = 1; string below = 2; string ecosystem = 3; }
 
 message Document {
   string json = 1;          // the answer, as the REST endpoint returns it
@@ -33,5 +34,6 @@ service Assurance {
   rpc GetFindings(ServiceRef) returns (Document);
   rpc GetAdmission(ServiceRef) returns (Document);
   rpc GetOwner(OwnerRef) returns (Document);
+  rpc GetExposure(ExposureRequest) returns (Document);
   rpc Ask(Question) returns (Answer);
 }

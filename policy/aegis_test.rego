@@ -60,3 +60,14 @@ test_high_origin_risk_denied if {
 	st := object.union(stmt([], true), {"predicate": object.union(stmt([], true).predicate, {"origin": {"high": [{"check": "typosquat", "why": "reqeusts looks like requests"}], "medium": []}})})
 	not admission.allow with input as {"statement": st, "subject_sha256": "abc", "exceptions": [], "now_ns": now}
 }
+
+test_provenance_drift_denies if {
+	st := {"subject": [{"digest": {"sha256": "a"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-01T00:00:00Z",
+		"findings": [], "provenance": {"verified": false, "deny": ["version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3"], "warn": []}}}
+	"build provenance: version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3" in deny with input as {"statement": st, "now_ns": time.parse_rfc3339_ns("2026-12-02T00:00:00Z")}
+}
+
+test_missing_provenance_denies_when_strict if {
+	st := {"subject": [{"digest": {"sha256": "a"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-01T00:00:00Z", "findings": []}}
+	"no verified build provenance" in deny with input as {"statement": st, "strict": true, "now_ns": time.parse_rfc3339_ns("2026-12-02T00:00:00Z")}
+}

@@ -32,7 +32,9 @@ Live results: `site/index.html`. Every number on it is built from `results/` by 
 
 | Need | Aegis |
 |---|---|
-| Know what goes into it | **SBOMs with usage evidence.** CycloneDX generated from `requirements.txt`, `go.mod` and `pom.xml`. Each component is marked *imported* or *declared but never imported* (a candidate to drop), and the SBOM digest is bound into the attestation. |
+| Know what went into a build | **Traced build provenance (SLSA v1).** Builds run hermetically and are traced: Python by an audit hook (every module and file loaded, checked against each package's RECORD hashes, plus startup hooks), Go from the binary's embedded build info, Java from `javac -verbose` mapped to Maven coordinates. The result is signed SLSA v1 provenance, verified against the SBOM and policy: version drift, packages nothing declared, tampered files, untrusted builders and undeclared startup hooks are denied; declared-but-never-used components become VEX `component_not_present` evidence. CI adds GitHub's keyless SLSA provenance for the same artifacts. |
+| Where dependencies came from, across the fleet | **Fleet exposure.** One query ("which services ship pyyaml < 5.4?") or a sweep of every reviewed GitHub advisory, joined with build provenance, reachability, CODEOWNERS and the admission decision. CLI, REST (`/v1/exposure/<pkg>@<version>`), gRPC (`GetExposure`) and the Ask router. |
+| Know what it declares | **SBOMs with usage evidence.** CycloneDX generated from `requirements.txt`, `go.mod` and `pom.xml`. Each component is marked *imported* or *declared but never imported* (a candidate to drop), and the SBOM digest is bound into the attestation. |
 | Catch security problems before they ship | **Patch-to-detector.** Every fix becomes a rule that runs across all code, in **Python, Go and Java**. Each language uses its own parser (`ast`, `go/ast`, the JDK's javac tree API) and feeds one shared detector language, synthesizer, gate and eval harness. |
 | Agentic and LLM-driven analysis | **LLM proposer.** It generalizes rules to API families, aliases and every unsafe value. If the gate rejects a proposal, the model gets one more round with the reasons. **Agentic triage** then investigates each finding with tools (entry points, callers, function source, argument flow). |
 | Evaluation harnesses | **Every model vs. the baseline** on the same cases, gate and corpus, plus a prompt-injection suite, a triage benchmark, and a regression gate that blocks merges. |
@@ -57,6 +59,28 @@ Measured on a 2-core machine over every real codebase on it: third-party Python 
 | Model calls on the scan path | **0** (models run once per fix, in the rule factory) |
 
 Results are keyed by `sha256(file) + pack digest`, so a push re-scans only what changed and a new pack only invalidates its own results. Workers are stateless and parallel per file. CI's `scale-oss` job runs the same benchmark on Kubernetes, Django, Spring Framework, Moby, Airflow, Terraform, Elasticsearch and Home Assistant. The org-scale deployment design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## On real advisories
+
+Curated cases show the mechanism works; this shows how far it goes on real code. `tools/mine_fixes_git.py` takes a seeded uniform sample of reviewed GitHub advisories that link a fix commit (Python, Go, Java), fetches each fix over git, and keeps every changed non-test source file before and after the fix. `python -m aegis.realbench` then reports (`results/realbench.json`):
+
+REALBENCH_TABLE
+
+Most real advisories are logic bugs (missing path checks, resource limits, authorization), which no call-level rule expresses; they are counted, not hidden. On real fixes the gate alone was too permissive: a refactor removes ordinary calls and a rule on them separates vulnerable from fixed. So every rule is tiered (`aegis/relevance.py`): a **general** rule must target a known sink or a security-relevant parameter and survive a noise filter learned on training-period fixed code; everything else is a **project-local** regression guard, never run fleet-wide.
+
+## Fleet exposure
+
+`python -m aegis.exposure sweep --adb advisory-database` checked all 8 services against all **38,877** reviewed GitHub advisories in about 2 s:
+
+| | |
+|---|---|
+| Advisories touching a fleet package | 179 |
+| Alerts an SBOM-only scanner would raise | 59 |
+| ...of those, never in the build (dropped with evidence) | 26 |
+| In transitive packages no SBOM lists (added) | 7 |
+| Actionable, routed to an owner | **40**, across 7 teams; 11 on services currently allowed to deploy |
+
+Real advisories rarely name vulnerable functions, so their reachability is reported as unproven rather than guessed.
 
 ## What it adds on top of a scanner
 
@@ -148,6 +172,9 @@ python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checko
 | `aegis/reach_facts.py` | Go/Java call graphs and reachability |
 | `aegis/autofix.py` | fix-forward with verification |
 | `aegis/sbom.py` | CycloneDX generation with usage evidence |
+| `aegis/provenance.py` | traced hermetic builds, SLSA v1 provenance, verification against SBOM and policy |
+| `aegis/exposure.py` | fleet-wide exposure queries and advisory-database sweeps |
+| `aegis/realbench.py`, `aegis/relevance.py`, `tools/mine_fixes_git.py` | real-advisory benchmark, rule tiers, git-based fix miner |
 | `aegis/ingest.py` | cross-scanner triage (CodeQL, Semgrep, Grype SARIF) |
 | `aegis/authz.py` | IDOR and missing-authentication detection |
 | `aegis/origin.py` | dependency origin checks |
@@ -163,4 +190,7 @@ python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checko
 - **Taint** is intra-procedural and flow-insensitive. **Reachability** is static in all three languages. Go and Java entry points come from `main`, router and handler registration, and framework annotations; libraries fall back to their public API. Reflection makes the answer "unknown", never "safe".
 - **Fix-forward** only replays edits the original fix contains. Anything else is left to a model or a person, and must pass the same verification.
 - **CodeQL mapping:** keyword conditions on Go calls have no CodeQL equivalent, and the generated query says so rather than approximating.
-- **Noise budget:** a fixed number per rule, chosen once and reported. It was not tuned per case.
+- **Noise budget:** a fixed number per rule, chosen once and reported. It was not tuned per case. On real data a second filter is learned from training-period fixed code only.
+- **Python build tracing** sees what the build or smoke run loads. A package imported lazily inside a function is not loaded and is reported as "presence not ruled out", never as absent; only "never imported in the source and never loaded" counts as `component_not_present`.
+- **Java builds here** can't reach Maven Central, so ledger-java's traced build only completes in CI (`build-provenance` job).
+- **Real advisories** mostly lack vulnerable-symbol data, so their reachability is not proven either way.

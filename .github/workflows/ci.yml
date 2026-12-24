@@ -258,38 +258,49 @@ jobs:
         with: { name: scale-oss, path: results/scale-oss.json }
 
   real-fixes:
-    needs: [test, corpus]
+    # ~1,200 reviewed advisories sampled uniformly (seeded) from github/advisory-database,
+    # fix commits fetched over git; scored by bug class, with a temporal held-out split.
+    needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
-        with: { name: corpus }
-      - name: Mine real fix commits from the GitHub Advisory Database
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: python tools/fetch_real_fixes.py --max 120 --out bench/real
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: pip install -e .
+      - name: Advisory database (reviewed advisories only)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/github/advisory-database adb
+          (cd adb && git sparse-checkout set advisories/github-reviewed)
+      - name: Mine real fix commits (Python, Go, Java)
+        run: python tools/mine_fixes_git.py --adb adb --per-eco 400 --seed 7 --out bench/real-mined
+      - name: Fleet exposure sweep against every reviewed advisory
+        run: python -m aegis.exposure sweep --adb adb --out results/exposure-sweep.json
+      - name: Score on real fixes (deterministic)
+        run: python -m aegis.realbench --dir bench/real-mined --out results/realbench.json
       - name: Start Ollama
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           (ollama serve > ollama.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags && break; sleep 2; done
           ollama pull qwen2.5-coder:3b
-      - name: Score on real fixes (baseline, then with model)
+      - name: Score on real fixes with the model proposer
         env:
           AEGIS_LLM_URL: http://localhost:11434/v1
           AEGIS_LLM_MODEL: qwen2.5-coder:3b
-        run: |
-          python -m aegis.realeval --corpus corpus --out results/real-baseline.json
-          python -m aegis.realeval --corpus corpus --model --out results/real-qwen2.5-coder-3b.json
+        run: python -m aegis.realbench --dir bench/real-mined --model --out results/realbench-qwen2.5-coder-3b.json
       - uses: actions/upload-artifact@v4
         with:
           name: real-fixes
           path: |
-            results/
-            bench/real/
+            results/realbench*.json
+            results/exposure-sweep.json
+            bench/real-mined/_mined.json
 
   report:
     needs: eval
@@ -359,6 +370,55 @@ jobs:
             build/ql/
             build/codeql-*.sarif
             build/codeql-compiled.json
+
+  build-provenance:
+    # Traced, hermetic builds of every service -> SLSA v1 provenance (Aegis tracer) plus
+    # GitHub's own keyless SLSA provenance for the same artifacts, then both are verified.
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - run: pip install -e . cryptography
+      - name: Resolve Java dependencies with Maven (real jars from Maven Central)
+        working-directory: examples/fleet/ledger-java
+        run: mvn -q -B dependency:copy-dependencies -DoutputDirectory=deps -Dmdep.useRepositoryLayout=false || true
+      - name: Traced builds and Aegis provenance
+        run: |
+          python -c "from aegis.pack import keygen; keygen('ci.key', 'ci.pub')"
+          python -m aegis.origin examples/fleet --out origin.json > /dev/null
+          for d in examples/fleet/*/; do s=$(basename $d)
+            CP=$(ls $d/deps/*.jar 2>/dev/null | tr '\n' ' ')
+            python -m aegis.provenance build --hermetic --origin origin.json --service $d --dist dist --key ci.key \
+              --out prov-$s.json ${CP:+--classpath $CP}
+            python -m aegis.provenance verify prov-$s.json --artifact $(ls dist/$s.* | head -1) --pub ci.pub \
+              --sbom $d/sbom.cdx.json --out provv-$s.json || true
+          done
+      - name: GitHub keyless SLSA provenance for the built artifacts
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
+      - name: Verify GitHub provenance pins this repo and workflow
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for f in dist/*; do gh attestation verify "$f" --repo "${{ github.repository }}" \
+            --signer-workflow "${{ github.repository }}/.github/workflows/ci.yml" > /dev/null && echo "verified $f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-provenance
+          path: |
+            prov-*.json
+            provv-*.json
 
   release-pack:
     # Signed rule pack, keyless (Sigstore) with this workflow's identity.

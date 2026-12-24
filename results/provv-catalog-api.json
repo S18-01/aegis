@@ -1,0 +1,40 @@
+{
+  "verified": true,
+  "deny": [],
+  "warn": [
+    "click 8.5.1 used (required by a declared package) but missing from the SBOM",
+    "itsdangerous 2.2.0 used (required by a declared package) but missing from the SBOM",
+    "jinja2 3.1.6 used (required by a declared package) but missing from the SBOM",
+    "markupsafe 3.0.4 used (required by a declared package) but missing from the SBOM",
+    "werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM"
+  ],
+  "info": [
+    "requests 2.31.0 is declared but never imported in the source and never loaded by the build: component_not_present"
+  ],
+  "not_in_build": [
+    {
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0",
+      "why": "never imported in the source and never loaded by the build"
+    }
+  ],
+  "used": [
+    "click@8.5.1",
+    "flask@2.2.5",
+    "itsdangerous@2.2.0",
+    "jinja2@3.1.6",
+    "markupsafe@3.0.4",
+    "werkzeug@3.1.9"
+  ],
+  "signature": "ed25519",
+  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "source": {
+    "digest": {
+      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+    },
+    "dirty": false,
+    "path": "examples/fleet/catalog-api",
+    "uri": "git+file:///home/claude/aegis-work@local"
+  }
+}

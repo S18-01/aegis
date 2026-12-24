@@ -10,3 +10,5 @@ results/audit*.jsonl
 /pack.json
 /pack.json.sig
 build/
+bench/real-mined/*
+!bench/real-mined/_mined.json

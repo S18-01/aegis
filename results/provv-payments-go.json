@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "deny": [],
+  "warn": [],
+  "info": [
+    "golang.org/x/net v0.33.0 is declared but not linked into the binary: component_not_present"
+  ],
+  "not_in_build": [
+    {
+      "name": "golang.org/x/net",
+      "version": "v0.33.0",
+      "purl": "pkg:golang/golang.org/x/net@v0.33.0",
+      "why": "not linked into the binary"
+    }
+  ],
+  "used": [],
+  "signature": "ed25519",
+  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "source": {
+    "digest": {
+      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+    },
+    "dirty": false,
+    "path": "examples/fleet/payments-go",
+    "uri": "git+file:///home/claude/aegis-work@local"
+  }
+}

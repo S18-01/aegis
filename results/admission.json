@@ -27,6 +27,7 @@
       ],
       "allow": false,
       "deny": [
+        "build provenance: build did not complete: build not attempted: dependency origin check failed (reqeusts is 1 edit(s) from the popular package requests; --extra-index-url https://pypi.internal.example/simple lets the public index serve acme-bi",
         "dependency origin: reqeusts is 1 edit(s) from the popular package requests",
         "dependency origin: --extra-index-url https://pypi.internal.example/simple lets the public index serve acme-billing-utils if someone registers that name there"
       ],
@@ -163,6 +164,11 @@
         "reachable exploitable finding aegis-authz:aegis/missing-authn at app.py:46 (no exception)"
       ],
       "warn": [
+        "build provenance: click 8.5.1 used (required by a declared package) but missing from the SBOM",
+        "build provenance: itsdangerous 2.2.0 used (required by a declared package) but missing from the SBOM",
+        "build provenance: jinja2 3.1.6 used (required by a declared package) but missing from the SBOM",
+        "build provenance: markupsafe 3.0.4 used (required by a declared package) but missing from the SBOM",
+        "build provenance: werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM",
         "finding AEG-md5-password-B3 at app.py:53 needs review"
       ],
       "waived": []
@@ -236,7 +242,12 @@
         "reachable exploitable finding AEG-yaml-load-B2 at checkout/config.py:9 (no exception)",
         "reachable exploitable finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 (no exception)"
       ],
-      "warn": [],
+      "warn": [
+        "build provenance: click 8.5.1 used (required by a declared package) but missing from the SBOM",
+        "build provenance: itsdangerous 2.2.0 used (required by a declared package) but missing from the SBOM",
+        "build provenance: markupsafe 3.0.4 used (required by a declared package) but missing from the SBOM",
+        "build provenance: werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM"
+      ],
       "waived": []
     },
     {
@@ -284,6 +295,7 @@
       ],
       "allow": false,
       "deny": [
+        "build provenance: build did not complete: /home/claude/aegis-work/examples/fleet/ledger-java/src/StatementController.java:1: error: package org.springframework.web.bind.annotation does not exist",
         "dependency origin: repository http://maven.legacy-mirror.example/repo is plain http: artifacts can be swapped in transit",
         "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)",
         "reachable exploitable finding CodeQL:java/xxe,Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing at src/Importer.java:10 (no exception)"
@@ -481,7 +493,15 @@
       ],
       "allow": true,
       "deny": [],
-      "warn": [],
+      "warn": [
+        "build provenance: annotated-types 0.8.0 used (required by a declared package) but missing from the SBOM",
+        "build provenance: anyio 4.16.0 used (required by a declared package) but missing from the SBOM",
+        "build provenance: pydantic 2.14.4 used (required by a declared package) but missing from the SBOM",
+        "build provenance: pydantic-core 2.50.5 used (required by a declared package) but missing from the SBOM",
+        "build provenance: starlette 0.36.3 used (required by a declared package) but missing from the SBOM",
+        "build provenance: typing-extensions 4.16.0 used (required by a declared package) but missing from the SBOM",
+        "build provenance: typing-inspection 0.4.5 used (required by a declared package) but missing from the SBOM"
+      ],
       "waived": []
     }
   ],
@@ -499,7 +519,12 @@
     "deny": [
       "reachable exploitable finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 (no exception)"
     ],
-    "warn": [],
+    "warn": [
+      "build provenance: click 8.5.1 used (required by a declared package) but missing from the SBOM",
+      "build provenance: itsdangerous 2.2.0 used (required by a declared package) but missing from the SBOM",
+      "build provenance: markupsafe 3.0.4 used (required by a declared package) but missing from the SBOM",
+      "build provenance: werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM"
+    ],
     "waived": [
       {
         "file": "checkout/config.py",

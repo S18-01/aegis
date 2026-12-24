@@ -1,0 +1,44 @@
+{
+  "verified": false,
+  "deny": [
+    "startup hook __editable__.trustgate-0.1.0.pth (trustgate) runs code in every build process",
+    "startup hook tarfile_data_filter_default.pth (no owning package) runs code in every build process",
+    "startup hook zz-distutils-precedence.pth (no owning package) runs code in every build process",
+    "version drift: SBOM declares flask 2.2.5, the build used 3.1.3",
+    "version drift: SBOM declares jinja2 3.1.2, the build used 3.1.6",
+    "version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3",
+    "setuptools 84.2.1 was used by the build but nothing declared depends on it",
+    "trustgate 0.1.0 was used by the build but nothing declared depends on it"
+  ],
+  "warn": [
+    "blinker 1.9.0 used (required by a declared package) but missing from the SBOM",
+    "click 8.5.0 used (required by a declared package) but missing from the SBOM",
+    "itsdangerous 2.2.0 used (required by a declared package) but missing from the SBOM",
+    "markupsafe 3.0.3 used (required by a declared package) but missing from the SBOM",
+    "werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM"
+  ],
+  "info": [],
+  "not_in_build": [],
+  "used": [
+    "blinker@1.9.0",
+    "click@8.5.0",
+    "flask@3.1.3",
+    "itsdangerous@2.2.0",
+    "jinja2@3.1.6",
+    "markupsafe@3.0.3",
+    "pyyaml@6.0.3",
+    "setuptools@84.2.1",
+    "trustgate@0.1.0",
+    "werkzeug@3.1.9"
+  ],
+  "signature": "ed25519",
+  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "source": {
+    "digest": {
+      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+    },
+    "dirty": false,
+    "path": "examples/fleet/checkout-api",
+    "uri": "git+file:///home/claude/aegis-work@local"
+  }
+}

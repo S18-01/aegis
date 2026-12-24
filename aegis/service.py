@@ -93,6 +93,7 @@ class Store:
                 "sbom": {"format": f"CycloneDX {b['specVersion']}", "components": [
                     {"purl": c["purl"], "usage": c["properties"][0]["value"]} for c in b["components"]],
                     "source_sha256": b["metadata"]["component"]["hashes"][0]["content"]},
+                "provenance": self._j(f"provv-{s}.json"),
                 "scanned_with": st["predicate"]["pack"] if st else None,
                 "attestation": {"present": bool(st), "signature_verified": att.get("verified", False),
                                 "predicate_type": st["predicateType"] if st else None,
@@ -126,10 +127,19 @@ class Store:
             f'aegis_admission_allowed{{service="{s}"}} {1 if self._adm(s).get("decision") == "allow" else 0}' for s in self.services]
         return "\n".join(lines) + "\n"
 
+    def exposure(self, package: str, below: str | None = None, ecosystem: str = "PyPI", advisory_dir: str | None = None):
+        from . import exposure as X
+        ix = X.Index(str(self.fleet), str(self.results))
+        advs = [X.synthetic(package, below, ecosystem)]
+        if advisory_dir:
+            advs = list(X.advisories_for(advisory_dir, {(X.ECO[ecosystem], X.norm(X.ECO[ecosystem], package))})) or advs
+        return X.query(ix, advs)
+
     # ---- ask ----
     TOOLS = {"build": "what went into a service's build", "dependency": "where one dependency came from and its risk",
              "findings": "a service's triaged security issues", "admission": "whether a service may deploy and why",
-             "owner": "open work for an owner/team", "list": "all services"}
+             "owner": "open work for an owner/team", "list": "all services",
+             "exposure": "which services ship a package (optionally below a version), in the build or not, reachable, owners"}
 
     def route(self, q: str, client=None) -> dict:
         ql = q.lower()
@@ -149,6 +159,9 @@ class Store:
                     pick = None  # invalid pick: fall back to the deterministic router
             except Exception:
                 pick = None
+        ver = re.search(r"(?:<|below|before|older than|under)\s*v?(\d+(?:\.\d+)*)", ql)
+        if pick is None and pkg and not svc and re.search(r"which|what|every|all|fleet|services|who ships|exposed|uses", ql):
+            pick = {"tool": "exposure", "package": pkg, "below": ver.group(1) if ver else None}
         if pick is None:
             if own and not svc:
                 pick = {"tool": "owner", "owner": own.group(0).replace(" ", "-")}
@@ -174,10 +187,17 @@ class Store:
             text = "; ".join(f"{d['service']}: {d['admission']}, {d['open_exploitable']} exploitable" for d in data)
         elif t == "build":
             data = self.build(pick["service"])
-            used = [c for c in data["sbom"]["components"] if c["usage"] == "imported"]
-            text = (f"{pick['service']} was built from source {data['sbom']['source_sha256'][:12]}… with {len(data['sbom']['components'])} "
-                    f"declared dependencies ({len(used)} imported: {', '.join(c['purl'] for c in used) or 'none'}). "
-                    + (f"Scanned with pack {data['scanned_with']['digest'][:19]}… ({data['scanned_with']['verification']}); "
+            pv = data.get("provenance")
+            if pv:
+                text = (f"{pick['service']}: build provenance {'verified' if pv['verified'] else 'NOT verified'} (builder {pv.get('builder')}). "
+                        f"The build used {len(pv['used'])} package(s): {', '.join(pv['used']) or 'none beyond the standard library'}. "
+                        + (f"Declared but not in the build: {', '.join(n['name'] + ' ' + n['version'] + ' (' + n['why'] + ')' for n in pv['not_in_build'])}. " if pv["not_in_build"] else "")
+                        + (f"Problems: {'; '.join(pv['deny'])}. " if pv["deny"] else ""))
+            else:
+                used = [c for c in data["sbom"]["components"] if c["usage"] == "imported"]
+                text = (f"{pick['service']} was built from source {data['sbom']['source_sha256'][:12]}… with {len(data['sbom']['components'])} "
+                        f"declared dependencies ({len(used)} imported: {', '.join(c['purl'] for c in used) or 'none'}). ")
+            text += ((f"Scanned with pack {data['scanned_with']['digest'][:19]}… ({data['scanned_with']['verification']}); "
                        f"attestation signed: {data['attestation']['signature_verified']}." if data["scanned_with"] else "No attestation."))
         elif t == "dependency":
             data = self.dependency(pick["service"], pick["package"])
@@ -191,6 +211,15 @@ class Store:
         elif t == "admission":
             data = self._adm(pick["service"])
             text = f"{pick['service']}: {data['decision']}." + (f" Because: {'; '.join(data['deny'])}." if data.get("deny") else "")
+        elif t == "exposure":
+            data = self.exposure(pick["package"], pick.get("below"))
+            act = [r for r in data["rows"] if r["verdict"] in ("exposed", "exposed-unproven")]
+            text = (f"{len({r['service'] for r in data['rows']})} service(s) declare or build {pick['package']}"
+                    + (f" below {pick['below']}" if pick.get("below") else "") + ". "
+                    + ("; ".join(f"{r['service']} {r['built'] or r['declared']}: {r['verdict']} ({r['build_evidence']}), "
+                                 f"{' '.join(r['owners'])}, {r['deploy']}" for r in data["rows"] if r["verdict"] != "not-affected")
+                       or "None affected.")
+                    + (f" Act on {len(act)}." if act else ""))
         elif t == "owner":
             data = self.owner(pick["owner"])
             text = f"{data['owner']} has {len(data['open'])} open issue(s): " + "; ".join(f"{i['file']}:{i['line']} ({i['verdict']})" for i in data["open"])
@@ -214,6 +243,7 @@ def make_handler(store: Store, client=None):
         (r"^/v1/services/([\w.-]+)/findings$", lambda m: store.findings(m[1]) if m[1] in store.services else None),
         (r"^/v1/services/([\w.-]+)/admission$", lambda m: store._adm(m[1]) if m[1] in store.services else None),
         (r"^/v1/owners/([@\w.-]+)$", lambda m: store.owner(m[1])),
+        (r"^/v1/exposure/([\w.@/-]+)$", lambda m: store.exposure(unquote(m[1]).split("@<")[0], (unquote(m[1]).split("@<") + [None])[1])),
     ]
 
     class H(BaseHTTPRequestHandler):

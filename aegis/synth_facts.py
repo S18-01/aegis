@@ -66,16 +66,16 @@ def candidates_facts(pre: list[dict], post: list[dict], lang: str, case_id: str 
                 old = fk.get(k)
                 if old is None:
                     add({"call": pat, "kwargs": {k: {"missing": True}}})
-                    if v.get("is_const"):
+                    if v.get("is_const") and "const" in v:  # a constant the front end couldn't fold has no value
                         add({"call": pat, "kwargs": {k: {"not_in": [v["const"]]}}})
                     elif v.get("name"):
                         add({"call": pat, "kwargs": {k: {"not_in": [v["name"]]}}})
-                elif _key(old) != _key(v) and old.get("is_const"):
+                elif _key(old) != _key(v) and old.get("is_const") and "const" in old:
                     add({"call": pat, "kwargs": {k: {"equals": old["const"]}}})
                 elif _key(old) != _key(v) and old.get("name"):
                     add({"call": pat, "kwargs": {k: {"in": [old["name"]]}}})
             for k, old in fk.items():
-                if k not in tk and old.get("is_const"):
+                if k not in tk and old.get("is_const") and "const" in old:
                     add({"call": pat, "kwargs": {k: {"equals": old["const"]}}})
             targs = t.get("args") or []
             for i, a in enumerate(args):

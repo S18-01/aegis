@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "service": "checkout-api",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "aliases": [],
+      "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+      "severity": null,
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-checkout"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": [
+        "app.import_cart",
+        "checkout.config.parse_cart",
+        "checkout.config._load",
+        "yaml.load"
+      ],
+      "verdict": "exposed",
+      "why": "reachable from decorated: @app.route: app.import_cart \u2192 checkout.config.parse_cart \u2192 checkout.config._load \u2192 yaml.load (config.py:9)"
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "aliases": [],
+      "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+      "severity": null,
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.1",
+      "built": "5.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-platform"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "exposed-unproven",
+      "why": "no static path, but reachable code dispatches dynamically"
+    },
+    {
+      "service": "report-worker",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "aliases": [],
+      "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+      "severity": null,
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": "5.3.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-reporting"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "present-unreachable",
+      "why": "pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s))"
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "aliases": [],
+      "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+      "severity": null,
+      "package": "pkg:pypi/pyyaml",
+      "declared": "5.3.1",
+      "built": null,
+      "in_build": "unknown",
+      "build_evidence": "build did not complete; presence not established",
+      "owners": [
+        "@team-billing"
+      ],
+      "deploy": "blocked",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "present-unreachable",
+      "why": "pyyaml is never imported by this service"
+    },
+    {
+      "service": "search-api",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "aliases": [],
+      "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+      "severity": null,
+      "package": "pkg:pypi/pyyaml",
+      "declared": "6.0.1",
+      "built": "6.0.1",
+      "in_build": "yes",
+      "build_evidence": "loaded by the build",
+      "owners": [
+        "@team-search"
+      ],
+      "deploy": "admitted",
+      "fix_version": "5.4",
+      "sbom_drift": false,
+      "path": null,
+      "verdict": "not-affected",
+      "why": "6.0.1 is outside the affected range"
+    }
+  ],
+  "summary": {
+    "exposed": 1,
+    "exposed-unproven": 1,
+    "present-unreachable": 2,
+    "declared-only": 0,
+    "not-affected": 1,
+    "services_matched": 5,
+    "sbom_drift": 0,
+    "transitive_only": 0,
+    "sbom_scanner_alerts": 4,
+    "aegis_actionable": 2,
+    "actionable_on_admitted_services": 1,
+    "owners_to_notify": [
+      "@team-checkout",
+      "@team-platform"
+    ],
+    "seconds": 0.01,
+    "services": 8
+  }
+}

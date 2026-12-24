@@ -145,6 +145,12 @@ def admit(stmt: dict, subject_sha256: str | None = None, exceptions: list[dict] 
         deny.append("scan used an unverified rule pack")
     if p.get("sbom") is None:
         warn.append("no SBOM bound to the attestation")
+    prov = p.get("provenance")
+    if prov is None:
+        (deny if strict else warn).append("no verified build provenance")
+    else:
+        deny += [f"build provenance: {m}" for m in prov.get("deny", [])]
+        warn += [f"build provenance: {m}" for m in prov.get("warn", [])]
     for o in (p.get("origin") or {}).get("high", []):
         ex = next((e for e in exceptions or [] if e.get("check") == o["check"]), None)
         if ex and ex.get("owner") and dt.datetime.fromisoformat(ex["expires"]) > now:
@@ -186,6 +192,7 @@ def main(argv=None):
     c.add_argument("--triage")
     c.add_argument("--ingest", help="cross-tool triage results (aegis.ingest): attest all scanners' findings")
     c.add_argument("--origin", help="dependency origin results (aegis.origin)")
+    c.add_argument("--provenance", help="build provenance verification result (aegis.provenance verify --out)")
     c.add_argument("--key")
     c.add_argument("--out", required=True)
     v = sp.add_parser("verify")
@@ -230,6 +237,11 @@ def main(argv=None):
             items = json.loads(Path(a.origin).read_text())["services"].get(a.service, [])
             pred["origin"] = {"high": [{"check": i["check"], "why": i["why"]} for i in items if i["severity"] == "high"],
                               "medium": [{"check": i["check"], "why": i["why"]} for i in items if i["severity"] == "medium"]}
+        if a.provenance:
+            pv = json.loads(Path(a.provenance).read_text())
+            pred["provenance"] = {"verified": pv["verified"], "builder": pv.get("builder"), "signature": pv.get("signature"),
+                                  "source": pv.get("source", {}).get("digest"), "deny": pv["deny"], "warn": pv["warn"],
+                                  "not_in_build": pv.get("not_in_build", []), "used": pv.get("used", [])}
         st = statement(a.service, dir_digest(a.subject_dir), pred)
         out = sign(st, a.key) if a.key else st
         Path(a.out).write_text(json.dumps(out, indent=2) + "\n")

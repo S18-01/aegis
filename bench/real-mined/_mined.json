@@ -1,0 +1,12 @@
+{
+  "attempted": 1200,
+  "advisories": 943,
+  "files": 1713,
+  "per_eco": 400,
+  "seed": 7,
+  "pool": {
+    "Maven": 3508,
+    "PyPI": 4474,
+    "Go": 3080
+  }
+}

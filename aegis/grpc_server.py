@@ -55,6 +55,11 @@ class Assurance(pbg.AssuranceServicer):
     def GetOwner(self, req, ctx):
         return _doc(self.s.owner(req.owner), ctx)
 
+    def GetExposure(self, req, ctx):
+        if not req.package:
+            ctx.abort(grpc.StatusCode.INVALID_ARGUMENT, "package required")
+        return _doc(self.s.exposure(req.package, req.below or None, req.ecosystem or "PyPI"), ctx)
+
     def Ask(self, req, ctx):
         if not req.question.strip() or len(req.question) > 500:
             ctx.abort(grpc.StatusCode.INVALID_ARGUMENT, "question required, at most 500 characters")

@@ -34,6 +34,8 @@ push / PR webhook ──► change planner ──► scan queue (sharded by repo
 | Trust in rules | Packs are signed keyless; workers verify the signer before loading | unsigned / tampered packs refused |
 | Trust in results | Attestations bind subject digest, SBOM digest, pack digest and findings, signed by the CI identity | admission verifies all four |
 | Noise for people | Cross-tool dedupe, evidence-backed closure, CODEOWNERS routing; only `needs_review` reaches a human | 92% of findings need no human (example fleet) |
+| What went into a build | Hermetic, traced builds emit signed SLSA v1 provenance; admission checks it against the SBOM | drift, injected packages, tampered files, startup hooks denied |
+| "Who ships X?" | Exposure index joins provenance, reachability, CODEOWNERS and admission; advisory database swept on every update | 38,877 advisories × 8 services: ~2 s |
 | Multi-language | One rule language and gate over call facts from each language's own parser | Python, Go, Java |
 
 ## Run the scale benchmark

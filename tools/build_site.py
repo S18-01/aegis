@@ -37,7 +37,7 @@ for row in base["cases"]:
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale", "prov", "exposure", "realbench")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -72,9 +72,10 @@ data = {"baseline": base["metrics"], "explorer": explorer, "models": models,
 
 from aegis.service import Store  # noqa: E402
 store = Store(str(ROOT / "examples/fleet"), str(R), "/tmp/k/dev.pub" if Path("/tmp/k/dev.pub").exists() else None)
-ASK = ["What went into checkout-api?", "Can payments-go deploy?", "Where did reqeusts come from in billing-cron?",
+ASK = ["Which services ship pyyaml below 5.4?", "Who is exposed to jinja2 older than 3.1.3 across the fleet?",
+       "What went into payments-go?", "What went into checkout-api?", "Can payments-go deploy?", "Where did reqeusts come from in billing-cron?",
        "Who owns the open issues in catalog-api?", "What is @team-catalog working on?", "Can search-api deploy?",
-       "Where did pyyaml come from in checkout-api?", "What went into ledger-java?"]
+       "Where did pyyaml come from in checkout-api?"]
 data["ask"] = [{k: v for k, v in store.answer(q).items() if k != "evidence"} | {"evidence": store.answer(q)["evidence"]} for q in ASK]
 ing = j(R / "ingest.json")
 data["ingest"] = {"metrics": ing["metrics"], "issues": [{k: i[k] for k in ("file", "line", "cwes", "tools", "reported_by", "verdict", "why", "owners", "fix", "kind", "label", "label_why") if k in i}
@@ -89,6 +90,16 @@ data["attest"] = {s_: {"findings": v["statement"]["predicate"]["findings"], "sum
                   for s_, v in store.att.items() if "statement" in v}
 data["check"] = j(R / "check-run.json")["output"]
 data["scale"] = j(R / "scale.json")
+data["prov"] = {p.stem[6:]: j(p) for p in sorted(R.glob("provv-*.json")) if not p.stem.startswith("provv-shared")}
+data["prov_shared"] = j(R / "provv-shared-runner-checkout-api.json") if (R / "provv-shared-runner-checkout-api.json").exists() else None
+ex = j(R / "exposure-sweep.json") if (R / "exposure-sweep.json").exists() else None
+data["exposure"] = {"summary": ex["summary"], "rows": [{k: r[k] for k in ("service", "advisory", "aliases", "summary", "severity", "package", "declared", "built",
+                    "in_build", "build_evidence", "owners", "deploy", "fix_version", "verdict", "why")} for r in ex["rows"] if r["verdict"] != "not-affected"]} if ex else None
+rb = j(R / "realbench.json") if (R / "realbench.json").exists() else None
+data["realbench"] = {"metrics": rb["metrics"], "caught": rb["caught"][:12],
+                     "general_examples": [{"ghsa": r["ghsa"], "lang": r["lang"], "cwe": r["cwe"], "reference": r["reference"], "file": r["file"],
+                                           "rules": [x for x in r["rules"] if x["tier"] == "general"][:2]}
+                                          for r in rb["rows"] if any(x["tier"] == "general" for x in r["rules"])][:40]} if rb else None
 data["scale_oss"] = j(R / "scale-oss.json") if (R / "scale-oss.json").exists() else None
 
 src = (ROOT / "site" / "index.src.html").read_text().replace("/*GLX*/", (ROOT / "site" / "glx.js").read_text())

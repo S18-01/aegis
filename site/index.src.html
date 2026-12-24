@@ -205,7 +205,7 @@ section{padding:96px 0}
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#"><i></i>Aegis</a>
-<div class="links"><a href="#system">System</a><a href="#scale">Scale</a><a href="#console">Fix → rule</a><a href="#triage">Triage</a><a href="#fleet">Fleet</a><a href="#ask">Ask</a><a href="#proof">Proof</a><a class="gh" href="https://github.com/S18-01/aegis">GitHub ↗</a></div></div></nav>
+<div class="links"><a href="#system">System</a><a href="#scale">Scale</a><a href="#console">Fix → rule</a><a href="#triage">Triage</a><a href="#real">Real-world</a><a href="#fleet">Fleet</a><a href="#exposure">Exposure</a><a href="#ask">Ask</a><a href="#proof">Proof</a><a class="gh" href="https://github.com/S18-01/aegis">GitHub ↗</a></div></div></nav>
 
 <header class="hero">
 <canvas id="hero3d" aria-hidden="true"></canvas>
@@ -243,7 +243,7 @@ section{padding:96px 0}
 </div></section>
 
 <section id="console"><div class="wrap">
-<div class="eyebrow reveal">01 · Patch-to-detector</div>
+<div class="eyebrow reveal">02 · Patch-to-detector</div>
 <h2 class="reveal">Watch a fix become a rule, <em>or get rejected trying.</em></h2>
 <p class="sub reveal">Every candidate, from the deterministic synthesizer or an LLM, runs five gates. Pick a fix to see each candidate move through them, then check the shipped rules on held-out code they never saw.</p>
 <div class="console reveal">
@@ -261,8 +261,20 @@ section{padding:96px 0}
 </div>
 </div></section>
 
+<section id="real"><div class="wrap">
+<div class="eyebrow reveal">03 · Measured on real advisories, not curated cases</div>
+<h2 class="reveal">943 real fixes. <em>Scored the way an interviewer would.</em></h2>
+<p class="sub reveal" id="rbsub"></p>
+<div class="scalegrid reveal" id="rbgrid"></div>
+<div class="grid2 reveal" style="margin-top:16px">
+  <div class="panel"><div class="box" style="border:0;background:none"><h5>By language and bug class <span>share of advisories with a general rule</span></h5><div class="tw"><table class="tbl" id="rbt"></table></div></div></div>
+  <div class="panel"><div class="box" style="border:0;background:none"><h5>Caught later, in other projects <span>temporal held-out</span></h5><div id="rbcaught" style="padding:12px 16px;display:grid;gap:10px;font-size:13.5px"></div></div></div>
+</div>
+<p class="note reveal" id="rbnote"></p>
+</div></section>
+
 <section id="triage" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-<div class="eyebrow reveal">02 · Triage the scanners you already run</div>
+<div class="eyebrow reveal">04 · Triage the scanners you already run</div>
 <h2 class="reveal">Less manual triage, <em>and nothing real thrown away.</em></h2>
 <p class="sub reveal">SARIF from CodeQL, Semgrep and Grype, plus Aegis's own access-control analysis. Findings are merged across tools, then backed with evidence: call paths from real entry points, tainted arguments, route types, SBOM imports. Each one is routed to its CODEOWNER, with a verified fix attached where one exists.</p>
 <div class="funnel reveal" id="funnel"></div>
@@ -271,15 +283,26 @@ section{padding:96px 0}
 </div></section>
 
 <section id="fleet"><div class="wrap">
-<div class="eyebrow reveal">03 · Assurance signal → admission</div>
+<div class="eyebrow reveal">05 · Build provenance → assurance signal → admission</div>
 <h2 class="reveal">Every service carries proof. <em>No clean proof, no deploy.</em></h2>
-<p class="sub reveal">For each service Aegis generates an SBOM with import evidence, checks where every dependency came from, and signs an in-toto attestation: pack, findings, call paths, verdicts. Kyverno and Rego decide admission from that attestation alone. Pick a service.</p>
+<p class="sub reveal">Every service is built hermetically and traced: the exact packages loaded, linked or compiled against, each hashed, signed as SLSA v1 provenance and checked against the SBOM. Then dependency origin, then an in-toto attestation with findings and call paths. Kyverno and Rego decide admission from those signed documents alone. Pick a service.</p>
 <div class="fleet reveal" id="svcs"></div>
 <div class="panel sdetail reveal" id="sdet"></div>
 </div></section>
 
+<section id="exposure"><div class="wrap">
+<div class="eyebrow reveal">06 · Fleet-wide exposure</div>
+<h2 class="reveal">"Who ships this?" <em>Answered from the build, not the SBOM.</em></h2>
+<p class="sub reveal" id="exsub"></p>
+<div class="funnel reveal" id="exfunnel"></div>
+<div class="tabs reveal" role="tablist" id="extabs"></div>
+<div class="panel reveal" style="margin-top:12px"><div class="tw"><table class="tbl" id="ext"></table></div></div>
+<button class="more-btn" id="exmore"></button>
+<p class="note reveal" id="exnote"></p>
+</div></section>
+
 <section id="ask" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-<div class="eyebrow reveal">04 · Ask any service</div>
+<div class="eyebrow reveal">07 · Ask any service</div>
 <h2 class="reveal">What went in, where it came from, <em>who owns the fix.</em></h2>
 <p class="sub reveal">A REST and gRPC API answers from the artifacts above, never from a model's memory. A model may route the question, but its pick is checked against a fixed tool list, and the answer is rendered from the evidence it returns.</p>
 <div class="ask reveal"><div class="panel qs" id="qs"></div>
@@ -287,7 +310,7 @@ section{padding:96px 0}
 </div></section>
 
 <section id="proof" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-<div class="eyebrow reveal">06 · Proof · inputs, targets and models change</div>
+<div class="eyebrow reveal">08 · Proof · inputs, targets and models change</div>
 <h2 class="reveal">Reliable when the code, the language <em>or the model changes.</em></h2>
 <div class="stat4 reveal" id="proofstats"></div>
 <div class="tabs reveal" role="tablist" id="ptabs"><button role="tab" aria-selected="true" data-t="mm">Metamorphic</button><button role="tab" data-t="inj">Prompt injection</button><button role="tab" data-t="ev">Eval harness</button><button role="tab" data-t="ag">Agent validator</button><button role="tab" data-t="fx">Fix-forward</button></div>
@@ -302,7 +325,7 @@ section{padding:96px 0}
 </div></section>
 
 <section id="run"><div class="wrap">
-<div class="eyebrow reveal">07 · Run it</div>
+<div class="eyebrow reveal">09 · Run it</div>
 <h2 class="reveal">Every number on this page is <em>reproducible.</em></h2>
 <div class="panel term reveal" style="margin-top:36px"><div class="bar"><i></i><i></i><i></i><span>bash</span><button id="copy">copy</button></div><pre id="cmds"></pre></div>
 </div></section>
@@ -378,6 +401,24 @@ function show(id){CUR=id;const e=D.explorer.find(x=>x.id===id);document.querySel
  if(window.GATE)GATE.load(e)}
 renderFilters();renderList();
 
+/* real-world benchmark */
+if(D.realbench){const M=D.realbench.metrics,T=M.temporal,pc=x=>(100*x).toFixed(1)+"%",S=M.sample||{};
+ $("#rbsub").innerHTML=`A seeded uniform sample of ${(S.attempted||0).toLocaleString()} reviewed advisories from the <b>${Object.values(S.pool||{}).reduce((a,b)=>a+b,0).toLocaleString()}</b> in the GitHub Advisory Database that link a fix commit (Python, Go, Java); ${M.all.advisories} had a usable source change: ${M.all.files.toLocaleString()} real files before and after the fix. Not curated, so most are logic bugs no call-level rule can express. They're counted, not hidden.`;
+ const nz=M.real_world_noise,nzAll=Object.values(nz).reduce((a,b)=>[a[0]+b.files_with_a_hit,a[1]+b.fixed_files],[0,0]);
+ $("#rbgrid").innerHTML=[[M.all.advisories,"real advisories, 3 languages",""],[M.all.files.toLocaleString(),"real vulnerable/fixed file pairs",""],
+  [pc(M.by_class["api-misuse"].general_rate),`of API-misuse fixes yield a general rule (${M.by_class["api-misuse"].advisories_with_general_rule}/${M.by_class["api-misuse"].advisories})`,"g"],
+  [pc(M.by_class.logic.general_rate),"of logic-bug fixes: not the target, reported anyway",""],
+  [T.caught,`later advisories caught by rules learned only from earlier ones (${T.test_advisories} tested)`,"g"],
+  [T.deployed_rules,`rules deployed after the learned noise filter dropped ${T.dropped_by_learned_noise_filter}`,""],
+  [(1000*nzAll[0]/Math.max(1,nzAll[1])).toFixed(1),`hits per 1k files of other projects' freshly fixed code`,""],
+  [(M.rules_by_tier["project-local"]||0).toLocaleString(),"project-local regression guards (never run fleet-wide)",""]]
+  .map(([b,t,c])=>`<div class="sg"><b class="${c}">${b}</b><span>${t}</span></div>`).join("");
+ $("#rbt").innerHTML=`<tr><th>language</th><th>advisories</th><th>API misuse</th><th>logic</th><th>any rule (gate)</th></tr>`+["python","go","java"].map(l=>{const L=M.by_lang[l];
+  return `<tr><td>${l}</td><td>${L.advisories}</td><td>${pc(L.by_class["api-misuse"].general_rate)} <span style="color:var(--mut)">of ${L.by_class["api-misuse"].advisories}</span></td><td>${pc(L.by_class.logic.general_rate)} <span style="color:var(--mut)">of ${L.by_class.logic.advisories}</span></td><td>${pc(L.gate_pass_rate)}</td></tr>`}).join("");
+ $("#rbcaught").innerHTML=D.realbench.caught.length?D.realbench.caught.slice(0,6).map(c=>`<div><span class="tag t-ok">caught</span> <a class="mono" href="${esc(c.reference)}" target="_blank" rel="noopener">${esc(c.caught)}</a> <span style="color:var(--mut)">${esc(c.lang)} · ${esc(c.cwe)} · ${esc(c.file.split("/").pop())}</span><div style="color:var(--mut);font-size:12.5px;margin-top:3px">rule ${esc(c.rule)}, learned from ${esc(c.learned_from)} (${esc(c.learned_cwe)}), a different project</div></div>`).join(""):
+  `<div style="color:var(--mut)">No later advisory was caught by an earlier rule in this sample (${T.test_api_misuse} API-misuse advisories in the test period). Reported as measured.</div>`;
+ $("#rbnote").innerHTML=`Split at ${esc((T.split_date||"").slice(0,10))}: rules learned from ${T.train_advisories} earlier advisories, tested on ${T.test_advisories} later ones in other projects. On real fixes the gate alone was too permissive: a refactor removes ordinary calls (Queue.add, ValueError) and a rule on them separates vulnerable from fixed. So every rule is tiered: a general rule must target a known sink or a security-relevant parameter; the rest are kept only as project-local regression guards. ${T.fires_on_fixed_code} later advisories still had a rule firing on their fixed code. Deterministic run; the model-proposer run is a CI job.`;}
+
 /* triage */
 const VT={exploitable:["t-ex","exploitable"],needs_review:["t-rv","needs review"],not_exploitable:["t-ok","closed"]};
 $("#funnel").innerHTML=[[IM.raw_findings,`findings from ${IM.tools.length} tools`,""],[IM.unique_issues,`issues after merging ${IM.duplicates_merged} duplicates`,""],
@@ -397,6 +438,18 @@ $("#queue").innerHTML=D.ingest.issues.map((i,k)=>{const[t,l]=VT[i.verdict];
 {let all=false;const Q=[...document.querySelectorAll("#queue .iss")],upd=()=>{Q.forEach((q,i)=>q.style.display=all||i<7?"":"none");$("#qmore").textContent=all?"Show fewer":`Show all ${Q.length} issues (${Q.length-7} more: closed with evidence)`};$("#qmore").onclick=()=>{all=!all;upd()};upd()}
 document.querySelectorAll(".iss>button").forEach(b=>b.onclick=()=>{const p=b.parentElement;p.classList.toggle("open");b.setAttribute("aria-expanded",p.classList.contains("open"))});
 
+/* provenance */
+function provHTML(s,b){const p=D.prov[s];if(!p)return `<div class="box"><h5>What went into it <span>SBOM only</span></h5></div>`;
+ const decl=new Set(b.sbom.components.map(c=>c.purl.replace(/^pkg:\w+\//,"").split("@")[0].toLowerCase()));
+ const used=p.used.map(u=>{const n=u.slice(0,u.lastIndexOf("@"));return `<span class="chip" style="${decl.has(n.toLowerCase())?"":"border-color:rgba(255,181,71,.45);color:var(--am)"}" title="${decl.has(n.toLowerCase())?"declared in the SBOM":"used by the build, missing from the SBOM"}">${esc(u)}</span>`}).join("")||`<span class="chip">standard library only</span>`;
+ const absent=p.not_in_build.map(n=>`<span class="chip" style="opacity:.55;text-decoration:line-through" title="${esc(n.why)}">${esc(n.name)} ${esc(n.version)}</span>`).join("");
+ const issues=p.deny.map(x=>`<div><span class="tag t-ex">deny</span> <span style="color:var(--mut)">${esc(x)}</span></div>`).join("")+p.warn.slice(0,2).map(x=>`<div><span class="tag t-rv">warn</span> <span style="color:var(--mut)">${esc(x)}</span></div>`).join("")+(p.warn.length>2?`<div style="color:var(--mut)">+${p.warn.length-2} more transitive packages missing from the SBOM</div>`:"");
+ return `<div class="box"><h5>What the build actually used <span>${p.verified?'<span class="good">SLSA v1 · verified</span>':'<span class="bad">provenance denied</span>'}</span></h5>
+  <div style="padding:12px 14px;display:grid;gap:10px"><div class="comps">${used}</div>
+  ${absent?`<div style="font-size:12.5px;color:var(--mut)">Declared, never in the build:</div><div class="comps">${absent}</div>`:""}
+  ${issues?`<div style="display:grid;gap:6px;font-size:13px">${issues}</div>`:""}
+  <div style="font-size:12px;color:var(--mut)" class="mono">builder ${esc((p.builder||"").replace("https://github.com/",""))} · ${esc(p.signature||"")}</div></div></div>`}
+
 /* fleet */
 const ADM=Object.fromEntries(D.admission.decisions.map(d=>[d.service,d]));
 const lampOf=s=>{const d=ADM[s];return !d?"warn":!d.allow?"deny":d.warn&&d.warn.length?"warn":"allow"};
@@ -410,12 +463,12 @@ function showSvc(s){document.querySelectorAll(".svc").forEach(b=>b.setAttribute(
  $("#sdet").innerHTML=`<div style="display:grid;gap:14px;align-content:start;min-width:0">
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h3 style="font-size:24px;letter-spacing:-.02em">${esc(s)}</h3>
    <span class="tag ${!d?"t-rv":d.allow?(d.warn.length?"t-rv":"t-ok"):"t-ex"}" style="font-size:12px;padding:6px 10px">${!d?"no attestation":d.allow?(d.warn.length?"admit · review":"admit"):"deny"}</span></div>
-  <div style="color:var(--mut);font-size:14px">${esc(d?(d.deny.concat(d.warn||[])).join(" · ")||"verified pack, fresh attestation, nothing reachable and exploitable":"")}</div>
+  <div style="color:var(--mut);font-size:14px;display:grid;gap:4px">${d?(d.deny.length?d.deny.filter(x=>!/missing from the SBOM/.test(x)).map(x=>`<div>✕ ${esc(x)}</div>`).join(""):"verified provenance and pack, fresh attestation, nothing reachable and exploitable")+(d.warn&&d.warn.length?`<div class="warn">${d.warn.length} warning(s): ${esc(d.warn.slice(0,1).join(""))}${d.warn.length>1?" …":""}</div>`:""):""}</div>
   ${fs.filter(f=>f.triage!=="not_exploitable").map(f=>`<div class="box"><h5>${esc(f.file)}:${f.line} <span class="${f.triage==="exploitable"?"bad":"warn"}">${f.triage.replace("_"," ")}</span></h5>
    <div style="padding:10px 14px;display:grid;gap:8px">${chainHTML(f.path,(f.rule||"").split(",")[0].replace(/^[^:]+:/,""))}${f.why?`<div style="font-size:13px;color:var(--mut)">${esc(f.why)}</div>`:""}</div></div>`).join("")||`<div class="box"><h5>findings <span class="good">nothing reachable and exploitable</span></h5></div>`}
  </div>
  <div style="display:grid;gap:14px;align-content:start;min-width:0">
-  <div class="box"><h5>What went into it <span>CycloneDX · import evidence</span></h5><div style="padding:12px 14px" class="comps">${b.sbom.components.map(c=>`<span class="chip" style="${c.usage==="not-imported"?"opacity:.5":""}">${esc(c.purl.replace("pkg:",""))} · ${c.usage}</span>`).join("")}</div></div>
+  ${provHTML(s,b)}
   <div class="box"><h5>Where it came from <span>origin checks</span></h5><div style="padding:12px 14px;display:grid;gap:8px;font-size:13px">${o.length?o.map(x=>`<div><span class="tag ${x.severity==="high"?"t-ex":"t-rv"}">${esc(x.check)}</span> <span style="color:var(--mut)">${esc(x.why)}</span></div>`).join(""):`<span class="good">no high or medium origin risks</span>`}</div></div>
   <div class="box"><h5>Attestation <span>in-toto · DSSE</span></h5><dl class="kv" style="padding:12px 14px">
    <dt>subject</dt><dd class="mono" style="font-size:12px;word-break:break-all">${esc((b.subject_sha256||"").slice(0,32))}…</dd>
@@ -426,12 +479,33 @@ function showSvc(s){document.querySelectorAll(".svc").forEach(b=>b.setAttribute(
  </div>`}
 document.querySelectorAll(".svc").forEach(b=>b.onclick=()=>showSvc(b.dataset.s));showSvc("catalog-api");
 
+/* exposure */
+if(D.exposure){const X=D.exposure,S=X.summary;
+ $("#exsub").innerHTML=`Every service checked against all <b>${S.advisories_in_database.toLocaleString()}</b> reviewed GitHub advisories in <b>${S.seconds}s</b>. Each match is joined with what the build really used (provenance), whether the vulnerable code is reachable, the CODEOWNER, and whether the service may deploy today.`;
+ $("#exfunnel").innerHTML=[[S.advisories_touching_fleet,"advisories touch a fleet package",""],[S.sbom_scanner_alerts,"alerts an SBOM-only scanner raises",""],
+  [S["declared-only"],"of those never in the build: dropped with evidence","good"],[S.transitive_only,"in transitive packages no SBOM lists: added","warn"],
+  [S.aegis_actionable,`actionable, routed to ${S.owners_to_notify.length} owners`,"bad"]].map(([b,t,c])=>`<div class="fn"><b class="${c}">${b}</b><span>${t}</span></div>`).join("");
+ const VX={"exposed":["t-ex","exposed"],"exposed-unproven":["t-ex","in build"],"present-unreachable":["t-rv","unreachable"],"declared-only":["t-ok","not in build"]};
+ const F=[["all","All"],["exposed-unproven","In the build"],["declared-only","Never in the build"],["admitted","On services allowed to deploy"]];let f="all",all=false;
+ $("#extabs").innerHTML=F.map(([k,l],i)=>`<button role="tab" aria-selected="${i===0}" data-f="${k}">${l}</button>`).join("");
+ const draw=()=>{const rows=X.rows.filter(r=>f==="all"||r.verdict===f||(f==="admitted"&&r.deploy==="admitted"&&r.verdict!=="declared-only"));
+  $("#ext").innerHTML=`<tr><th>service</th><th>package</th><th>advisory</th><th>verdict · evidence</th><th>owner · deploy</th></tr>`+rows.slice(0,all?999:10).map(r=>{const[t,l]=VX[r.verdict];
+   return `<tr><td class="mono">${esc(r.service)}</td><td class="mono" style="white-space:nowrap">${esc(r.package.replace(/^pkg:\w+\//,""))}@${esc(r.built||r.declared)}${r.declared===null?' <span class="warn">(transitive)</span>':""}${r.fix_version?`<div style="color:var(--mut);font-size:12px">fix ≥ ${esc(r.fix_version)}</div>`:""}</td>
+   <td><a href="https://github.com/advisories/${esc(r.advisory)}" target="_blank" rel="noopener" class="mono" style="font-size:12px">${esc(r.advisory)}</a><div style="color:var(--mut);font-size:12px">${esc((r.summary||"").slice(0,56))}</div></td>
+   <td style="min-width:180px"><span class="tag ${t}">${l}</span><div style="color:var(--mut);font-size:12.5px;margin-top:5px">${esc(r.verdict==="declared-only"?r.why.replace(/ \(VEX.*$/,"").replace(/^SBOM lists [^,]+, but it is /,""):r.build_evidence)}</div></td>
+   <td class="mono" style="font-size:12px">${esc(r.owners.join(" "))}<div class="${r.deploy==="admitted"?"warn":"bad"}">${esc(r.deploy)}</div></td></tr>`}).join("");
+  $("#exmore").style.display=rows.length>10?"":"none";$("#exmore").textContent=all?"Show fewer":`Show all ${rows.length}`};
+ document.querySelectorAll("#extabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#extabs button").forEach(x=>x.setAttribute("aria-selected",x===b));f=b.dataset.f;all=false;draw()});
+ $("#exmore").onclick=()=>{all=!all;draw()};draw();
+ const sh=D.prov_shared;
+ $("#exnote").innerHTML=`Advisories rarely name vulnerable functions, so for these real ones reachability is reported as unproven rather than guessed; the example advisory with symbols is traced to a call path (Fleet, above). `+(sh?`The same tracing on a shared, non-hermetic runner (this sandbox's global Python) found <b class="bad">${sh.deny.length} problems</b> in checkout-api's build: ${esc(sh.deny.filter(x=>/drift|startup/.test(x)).slice(0,3).join("; "))}. That's why builds here are hermetic.`:"");}
+
 /* ask */
 $("#qs").innerHTML=D.ask.map((a,k)=>`<button data-k="${k}">${esc(a.question)}</button>`).join("")+`<div class="note" style="margin:6px 4px 0;font-size:12.5px">Live: <code>POST /v1/ask</code>, or the <code>Ask</code> gRPC call</div>`;
 function showAsk(k){const a=D.ask[k];document.querySelectorAll("#qs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));
  $("#aroute").innerHTML=`routed to <span class="vio">${esc(a.routed_to.tool)}</span>(${esc(Object.entries(a.routed_to).filter(([x])=>x!=="tool").map(([x,y])=>x+"="+y).join(", "))})`;
- $("#atext").textContent=a.answer;const ep={build:"/build",dependency:"/dependencies/"+(a.routed_to.package||""),findings:"/findings",admission:"/admission",owner:"/v1/owners/"+(a.routed_to.owner||""),list:"/v1/services"}[a.routed_to.tool];
- $("#aep").textContent=a.routed_to.service?`GET /v1/services/${a.routed_to.service}${ep}`:"GET "+ep;$("#aev").textContent=JSON.stringify(a.evidence,null,2).slice(0,4000)}
+ $("#atext").textContent=a.answer;const ep={exposure:"/v1/exposure/"+(a.routed_to.package||"")+(a.routed_to.below?"@<"+a.routed_to.below:""),build:"/build",dependency:"/dependencies/"+(a.routed_to.package||""),findings:"/findings",admission:"/admission",owner:"/v1/owners/"+(a.routed_to.owner||""),list:"/v1/services"}[a.routed_to.tool];
+ $("#aep").textContent=a.routed_to.service&&a.routed_to.tool!=="exposure"?`GET /v1/services/${a.routed_to.service}${ep}`:"GET "+ep;$("#aev").textContent=JSON.stringify(a.evidence,null,2).slice(0,4000)}
 document.querySelectorAll("#qs button").forEach(b=>b.onclick=()=>showAsk(+b.dataset.k));showAsk(0);
 
 /* proof */

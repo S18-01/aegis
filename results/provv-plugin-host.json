@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "deny": [],
+  "warn": [],
+  "info": [
+    "requests 2.31.0 is declared but never imported in the source and never loaded by the build: component_not_present"
+  ],
+  "not_in_build": [
+    {
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0",
+      "why": "never imported in the source and never loaded by the build"
+    }
+  ],
+  "used": [
+    "pyyaml@5.1"
+  ],
+  "signature": "ed25519",
+  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "source": {
+    "digest": {
+      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+    },
+    "dirty": false,
+    "path": "examples/fleet/plugin-host",
+    "uri": "git+file:///home/claude/aegis-work@local"
+  }
+}

@@ -50,6 +50,26 @@ origin_waived(o) if {
 	time.parse_rfc3339_ns(e.expires) > input.now_ns
 }
 
+deny contains msg if {
+	some m in pred.provenance.deny
+	msg := sprintf("build provenance: %s", [m])
+}
+
+warn contains msg if {
+	some m in pred.provenance.warn
+	msg := sprintf("build provenance: %s", [m])
+}
+
+warn contains "no verified build provenance" if {
+	not input.strict
+	not pred.provenance
+}
+
+deny contains "no verified build provenance" if {
+	input.strict
+	not pred.provenance
+}
+
 # needs_review findings warn; with input.strict (the Enforce stage) they deny.
 warn contains msg if {
 	not input.strict
