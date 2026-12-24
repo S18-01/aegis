@@ -89,7 +89,7 @@ data["attest"] = {s_: {"findings": v["statement"]["predicate"]["findings"], "sum
                   for s_, v in store.att.items() if "statement" in v}
 data["check"] = j(R / "check-run.json")["output"]
 
-src = (ROOT / "site" / "index.src.html").read_text()
+src = (ROOT / "site" / "index.src.html").read_text().replace("/*GLX*/", (ROOT / "site" / "glx.js").read_text())
 out = src.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
 (ROOT / "site" / "index.html").write_text(out)
 print(f"site/index.html: {len(out) // 1024} KB, {len(explorer)} cases, {len(models)} model runs")
