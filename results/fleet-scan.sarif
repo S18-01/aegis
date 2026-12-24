@@ -96,7 +96,7 @@
         }
       },
       "properties": {
-        "pack_digest": "sha256:f63c515b40f9d03293cb950dff37bb67a0b56dcbe49527a2c9715172fed4a655",
+        "pack_digest": "sha256:b6076f862e70c3e0af31699e8fa1c970d177f2e0722fab6dd31c37f462352d5e",
         "pack_verification": "ed25519:05707942949fc66a"
       },
       "results": [

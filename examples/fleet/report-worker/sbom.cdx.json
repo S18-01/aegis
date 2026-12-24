@@ -1,25 +1,53 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:b2c9f69c-731d-5590-97f6-84e1cb1e1d81",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "report-worker"
+      "name": "report-worker",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d7ab689e23da5de835a75c0aff5354a2884ebae456def911727dec55ef6fc068"
+        }
+      ]
     }
   },
   "components": [
     {
       "type": "library",
-      "name": "pyyaml",
-      "version": "5.3.1",
-      "purl": "pkg:pypi/pyyaml@5.3.1"
+      "name": "jinja2",
+      "version": "3.1.2",
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
     },
     {
       "type": "library",
-      "name": "jinja2",
-      "version": "3.1.2",
-      "purl": "pkg:pypi/jinja2@3.1.2"
+      "name": "pyyaml",
+      "version": "5.3.1",
+      "purl": "pkg:pypi/pyyaml@5.3.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     }
   ]
 }

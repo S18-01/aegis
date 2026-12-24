@@ -1,11 +1,27 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:4a8f6203-347b-5e32-85c7-3a7ca93eeecb",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "plugin-host"
+      "name": "plugin-host",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a40d0a705450e9045b78deef62e2b4bd2df6e68787472ab731cb2ccf3a5c9140"
+        }
+      ]
     }
   },
   "components": [
@@ -13,13 +29,25 @@
       "type": "library",
       "name": "pyyaml",
       "version": "5.1",
-      "purl": "pkg:pypi/pyyaml@5.1"
+      "purl": "pkg:pypi/pyyaml@5.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     },
     {
       "type": "library",
       "name": "requests",
       "version": "2.31.0",
-      "purl": "pkg:pypi/requests@2.31.0"
+      "purl": "pkg:pypi/requests@2.31.0",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
     }
   ]
 }

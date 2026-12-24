@@ -1,25 +1,53 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:1489641e-cd92-55b9-aa9c-a267a97d6ec7",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "search-api"
+      "name": "search-api",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e855f658417ff4065b5a91d16afc5d3ade754eac2225e335e1617c8743db9f66"
+        }
+      ]
     }
   },
   "components": [
     {
       "type": "library",
-      "name": "pyyaml",
-      "version": "6.0.1",
-      "purl": "pkg:pypi/pyyaml@6.0.1"
+      "name": "fastapi",
+      "version": "0.110.0",
+      "purl": "pkg:pypi/fastapi@0.110.0",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     },
     {
       "type": "library",
-      "name": "fastapi",
-      "version": "0.110.0",
-      "purl": "pkg:pypi/fastapi@0.110.0"
+      "name": "pyyaml",
+      "version": "6.0.1",
+      "purl": "pkg:pypi/pyyaml@6.0.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@ h2{font:700 clamp(30px,4vw,48px)/1.04 var(--d);letter-spacing:-.02em}
 .st.affected{background:rgba(255,77,94,.14);color:#ff8a95} .st.under_investigation{background:rgba(255,191,60,.14);color:var(--am)} .st.not_affected{background:rgba(198,255,61,.12);color:var(--li)}
 .sv .why{color:var(--mut);font-size:14px;margin-top:6px}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font:12.5px var(--m)}
-.chain .nd{border:1px solid var(--line2);border-radius:7px;padding:5px 9px;background:var(--bg3)}
+.chain .nd{border:1px solid var(--line2);border-radius:7px;padding:5px 9px;background:var(--bg3);overflow-wrap:anywhere;max-width:100%}
 .chain .nd.v{border-color:rgba(255,77,94,.5);color:#ffb3bb}
 .chain .ar{color:var(--mut)}
 
@@ -135,6 +135,11 @@ h2{font:700 clamp(30px,4vw,48px)/1.04 var(--d);letter-spacing:-.02em}
 .bar .t{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden;display:flex}
 .bar .t i{display:block;height:100%}
 @media(max-width:560px){.bar{grid-template-columns:118px 1fr 70px}}
+
+/* fix-forward */
+const FX=D.autofix;
+$("#fxfun").innerHTML=`<div class="fn"><b>${FX.summary.findings}</b><span>findings across Python, Go and Java</span></div><div class="fn"><b class="good">${FX.summary.verified}</b><span>patches verified by re-scan</span></div><div class="fn"><b class="good">${FX.summary.safe}</b><span>safe: only add or harden what the fix used</span></div><div class="fn"><b class="warn">${FX.summary.findings-FX.summary.verified}</b><span>no replayable edit: left to a model or a person</span></div>`;
+$("#fxlist").innerHTML=FX.patches.filter(p=>p.diff).map(p=>`<div class="card"><h4>${esc(p.file)}:${p.line} <span class="${p.label==="safe"?"good":"warn"}">${p.label} · verified</span></h4><div class="diff">${p.diff.split("\n").filter(l=>l&&!l.startsWith("---")&&!l.startsWith("+++")&&!l.startsWith("@@")).map(l=>`<div class="${l[0]==="-"?"d":l[0]==="+"?"a":"c"}">${esc(l)}</div>`).join("")}</div></div>`).join("");
 
 /* guardrails */
 .g2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
@@ -160,7 +165,7 @@ footer p{max-width:85ch;margin-bottom:10px}
 <body>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z" stroke="#c6ff3d" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="#c6ff3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>AEGIS</a>
-  <div class="links"><a href="#pipeline">Pipeline</a><a href="#explorer">Explorer</a><a href="#robust">Robustness</a><a href="#triage">Triage</a><a href="#admission">Admission</a><a href="#evals">Evals</a><a class="pill" href="https://github.com/S18-01/aegis">GitHub</a></div>
+  <div class="links"><a href="#pipeline">Pipeline</a><a href="#explorer">Explorer</a><a href="#robust">Robustness</a><a href="#triage">Triage</a><a href="#admission">Admission</a><a href="#fix">Fix-forward</a><a href="#evals">Evals</a><a class="pill" href="https://github.com/S18-01/aegis">GitHub</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -271,7 +276,7 @@ footer p{max-width:85ch;margin-bottom:10px}
 
 <section id="admission"><div class="wrap">
   <div class="sh reveal"><div class="eyebrow">Assurance signal → admission</div><h2>No clean, signed signal, no deploy.</h2>
-  <p>Each service gets an in-toto attestation: the pack it was scanned with and how that was verified, every finding, whether it's reachable, and how triage judged it. Admission (Kyverno in-cluster, Rego anywhere) checks signature, subject digest, freshness and findings.</p></div>
+  <p>Each service gets an in-toto attestation. It binds the generated SBOM (with usage evidence), the rule pack and how that was verified, every finding, its call path from a real entry point in Python, Go or Java, and the triage verdict. Admission (Kyverno in-cluster, Rego anywhere) checks signature, subject digest, freshness and findings.</p></div>
   <div class="svc" id="adm"></div>
   <div class="g2" style="margin-top:16px">
     <div class="card"><h4>Owned, expiring exception <span>checkout-api</span></h4><pre class="json" id="admex"></pre></div>
@@ -291,6 +296,13 @@ footer p{max-width:85ch;margin-bottom:10px}
             operator: Equals
             value: 0</pre></div>
   </div>
+</div></section>
+
+<section id="fix"><div class="wrap">
+  <div class="sh reveal"><div class="eyebrow">Fix-forward</div><h2>The original fix, replayed everywhere and proven.</h2>
+  <p>The rule came from a fix, and the fix says what safe looks like. Aegis applies that same edit at every other finding, then accepts the patch only if the file still parses, the rule no longer matches, and no rule in the pack matches more than before. "Review" means the patch changes behaviour, so a person signs off.</p></div>
+  <div class="funnel" id="fxfun"></div>
+  <div class="g2" id="fxlist"></div>
 </div></section>
 
 <section id="evals"><div class="wrap">
@@ -413,9 +425,16 @@ $("#trdemo").innerHTML=D.triage_demo.map(r=>`<div class="card"><h4>${esc(r.id)} 
 $("#adm").innerHTML=D.admission.decisions.map(d=>{const st=d.allow?(d.warn.length?"under_investigation":"not_affected"):"affected";
  const lbl=d.allow?(d.warn.length?"admit · review":"admit"):"deny";
  return `<div class="sv ${st}"><div class="top"><span class="nm">${esc(d.service)}</span><span class="st ${st}">${lbl}</span><span class="mono" style="font-size:12.5px;color:var(--mut)">${d.summary.findings} finding(s) · ${d.summary.reachable_exploitable} reachable+exploitable · ${d.summary.needs_review} need review</span></div>
- <div class="why">${esc((d.deny.concat(d.warn)).join(" · ")||"verified pack, fresh attestation, nothing reachable and exploitable")}</div></div>`}).join("");
+ <div class="why">${esc((d.deny.concat(d.warn)).join(" · ")||"verified pack, fresh attestation, nothing reachable and exploitable")}</div>
+ ${d.findings.filter(f=>f.path).map(f=>`<div class="chain"><span class="nd">entry</span>${f.path.map(c=>`<span class="ar">→</span><span class="nd">${esc(c)}</span>`).join("")}<span class="ar">→</span><span class="nd v">${esc(f.rule)} · ${esc(f.file.split("/").pop())}:${f.line}</span></div>`).join("")}
+ ${(()=>{const b=D.sboms[d.service];if(!b)return"";return `<div class="chain">${b.components.map(c=>{const u=c.properties[0].value;return `<span class="nd" style="${u==="not-imported"?"opacity:.55":""}">${esc(c.purl.replace("pkg:",""))} · ${u}</span>`}).join("")}</div>`})()}</div>`}).join("");
 const WX=D.admission.with_exception;
 $("#admex").textContent=JSON.stringify({exception:WX.exceptions[0],decision:{allow:WX.allow,waived:WX.waived.map(w=>({rule:w.rule,owner:w.owner,expires:w.expires}))}},null,2);
+
+/* fix-forward */
+const FX=D.autofix;
+$("#fxfun").innerHTML=`<div class="fn"><b>${FX.summary.findings}</b><span>findings across Python, Go and Java</span></div><div class="fn"><b class="good">${FX.summary.verified}</b><span>patches verified by re-scan</span></div><div class="fn"><b class="good">${FX.summary.safe}</b><span>safe: only add or harden what the fix used</span></div><div class="fn"><b class="warn">${FX.summary.findings-FX.summary.verified}</b><span>no replayable edit: left to a model or a person</span></div>`;
+$("#fxlist").innerHTML=FX.patches.filter(p=>p.diff).map(p=>`<div class="card"><h4>${esc(p.file)}:${p.line} <span class="${p.label==="safe"?"good":"warn"}">${p.label} · verified</span></h4><div class="diff">${p.diff.split("\n").filter(l=>l&&!l.startsWith("---")&&!l.startsWith("+++")&&!l.startsWith("@@")).map(l=>`<div class="${l[0]==="-"?"d":l[0]==="+"?"a":"c"}">${esc(l)}</div>`).join("")}</div></div>`).join("");
 
 /* guardrails */
 $("#injsum").textContent=`${D.injection.filter(i=>i.signals.length).length}/${D.injection.length} flagged · impact ${B.injection_impact}`;

@@ -154,7 +154,7 @@ def match_facts(det: dict, facts: list[dict]) -> list[Match]:
     calls = [det["call"]] if isinstance(det["call"], str) else det["call"]
     out = []
     for f in facts:
-        if not call_matches(calls, f):
+        if "callee" not in f or not call_matches(calls, f):
             continue
         if not all(_kw_ok(f, k, c) for k, c in (det.get("kwargs") or {}).items()):
             continue
@@ -195,7 +195,8 @@ class FactCorpus:
             cache.write_text("".join(json.dumps(f) + "\n" for f in facts))
         self.by_tail: dict[str, list[dict]] = {}
         for f in facts:
-            self.by_tail.setdefault(f["callee"].rsplit(".", 1)[-1], []).append(f)
+            if "callee" in f:
+                self.by_tail.setdefault(f["callee"].rsplit(".", 1)[-1], []).append(f)
         self._memo: dict[str, list] = {}
 
     def __len__(self):

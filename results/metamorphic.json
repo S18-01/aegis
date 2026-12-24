@@ -1,7 +1,7 @@
 {
   "metrics": {
-    "units": 696,
-    "stable": 696,
+    "units": 702,
+    "stable": 702,
     "stability": 1.0,
     "by_transform": {
       "python:rename_locals": {
@@ -41,21 +41,21 @@
         "stability": 1.0
       },
       "go:alias_imports": {
-        "units": 47,
-        "stable": 47,
-        "skipped": 3,
+        "units": 48,
+        "stable": 48,
+        "skipped": 2,
         "stability": 1.0
       },
       "go:hoist_literals": {
-        "units": 49,
-        "stable": 49,
-        "skipped": 1,
+        "units": 50,
+        "stable": 50,
+        "skipped": 0,
         "stability": 1.0
       },
       "go:noise": {
-        "units": 49,
-        "stable": 49,
-        "skipped": 1,
+        "units": 50,
+        "stable": 50,
+        "skipped": 0,
         "stability": 1.0
       },
       "java:fully_qualify": {
@@ -71,9 +71,9 @@
         "stability": 1.0
       },
       "java:noise": {
-        "units": 46,
-        "stable": 46,
-        "skipped": 3,
+        "units": 49,
+        "stable": 49,
+        "skipped": 0,
         "stability": 1.0
       }
     }

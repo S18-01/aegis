@@ -1,11 +1,27 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:4b9264f5-245d-560c-85b6-ca487e0b3517",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "ledger-java"
+      "name": "ledger-java",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4b366e44b0f5c97316caca80a86b673838c9cd1e4c7ad22b273cd7f8ca21364"
+        }
+      ]
     }
   },
   "components": [
@@ -13,7 +29,25 @@
       "type": "library",
       "name": "com.fasterxml.jackson.core/jackson-databind",
       "version": "2.18.2",
-      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.2"
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.2",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "org.springframework/spring-web",
+      "version": "6.2.1",
+      "purl": "pkg:maven/org.springframework/spring-web@6.2.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "unknown"
+        }
+      ]
     }
   ]
 }

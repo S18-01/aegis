@@ -37,7 +37,7 @@ for row in base["cases"]:
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -66,6 +66,8 @@ data = {"baseline": base["metrics"], "explorer": explorer, "models": models,
         "admission": j(R / "admission.json"),
         "codeql": {lang: sorted(p.name for p in (ROOT / "codeql" / lang).glob("*.ql")) for lang in ("python", "go", "java")},
         "codeql_sample": (ROOT / "codeql" / "java" / "AEG-java-xxe-B1.ql").read_text().split("*/", 1)[1].strip(),
+        "autofix": j(R / "autofix.json"),
+        "sboms": {p.parent.name: json.loads(p.read_text()) for p in sorted((ROOT / "examples/fleet").glob("*/sbom.cdx.json"))},
         "codeql_diff": j(R / "codeql-diff.json")["summary"] if (R / "codeql-diff.json").exists() else None}
 
 src = (ROOT / "site" / "index.src.html").read_text()

@@ -40,6 +40,17 @@ type Fact struct {
 	BoundTo    string           `json:"bound_to,omitempty"`
 	LaterCalls []string         `json:"later_calls,omitempty"`
 	Snippet    string           `json:"snippet"`
+	Func       string           `json:"func,omitempty"`     // enclosing function (pkg.Func or pkg.Type.Method)
+	Handler    []string         `json:"handler,omitempty"`  // functions passed as arguments (handlers, callbacks)
+}
+
+// Def is a function definition record: {"def": "...", "file", "line", "exported"}.
+type Def struct {
+	Def      string `json:"def"`
+	File     string `json:"file"`
+	Line     int    `json:"line"`
+	Exported bool   `json:"exported,omitempty"`
+	Main     bool   `json:"main_pkg,omitempty"`
 }
 
 var sourceCalls = map[string]bool{
@@ -55,6 +66,9 @@ type fileCtx struct {
 	lines   []string
 	consts  map[string]any // current scope: names bound once to a literal (plus file-level consts)
 	fileC   map[string]any
+	pkg     string
+	curFunc string
+	defs    []Def
 }
 
 func (c *fileCtx) qualify(e ast.Expr, types map[string]string) (string, string) {
@@ -350,7 +364,26 @@ func (c *fileCtx) scope(params []*ast.Field, body ast.Node) {
 			if q == "" {
 				return true
 			}
-			f := &Fact{File: c.name, Callee: q, Method: m, Spread: x.Ellipsis.IsValid(), Args: []Value{}}
+			f := &Fact{File: c.name, Callee: q, Method: m, Spread: x.Ellipsis.IsValid(), Args: []Value{}, Func: c.curFunc}
+			if !strings.Contains(q, ".") && q != "" { // same-package function call
+				f.Callee = c.pkg + "." + q
+			}
+			for _, a := range x.Args { // functions handed to a router, server or goroutine
+				switch h := a.(type) {
+				case *ast.Ident:
+					if h.Name != "nil" && h.Name != "true" && h.Name != "false" {
+						f.Handler = append(f.Handler, c.pkg+"."+h.Name)
+					}
+				case *ast.FuncLit:
+					f.Handler = append(f.Handler, c.curFunc)
+				case *ast.SelectorExpr:
+					if id, ok := h.X.(*ast.Ident); ok {
+						if _, imp := c.imports[id.Name]; !imp {
+							f.Handler = append(f.Handler, c.pkg+".*."+h.Sel.Name)
+						}
+					}
+				}
+			}
 			for _, a := range x.Args {
 				f.Args = append(f.Args, c.value(a, tainted, types))
 			}
@@ -364,7 +397,7 @@ func (c *fileCtx) scope(params []*ast.Field, body ast.Node) {
 			if q == "{}" || q == "" {
 				return true
 			}
-			f := &Fact{File: c.name, Callee: q, Kwargs: map[string]Value{}, Args: []Value{}}
+			f := &Fact{File: c.name, Callee: q, Kwargs: map[string]Value{}, Args: []Value{}, Func: c.curFunc}
 			for _, el := range x.Elts {
 				if kv, ok := el.(*ast.KeyValueExpr); ok {
 					if k, ok := kv.Key.(*ast.Ident); ok {
@@ -388,7 +421,7 @@ func run(name string, src []byte, out *json.Encoder) error {
 	if err != nil {
 		return err
 	}
-	c := &fileCtx{fset: fset, src: src, imports: map[string]string{}, name: name}
+	c := &fileCtx{fset: fset, src: src, imports: map[string]string{}, name: name, pkg: f.Name.Name}
 	for _, im := range f.Imports {
 		p, _ := strconv.Unquote(im.Path.Value)
 		local := p[strings.LastIndex(p, "/")+1:]
@@ -417,11 +450,33 @@ func run(name string, src []byte, out *json.Encoder) error {
 		switch x := d.(type) {
 		case *ast.FuncDecl:
 			params := append([]*ast.Field{}, x.Type.Params.List...)
+			name := c.pkg + "." + x.Name.Name
+			if x.Recv != nil && len(x.Recv.List) > 0 {
+				t := x.Recv.List[0].Type
+				if st, ok := t.(*ast.StarExpr); ok {
+					t = st.X
+				}
+				if ix, ok := t.(*ast.IndexExpr); ok {
+					t = ix.X
+				}
+				if id, ok := t.(*ast.Ident); ok {
+					name = c.pkg + "." + id.Name + "." + x.Name.Name
+				}
+			}
+			c.curFunc = name
+			line, _ := c.snippet(x.Pos())
+			c.defs = append(c.defs, Def{Def: name, File: c.name, Line: line, Exported: x.Name.IsExported(), Main: c.pkg == "main"})
 			if x.Body != nil {
 				c.scope(params, x.Body)
 			}
 		case *ast.GenDecl:
+			c.curFunc = c.pkg + ".<init>"
 			c.scope(nil, x)
+		}
+	}
+	for _, d := range c.defs {
+		if err := out.Encode(d); err != nil {
+			return err
 		}
 	}
 	for _, fact := range c.facts {

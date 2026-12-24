@@ -1,31 +1,65 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:5997efb9-e9d7-513c-932b-f6138832e3a7",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "checkout-api"
+      "name": "checkout-api",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14e5da6f277fe54ca2866dd846d575a3922bf73d57547f43bbbef505a79106ca"
+        }
+      ]
     }
   },
   "components": [
     {
       "type": "library",
-      "name": "pyyaml",
-      "version": "5.3.1",
-      "purl": "pkg:pypi/pyyaml@5.3.1"
-    },
-    {
-      "type": "library",
       "name": "flask",
       "version": "2.2.5",
-      "purl": "pkg:pypi/flask@2.2.5"
+      "purl": "pkg:pypi/flask@2.2.5",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     },
     {
       "type": "library",
       "name": "jinja2",
       "version": "3.1.2",
-      "purl": "pkg:pypi/jinja2@3.1.2"
+      "purl": "pkg:pypi/jinja2@3.1.2",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyyaml",
+      "version": "5.3.1",
+      "purl": "pkg:pypi/pyyaml@5.3.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
     }
   ]
 }

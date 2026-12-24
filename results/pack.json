@@ -777,7 +777,7 @@
     }
   ],
   "provenance": {
-    "created": 1798081562,
+    "created": 1798109365,
     "model": null,
     "corpus_files": {
       "python": 10597,
@@ -1449,6 +1449,8 @@
       "model_gate_rejected": 0,
       "model_rules_kept": 0,
       "model_only_catches": 0,
+      "repair_rounds": 0,
+      "repair_rules_added": 0,
       "latency_p50_s": null,
       "latency_p95_s": null,
       "injection_cases": 6,
@@ -1463,5 +1465,5 @@
       }
     }
   },
-  "digest": "sha256:f63c515b40f9d03293cb950dff37bb67a0b56dcbe49527a2c9715172fed4a655"
+  "digest": "sha256:b6076f862e70c3e0af31699e8fa1c970d177f2e0722fab6dd31c37f462352d5e"
 }

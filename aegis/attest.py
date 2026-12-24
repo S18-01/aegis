@@ -46,10 +46,18 @@ def statement(subject_name: str, subject_sha256: str, predicate: dict) -> dict:
 
 
 def predicate(service: str, pack: dict, pack_verification: str, scan: list[dict], fleet_rows: list[dict],
-              triage_rows: list[dict] | None = None) -> dict:
+              triage_rows: list[dict] | None = None, service_dir: str | None = None) -> dict:
+    sbom = None
+    if service_dir and Path(service_dir, "sbom.cdx.json").exists():
+        raw = Path(service_dir, "sbom.cdx.json").read_bytes()
+        bom = json.loads(raw)
+        usage = [next((p["value"] for p in c.get("properties", []) if p["name"] == "aegis:usage"), "unknown")
+                 for c in bom.get("components", [])]
+        sbom = {"digest": "sha256:" + hashlib.sha256(raw).hexdigest(), "format": "CycloneDX " + bom.get("specVersion", "?"),
+                "components": len(usage), "not_imported": usage.count("not-imported")}
     status = next((r for r in fleet_rows if r["service"] == service), None)
     tri = {(t["finding"]["file"], t["finding"]["line"]): t for t in (triage_rows or [])}
-    findings = []
+    findings, graphs = [], {}
     for s in scan:
         t = tri.get((s["file"], s["line"]))
         reachable = bool(status and status["status"] == "affected" and any(
@@ -57,14 +65,24 @@ def predicate(service: str, pack: dict, pack_verification: str, scan: list[dict]
             for p in status.get("paths", [])))
         analysed = bool(status) and status["status"] in ("affected", "not_affected") and s["file"].endswith(".py")
         default = ("exploitable" if reachable else "not_exploitable") if analysed else "needs_review"
+        path = next((pp["chain"] for pp in (status or {}).get("paths", [])
+                     if pp["site"] == f"{os.path.basename(s['file'])}:{s['line']}"), None) if reachable else None
+        lang = {".go": "go", ".java": "java"}.get(os.path.splitext(s["file"])[1])
+        if lang and service_dir:
+            from . import reach_facts as RF
+            g = graphs.setdefault(lang, RF.build(service_dir, lang))
+            rule = next((r for r in pack["rules"] if r["id"] == s["rule"]), {})
+            default, rr = RF.triage(g, rule, s["file"], s["line"])
+            reachable, analysed, path = rr["status"] == "reachable", rr["status"] != "unknown", rr.get("path")
         findings.append({"rule": s["rule"], "file": s["file"], "line": s["line"], "reachable": reachable,
-                         "reachability_analysed": analysed, "triage": (t or {}).get("accepted", default)})
+                         "reachability_analysed": analysed, "path": path, "triage": (t or {}).get("accepted", default)})
     return {
         "scanner": {"name": "aegis", "version": "0.2.0"},
         "pack": {"digest": pack["digest"], "rules": len(pack["rules"]), "verification": pack_verification,
                  "verified": not pack_verification.startswith("UNVERIFIED")},
         "timestamp": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "vex_status": status["status"] if status else "not_present",
+        "sbom": sbom,
         "findings": findings,
         "summary": {"findings": len(findings),
                     "reachable_exploitable": sum(1 for f in findings if f["reachable"] and f["triage"] == "exploitable"),
@@ -125,6 +143,8 @@ def admit(stmt: dict, subject_sha256: str | None = None, exceptions: list[dict] 
         deny.append("attestation is for a different artifact")
     if not p["pack"]["verified"]:
         deny.append("scan used an unverified rule pack")
+    if p.get("sbom") is None:
+        warn.append("no SBOM bound to the attestation")
     age = now - dt.datetime.fromisoformat(p["timestamp"])
     if age > dt.timedelta(days=max_age_days):
         deny.append(f"attestation is {age.days} days old (max {max_age_days})")
@@ -175,7 +195,8 @@ def main(argv=None):
                  "line": r["locations"][0]["physicalLocation"]["region"]["startLine"]}
                 for r in runs if r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"].startswith(a.service + "/")]
         tri = json.loads(Path(a.triage).read_text())["rows"] if a.triage else None
-        pred = predicate(a.service, pack, a.pack_verification, scan, json.loads(Path(a.fleet).read_text())["rows"], tri)
+        pred = predicate(a.service, pack, a.pack_verification, scan, json.loads(Path(a.fleet).read_text())["rows"], tri,
+                         a.subject_dir)
         st = statement(a.service, dir_digest(a.subject_dir), pred)
         out = sign(st, a.key) if a.key else st
         Path(a.out).write_text(json.dumps(out, indent=2) + "\n")

@@ -32,6 +32,8 @@ def _key(v):
 
 
 def candidates_facts(pre: list[dict], post: list[dict], lang: str, case_id: str = "case") -> list[dict]:
+    pre = [f for f in pre if "callee" in f]
+    post = [f for f in post if "callee" in f]
     by_pat: dict[str, list[dict]] = {}
     for f in post:
         by_pat.setdefault(_pattern(f, lang), []).append(f)

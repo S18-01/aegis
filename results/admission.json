@@ -11,6 +11,11 @@
         {
           "file": "checkout/config.py",
           "line": 9,
+          "path": [
+            "app.import_cart",
+            "checkout.config.parse_cart",
+            "checkout.config._load"
+          ],
           "reachability_analysed": true,
           "reachable": true,
           "rule": "AEG-yaml-load-B2",
@@ -28,57 +33,68 @@
       "service": "ledger-java",
       "summary": {
         "findings": 1,
-        "needs_review": 1,
-        "reachable_exploitable": 0
+        "needs_review": 0,
+        "reachable_exploitable": 1
       },
       "findings": [
         {
           "file": "src/Importer.java",
           "line": 8,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "StatementController.upload",
+            "Importer.importStatement"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-java-xxe-B1",
-          "triage": "needs_review"
+          "triage": "exploitable"
         }
       ],
-      "allow": true,
-      "deny": [],
-      "warn": [
-        "finding AEG-java-xxe-B1 at src/Importer.java:8 needs review"
+      "allow": false,
+      "deny": [
+        "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)"
       ],
+      "warn": [],
       "waived": []
     },
     {
       "service": "payments-go",
       "summary": {
         "findings": 2,
-        "needs_review": 2,
-        "reachable_exploitable": 0
+        "needs_review": 0,
+        "reachable_exploitable": 2
       },
       "findings": [
         {
           "file": "main.go",
           "line": 19,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "main.main"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-go-http-no-timeout-B1",
-          "triage": "needs_review"
+          "triage": "exploitable"
         },
         {
           "file": "main.go",
           "line": 10,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "main.main",
+            "main.processorClient"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-go-tls-insecure-B3",
-          "triage": "needs_review"
+          "triage": "exploitable"
         }
       ],
-      "allow": true,
-      "deny": [],
-      "warn": [
-        "finding AEG-go-http-no-timeout-B1 at main.go:19 needs review",
-        "finding AEG-go-tls-insecure-B3 at main.go:10 needs review"
+      "allow": false,
+      "deny": [
+        "reachable exploitable finding AEG-go-http-no-timeout-B1 at main.go:19 (no exception)",
+        "reachable exploitable finding AEG-go-tls-insecure-B3 at main.go:10 (no exception)"
       ],
+      "warn": [],
       "waived": []
     },
     {
@@ -92,6 +108,7 @@
         {
           "file": "api.py",
           "line": 9,
+          "path": null,
           "reachability_analysed": true,
           "reachable": false,
           "rule": "AEG-yaml-load-B2",
@@ -121,6 +138,11 @@
       {
         "file": "checkout/config.py",
         "line": 9,
+        "path": [
+          "app.import_cart",
+          "checkout.config.parse_cart",
+          "checkout.config._load"
+        ],
         "reachability_analysed": true,
         "reachable": true,
         "rule": "AEG-yaml-load-B2",

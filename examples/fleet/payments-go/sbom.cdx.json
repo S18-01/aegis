@@ -1,11 +1,27 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
+  "serialNumber": "urn:uuid:88808e9e-f3f7-54d8-88aa-616385afe2a4",
   "version": 1,
   "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
     "component": {
       "type": "application",
-      "name": "payments-go"
+      "name": "payments-go",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "149b118ed272f363805af7c0c320fb26dabc34d4b3f1305bc59e1f789601506d"
+        }
+      ]
     }
   },
   "components": [
@@ -13,7 +29,13 @@
       "type": "library",
       "name": "golang.org/x/net",
       "version": "v0.33.0",
-      "purl": "pkg:golang/golang.org/x/net@v0.33.0"
+      "purl": "pkg:golang/golang.org/x/net@v0.33.0",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
     }
   ]
 }

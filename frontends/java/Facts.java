@@ -61,6 +61,8 @@ public class Facts {
         final StringBuilder out = new StringBuilder();
         final Map<String, Object> fieldConsts = new HashMap<>();
         SourcePositions sp;
+        String curFunc = "?";
+        final Map<String, String> fieldTypes = new HashMap<>();
 
         Unit(CompilationUnitTree cu, String file, String src) {
             this.cu = cu; this.file = file; this.src = src;
@@ -104,7 +106,10 @@ public class Facts {
     }
 
     static String callee(Unit u, Scope s, ExpressionTree fn) {
-        if (fn instanceof IdentifierTree id) return id.getName().toString(); // same-class method
+        if (fn instanceof IdentifierTree id) { // same-class method
+            String cur = u.curFunc;
+            return (cur.contains(".") ? cur.substring(0, cur.indexOf('.')) + "." : "") + id.getName();
+        }
         if (fn instanceof MemberSelectTree ms) {
             String m = ms.getIdentifier().toString();
             ExpressionTree r = ms.getExpression();
@@ -183,8 +188,41 @@ public class Facts {
         return new Val(false, null, name, formatted, tainted);
     }
 
-    static void scope(Unit u, MethodTree m) {
+    static final Set<String> ENTRY_ANNOTATIONS = Set.of("GetMapping", "PostMapping", "PutMapping", "DeleteMapping",
+            "PatchMapping", "RequestMapping", "GET", "POST", "PUT", "DELETE", "Path", "KafkaListener", "RabbitListener",
+            "Scheduled", "EventListener", "WebServlet", "MessageMapping", "JmsListener", "SqsListener");
+    static final Set<String> SERVLET = Set.of("doGet", "doPost", "doPut", "doDelete", "service");
+
+    static String entryKind(MethodTree m, ClassTree cls) {
+        for (AnnotationTree a : m.getModifiers().getAnnotations()) {
+            String n = a.getAnnotationType().toString();
+            n = n.substring(n.lastIndexOf('.') + 1);
+            if (ENTRY_ANNOTATIONS.contains(n)) return "annotated: @" + n;
+        }
+        if (m.getName().contentEquals("main") && m.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.STATIC))
+            return "main";
+        if (SERVLET.contains(m.getName().toString()) && cls != null && cls.getExtendsClause() != null
+                && cls.getExtendsClause().toString().endsWith("Servlet")) return "servlet: " + m.getName();
+        return null;
+    }
+
+    static void scope(Unit u, MethodTree m) { scope(u, m, null); }
+
+    static void scope(Unit u, MethodTree m, ClassTree cls) {
+        Scope s0 = null;
+        String cname = cls == null ? "?" : cls.getSimpleName().toString();
+        u.curFunc = cname + "." + m.getName();
+        long dpos = u.sp.getStartPosition(u.cu, m);
+        int dline = (int) u.cu.getLineMap().getLineNumber(dpos);
+        boolean pub = m.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.PUBLIC)
+                && cls != null && cls.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.PUBLIC);
+        String ek = entryKind(m, cls);
+        u.out.append("{\"def\":").append(esc(u.curFunc)).append(",\"file\":").append(esc(u.file))
+             .append(",\"line\":").append(dline).append(pub ? ",\"exported\":true" : "")
+             .append(ek != null ? ",\"entry\":" + esc(ek) : "").append("}\n");
         Scope s = new Scope();
+        s.types.putAll(u.fieldTypes);  // fields: private final Importer importer = ...
+        s.types.put("this", cls == null ? "?" : cls.getSimpleName().toString());
         for (VariableTree p : m.getParameters()) {
             String n = p.getName().toString();
             s.tainted.add(n);
@@ -266,6 +304,7 @@ public class Facts {
                     for (int i = 0; i < l.size(); i++) j.append(i > 0 ? "," : "").append(esc(l.get(i)));
                     j.append("]");
                 }
+                j.append(",\"func\":").append(esc(u.curFunc));
                 j.append(",\"snippet\":").append(esc(snip)).append("}\n");
                 u.out.append(j);
             }
@@ -296,6 +335,8 @@ public class Facts {
                 u.sp = Trees.instance(task).getSourcePositions();
                 new TreeScanner<Void, Void>() { // static final String ALG = "MD5";
                     @Override public Void visitVariable(VariableTree v, Void x) {
+                        String ft = v.getType() == null ? null : u.typeOf(v.getType());
+                        if (ft != null && !ft.equals("var")) u.fieldTypes.put(v.getName().toString(), ft);
                         if (v.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.FINAL)
                                 && v.getInitializer() instanceof LiteralTree lt)
                             u.fieldConsts.put(v.getName().toString(), lt.getValue());
@@ -304,7 +345,11 @@ public class Facts {
                     @Override public Void visitMethod(MethodTree m, Void x) { return null; }
                 }.scan(cu, null);
                 new TreeScanner<Void, Void>() {
-                    @Override public Void visitMethod(MethodTree m, Void x) { scope(u, m); return null; }
+                    ClassTree cls;
+                    @Override public Void visitClass(ClassTree c, Void x) {
+                        ClassTree prev = cls; cls = c; super.visitClass(c, x); cls = prev; return null;
+                    }
+                    @Override public Void visitMethod(MethodTree m, Void x) { scope(u, m, cls); return null; }
                 }.scan(cu, null);
                 System.out.print(u.out);
             }
