@@ -36,7 +36,7 @@ from __future__ import annotations
 import ast
 from dataclasses import dataclass
 
-ALLOWED_KEYS = {"id", "title", "cwe", "call", "kwargs", "args", "after", "lang", "severity", "message", "source"}
+ALLOWED_KEYS = {"id", "title", "cwe", "call", "kwargs", "args", "after", "unguarded", "lang", "severity", "message", "source"}
 AFTER_OPS = {"missing_call"}
 LANGS = {"python", "go", "java"}
 KWARG_OPS = {"missing", "equals", "not_in", "in"}
@@ -76,6 +76,14 @@ def validate_schema(d: dict) -> dict:
         if not isinstance(after, dict) or len(after) != 1 or next(iter(after)) not in AFTER_OPS \
                 or not isinstance(next(iter(after.values())), str) or not next(iter(after.values())).startswith("."):
             raise DetectorError('after: {"missing_call": ".method"}')
+    ug = d.get("unguarded")
+    if ug is not None:
+        by = ug.get("by") if isinstance(ug, dict) and set(ug) == {"by"} else None
+        if not isinstance(by, list) or not 1 <= len(by) <= 12 or not all(
+                isinstance(g, str) and g and len(g) <= 120 and all(c.isalnum() or c in "._" for c in g) for g in by):
+            raise DetectorError('unguarded: {"by": ["os.path.realpath", ".startswith", ...]} (1-12 names)')
+        if (d.get("lang") or "python") != "python":
+            raise DetectorError("unguarded is evaluated on Python only")
     if d.get("lang") is not None and d["lang"] not in LANGS:
         raise DetectorError(f"lang: one of {sorted(LANGS)}")
     if not d.get("kwargs") and not d.get("args") and not after and any(c.startswith(".") for c in calls):
@@ -396,9 +404,85 @@ def match_parsed(det: dict, pm: Parsed, filename: str = "<src>") -> list[Match]:
         tnt = pm.tainted.get(id(node), frozenset())
         if not all(_arg_ok(node, int(i), c, pm.alias, tnt, cst) for i, c in (det.get("args") or {}).items()):
             continue
+        if det.get("unguarded") and _guarded(node, det["unguarded"]["by"], pm):
+            continue
         ln = node.lineno
         out.append(Match(filename, ln, q, pm.lines[ln - 1].strip()[:160] if 0 < ln <= len(pm.lines) else ""))
     return out
+
+
+def _scopes(pm: "Parsed") -> dict:
+    """id(call) -> the innermost function (or module) containing it, computed once per parse."""
+    sc = getattr(pm, "_scopes", None)
+    if sc is None:
+        sc = {}
+        def walk(node, scope):
+            for ch in ast.iter_child_nodes(node):
+                s2 = ch if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) else scope
+                if isinstance(ch, ast.Call):
+                    sc[id(ch)] = s2
+                walk(ch, s2)
+        walk(pm.tree, pm.tree)
+        object.__setattr__(pm, "_scopes", sc)
+    return sc
+
+
+def _is_guard(call: ast.Call, by: list[str], pm: "Parsed") -> bool:
+    q = call_name(call, pm)
+    if q and q in by:
+        return True
+    tail = "." + call.func.attr if isinstance(call.func, ast.Attribute) else (call.func.id if isinstance(call.func, ast.Name) else None)
+    return bool(tail and (tail in by or tail.lstrip(".") in by))
+
+
+def _enclosing(pm: "Parsed", node: ast.AST):
+    """Innermost function containing node (or the module), found without caching anything on the parse."""
+    best = pm.tree
+    for f in ast.walk(pm.tree):
+        if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) and f.lineno <= node.lineno <= getattr(f, "end_lineno", f.lineno):
+            if best is pm.tree or f.lineno >= best.lineno:
+                best = f
+    return best
+
+
+def _calls_in_scope(scope):
+    """Calls in a function (or module) body, not descending into nested functions or classes."""
+    stack = list(ast.iter_child_nodes(scope))
+    while stack:
+        n = stack.pop()
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            continue
+        if isinstance(n, ast.Call):
+            yield n
+        stack.extend(ast.iter_child_nodes(n))
+
+
+def _guarded(sink: ast.Call, by: list[str], pm: "Parsed") -> bool:
+    """A guard call earlier in the same function, or wrapping the sink's arguments, counts as a guard.
+    Uses the per-parse scope index (bounded by the parse caches that hold parses)."""
+    sc = _scopes(pm)
+    scope = sc.get(id(sink))
+    members = getattr(pm, "_members", None)
+    if members is None:
+        members = {}
+        for c in pm.calls:
+            members.setdefault(id(sc.get(id(c))), []).append(c)
+        object.__setattr__(pm, "_members", members)
+    gcache = getattr(pm, "_guards", None)
+    if gcache is None:
+        gcache = {}
+        object.__setattr__(pm, "_guards", gcache)
+    key = (id(scope), tuple(by))
+    guards = gcache.get(key)
+    if guards is None:
+        guards = gcache[key] = [c for c in members.get(id(scope), ()) if _is_guard(c, by, pm)]
+    if not guards:
+        return False
+    pos = (sink.lineno, sink.col_offset)
+    if any((g.lineno, g.col_offset) < pos for g in guards if g is not sink):
+        return True
+    inside = {id(n) for n in ast.walk(sink) if n is not sink}
+    return any(id(g) in inside for g in guards)
 
 
 _PARSE_CACHE: "dict[tuple[int, str], Parsed | None]" = {}

@@ -3,10 +3,10 @@
     "all": {
       "advisories": 943,
       "files": 1713,
-      "advisories_with_rule": 362,
-      "gate_pass_rate": 0.3839,
-      "advisories_with_general_rule": 112,
-      "general_rate": 0.1188
+      "advisories_with_rule": 438,
+      "gate_pass_rate": 0.4645,
+      "advisories_with_general_rule": 115,
+      "general_rate": 0.122
     },
     "by_lang": {
       "go": {
@@ -64,26 +64,26 @@
       "python": {
         "advisories": 303,
         "files": 507,
-        "advisories_with_rule": 91,
-        "gate_pass_rate": 0.3003,
-        "advisories_with_general_rule": 31,
-        "general_rate": 0.1023,
+        "advisories_with_rule": 167,
+        "gate_pass_rate": 0.5512,
+        "advisories_with_general_rule": 34,
+        "general_rate": 0.1122,
         "by_class": {
           "api-misuse": {
             "advisories": 45,
             "files": 76,
-            "advisories_with_rule": 19,
-            "gate_pass_rate": 0.4222,
+            "advisories_with_rule": 34,
+            "gate_pass_rate": 0.7556,
             "advisories_with_general_rule": 12,
             "general_rate": 0.2667
           },
           "logic": {
             "advisories": 258,
             "files": 431,
-            "advisories_with_rule": 72,
-            "gate_pass_rate": 0.2791,
-            "advisories_with_general_rule": 19,
-            "general_rate": 0.0736
+            "advisories_with_rule": 133,
+            "gate_pass_rate": 0.5155,
+            "advisories_with_general_rule": 22,
+            "general_rate": 0.0853
           }
         }
       }
@@ -92,18 +92,18 @@
       "api-misuse": {
         "advisories": 149,
         "files": 267,
-        "advisories_with_rule": 67,
-        "gate_pass_rate": 0.4497,
+        "advisories_with_rule": 82,
+        "gate_pass_rate": 0.5503,
         "advisories_with_general_rule": 38,
         "general_rate": 0.255
       },
       "logic": {
         "advisories": 794,
         "files": 1446,
-        "advisories_with_rule": 295,
-        "gate_pass_rate": 0.3715,
-        "advisories_with_general_rule": 74,
-        "general_rate": 0.0932
+        "advisories_with_rule": 356,
+        "gate_pass_rate": 0.4484,
+        "advisories_with_general_rule": 77,
+        "general_rate": 0.097
       }
     },
     "temporal": {
@@ -114,15 +114,15 @@
         "python": "2026-03-09T19:51:35Z"
       },
       "train_advisories": 659,
-      "train_rules": 1055,
-      "train_general_rules": 206,
-      "dropped_by_learned_noise_filter": 16,
-      "deployed_rules": 190,
+      "train_rules": 1314,
+      "train_general_rules": 211,
+      "dropped_by_learned_noise_filter": 18,
+      "deployed_rules": 193,
       "test_advisories": 284,
       "test_api_misuse": 40,
       "caught": 2,
       "caught_api_misuse": 2,
-      "fires_on_fixed_code": 25,
+      "fires_on_fixed_code": 24,
       "recall_api_misuse": 0.05,
       "recall_all": 0.007
     },
@@ -139,8 +139,8 @@
       },
       "python": {
         "fixed_files": 153,
-        "files_with_a_hit": 10,
-        "per_1k_files": 65.4
+        "files_with_a_hit": 9,
+        "per_1k_files": 58.8
       }
     },
     "sample": {
@@ -157,13 +157,13 @@
     },
     "timing_s": {
       "parse": 61.4,
-      "derive": 722.9
+      "derive": 2416.5
     },
-    "rules": 1577,
-    "errors": 11,
+    "rules": 1927,
+    "errors": 33,
     "rules_by_tier": {
-      "general": 278,
-      "project-local": 1299
+      "general": 284,
+      "project-local": 1643
     },
     "model": null
   },
@@ -19832,7 +19832,23 @@
       "published": "2024-05-14T20:14:49Z",
       "reference": "https://github.com/scrapy/scrapy/commit/36287cb665ab4b0c65fd53181c9a0ef04990ada6",
       "file": "scrapy/downloadermiddlewares/redirect.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-23j4-mw76-5v7h-1-G1",
+          "tier": "project-local",
+          "call": "self._redirect_request_using_get"
+        },
+        {
+          "id": "AEG-GHSA-23j4-mw76-5v7h-1-G3",
+          "tier": "general",
+          "call": "self._redirect"
+        },
+        {
+          "id": "AEG-GHSA-23j4-mw76-5v7h-1-G6",
+          "tier": "project-local",
+          "call": "scrapy.utils.response.get_meta_refresh"
+        }
+      ]
     },
     {
       "id": "GHSA-23mf-xhv8-69c2-1",
@@ -19865,7 +19881,18 @@
       "published": "2026-06-12T18:29:59Z",
       "reference": "https://github.com/py-pdf/pypdf/commit/507d7c9aa6ea83389b954b9c3c0c528fe5d5da70",
       "file": "pypdf/_reader.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-248m-82v9-q6g6-1-G9",
+          "tier": "project-local",
+          "call": "xref_stream.get_data"
+        },
+        {
+          "id": "AEG-GHSA-248m-82v9-q6g6-1-G10",
+          "tier": "project-local",
+          "call": "xref_stream.get_data"
+        }
+      ]
     },
     {
       "id": "GHSA-24p2-j2jr-386w-1",
@@ -20008,7 +20035,33 @@
       "published": "2026-08-04T20:56:23Z",
       "reference": "https://github.com/open-webui/open-webui/commit/3ab2026262ef6f09810e4d235c5f9a9cb903e595",
       "file": "backend/open_webui/tools/knowledge_fs.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-2f54-p244-32q6-1-G1",
+          "tier": "project-local",
+          "call": "pattern.lower"
+        },
+        {
+          "id": "AEG-GHSA-2f54-p244-32q6-1-G2",
+          "tier": "project-local",
+          "call": "pattern.lower"
+        },
+        {
+          "id": "AEG-GHSA-2f54-p244-32q6-1-G3",
+          "tier": "project-local",
+          "call": "pattern.lower"
+        },
+        {
+          "id": "AEG-GHSA-2f54-p244-32q6-1-G4",
+          "tier": "project-local",
+          "call": "logging.getLogger().exception"
+        },
+        {
+          "id": "AEG-GHSA-2f54-p244-32q6-1-G5",
+          "tier": "project-local",
+          "call": "_execute_pipeline"
+        }
+      ]
     },
     {
       "id": "GHSA-2g5w-29q9-w6hx-1",
@@ -20019,7 +20072,18 @@
       "published": "2023-03-30T21:42:48Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/4419b0f0019c000db390b54d8b9d06e1d3670039",
       "file": "mindsdb/api/http/namespaces/file.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-2g5w-29q9-w6hx-1-G1",
+          "tier": "project-local",
+          "call": "flask.current_app.file_controller.save_file"
+        },
+        {
+          "id": "AEG-GHSA-2g5w-29q9-w6hx-1-G2",
+          "tier": "project-local",
+          "call": "os.rmdir"
+        }
+      ]
     },
     {
       "id": "GHSA-2g5w-29q9-w6hx-2",
@@ -20041,7 +20105,18 @@
       "published": "2026-09-29T23:11:51Z",
       "reference": "https://github.com/jpadilla/pyjwt/commit/ba4853a75fb9676362da17f67d0f64bd18afd4e1",
       "file": "jwt/jwks_client.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-2gx3-rcp4-g85q-1-G1",
+          "tier": "project-local",
+          "call": "JWKSetCache"
+        },
+        {
+          "id": "AEG-GHSA-2gx3-rcp4-g85q-1-G2",
+          "tier": "project-local",
+          "call": "JWKSetCache"
+        }
+      ]
     },
     {
       "id": "GHSA-2m34-jcjv-45xf-1",
@@ -20052,23 +20127,7 @@
       "published": "2020-06-05T16:24:28Z",
       "reference": "https://github.com/django/django/commit/1f2dd37f6fcefdd10ed44cb233b2e62b520afb38",
       "file": "django/contrib/admin/widgets.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-2m34-jcjv-45xf-1-B6",
-          "tier": "general",
-          "call": "django.utils.safestring.mark_safe"
-        },
-        {
-          "id": "AEG-GHSA-2m34-jcjv-45xf-1-B13",
-          "tier": "project-local",
-          "call": "self.url_parameters().items"
-        },
-        {
-          "id": "AEG-GHSA-2m34-jcjv-45xf-1-B7",
-          "tier": "general",
-          "call": "django.utils.safestring.mark_safe"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-2ppf-2m6f-6v6f-1",
@@ -20097,6 +20156,21 @@
           "call": "osc_lib.utils.find_resource"
         },
         {
+          "id": "AEG-GHSA-2ppf-2m6f-6v6f-2-G2",
+          "tier": "project-local",
+          "call": "access_rule._info.pop"
+        },
+        {
+          "id": "AEG-GHSA-2ppf-2m6f-6v6f-2-G5",
+          "tier": "project-local",
+          "call": "osc_lib.exceptions.CommandError"
+        },
+        {
+          "id": "AEG-GHSA-2ppf-2m6f-6v6f-2-G6",
+          "tier": "project-local",
+          "call": "identity_client.access_rules.delete"
+        },
+        {
           "id": "AEG-GHSA-2ppf-2m6f-6v6f-2-B7",
           "tier": "project-local",
           "call": "osc_lib.utils.find_resource"
@@ -20123,7 +20197,28 @@
       "published": "2026-08-28T18:47:29Z",
       "reference": "https://github.com/WeblateOrg/weblate/commit/19babc99b05f2cc299b5090f90f79d8181f25d79",
       "file": "weblate/api/views.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-2q2q-jr9g-v9rf-3-G1",
+          "tier": "project-local",
+          "call": "obj.projects.add"
+        },
+        {
+          "id": "AEG-GHSA-2q2q-jr9g-v9rf-3-G2",
+          "tier": "project-local",
+          "call": "obj.projects.add"
+        },
+        {
+          "id": "AEG-GHSA-2q2q-jr9g-v9rf-3-G9",
+          "tier": "project-local",
+          "call": "weblate.trans.models.Project.objects.get"
+        },
+        {
+          "id": "AEG-GHSA-2q2q-jr9g-v9rf-3-G10",
+          "tier": "project-local",
+          "call": "weblate.trans.models.Project.objects.get"
+        }
+      ]
     },
     {
       "id": "GHSA-2q8v-3gqq-4f8p-1",
@@ -20217,6 +20312,16 @@
       "file": "nova/virt/images.py",
       "rules": [
         {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-1-G1",
+          "tier": "project-local",
+          "call": "nova.openstack.common.log.getLogger().debug"
+        },
+        {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-1-G7",
+          "tier": "project-local",
+          "call": "convert_image"
+        },
+        {
           "id": "AEG-GHSA-2w87-5qcj-j6gx-1-B4",
           "tier": "general",
           "call": "fetch"
@@ -20242,6 +20347,26 @@
           "id": "AEG-GHSA-2w87-5qcj-j6gx-2-B25",
           "tier": "project-local",
           "call": "nova.exception.ImageTooLarge"
+        },
+        {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-2-G4",
+          "tier": "project-local",
+          "call": "nova.virt.libvirt.utils.get_disk_backing_file"
+        },
+        {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-2-G7",
+          "tier": "project-local",
+          "call": "os.path.basename().rpartition"
+        },
+        {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-2-G8",
+          "tier": "project-local",
+          "call": "nova.utils.remove_path_on_error"
+        },
+        {
+          "id": "AEG-GHSA-2w87-5qcj-j6gx-2-G9",
+          "tier": "project-local",
+          "call": "copy_qcow2_image"
         }
       ]
     },
@@ -20276,7 +20401,28 @@
       "published": "2026-04-04T04:18:43Z",
       "reference": "https://github.com/pyload/pyload/commit/4032e57d61d8f864e39f4dcfdb567527a50a9e1f",
       "file": "src/pyload/core/api/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-2wvg-62qm-gj33-1-G1",
+          "tier": "project-local",
+          "call": "self.check_urls"
+        },
+        {
+          "id": "AEG-GHSA-2wvg-62qm-gj33-1-G2",
+          "tier": "project-local",
+          "call": "self.check_urls"
+        },
+        {
+          "id": "AEG-GHSA-2wvg-62qm-gj33-1-G5",
+          "tier": "project-local",
+          "call": "get_url"
+        },
+        {
+          "id": "AEG-GHSA-2wvg-62qm-gj33-1-G6",
+          "tier": "project-local",
+          "call": "get_url"
+        }
+      ]
     },
     {
       "id": "GHSA-2wvg-62qm-gj33-2",
@@ -20303,6 +20449,21 @@
           "id": "AEG-GHSA-2xxc-73fv-36f7-1-B4",
           "tier": "general",
           "call": "eval().strip"
+        },
+        {
+          "id": "AEG-GHSA-2xxc-73fv-36f7-1-G4",
+          "tier": "project-local",
+          "call": "ast.unparse"
+        },
+        {
+          "id": "AEG-GHSA-2xxc-73fv-36f7-1-G10",
+          "tier": "project-local",
+          "call": "pandas.reset_option"
+        },
+        {
+          "id": "AEG-GHSA-2xxc-73fv-36f7-1-G12",
+          "tier": "project-local",
+          "call": "pandas.reset_option"
         }
       ]
     },
@@ -20326,7 +20487,18 @@
       "published": "2026-11-19T23:50:03Z",
       "reference": "https://github.com/nltk/nltk/commit/002bcf714ef8cb8baf94436f4be73e5516914412",
       "file": "nltk/data.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-32p6-cwhc-8r78-2-G4",
+          "tier": "project-local",
+          "call": "self._read().endswith"
+        },
+        {
+          "id": "AEG-GHSA-32p6-cwhc-8r78-2-G5",
+          "tier": "project-local",
+          "call": "self.linebuffer.pop().splitlines"
+        }
+      ]
     },
     {
       "id": "GHSA-32p6-cwhc-8r78-3",
@@ -20337,7 +20509,23 @@
       "published": "2026-11-19T23:50:03Z",
       "reference": "https://github.com/nltk/nltk/commit/002bcf714ef8cb8baf94436f4be73e5516914412",
       "file": "nltk/redos.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-32p6-cwhc-8r78-3-G1",
+          "tier": "project-local",
+          "call": "cost.append"
+        },
+        {
+          "id": "AEG-GHSA-32p6-cwhc-8r78-3-G3",
+          "tier": "project-local",
+          "call": "_skip_group_introducer"
+        },
+        {
+          "id": "AEG-GHSA-32p6-cwhc-8r78-3-G7",
+          "tier": "project-local",
+          "call": "cost.pop"
+        }
+      ]
     },
     {
       "id": "GHSA-339m-4qw5-j2g3-1",
@@ -20446,7 +20634,18 @@
       "published": "2022-08-23T00:00:19Z",
       "reference": "https://github.com/octoprint/octoprint/commit/1453076ee3e47fcab2dc73664ec2d61d3ef7fc4f",
       "file": "src/octoprint/server/api/access.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-39gf-864w-pxw4-1-G7",
+          "tier": "project-local",
+          "call": "octoprint.server.userManager.change_user_password"
+        },
+        {
+          "id": "AEG-GHSA-39gf-864w-pxw4-1-G8",
+          "tier": "project-local",
+          "call": "octoprint.server.userManager.change_user_password"
+        }
+      ]
     },
     {
       "id": "GHSA-3c37-wwvx-h642-1",
@@ -20512,68 +20711,7 @@
       "published": "2024-01-03T09:30:33Z",
       "reference": "https://github.com/PaddlePaddle/Paddle/commit/5ed9478fdef96a06eeec9093f9e768c97b094af3",
       "file": "python/paddle/jit/dy2static/convert_operators.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B7",
-          "tier": "project-local",
-          "call": "reduce_compare"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B20",
-          "tier": "project-local",
-          "call": "convert_logical_and"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B25",
-          "tier": "project-local",
-          "call": "paddle.any"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B28",
-          "tier": "project-local",
-          "call": "paddle.all"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B8",
-          "tier": "project-local",
-          "call": "reduce_compare"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B9",
-          "tier": "project-local",
-          "call": "reduce_compare"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B21",
-          "tier": "project-local",
-          "call": "convert_logical_and"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B22",
-          "tier": "project-local",
-          "call": "convert_logical_and"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B26",
-          "tier": "project-local",
-          "call": "paddle.any"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B27",
-          "tier": "project-local",
-          "call": "paddle.any"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B29",
-          "tier": "project-local",
-          "call": "paddle.all"
-        },
-        {
-          "id": "AEG-GHSA-3cr5-2446-8pg3-2-B30",
-          "tier": "project-local",
-          "call": "paddle.all"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-3j8r-jf9w-5cmh-1",
@@ -20584,7 +20722,38 @@
       "published": "2025-07-07T12:30:23Z",
       "reference": "https://github.com/run-llama/llama_index/commit/a86c96ae0e662492eeb471b658ae849a93f628ff",
       "file": "llama-index-integrations/readers/llama-index-readers-obsidian/llama_index/readers/obsidian/base.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G1",
+          "tier": "project-local",
+          "call": "doc.metadata.get"
+        },
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G2",
+          "tier": "project-local",
+          "call": "backlinks_map.get"
+        },
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G4",
+          "tier": "project-local",
+          "call": "docs.extend"
+        },
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G8",
+          "tier": "project-local",
+          "call": "self._extract_wikilinks"
+        },
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G9",
+          "tier": "project-local",
+          "call": "llama_index.readers.file.MarkdownReader"
+        },
+        {
+          "id": "AEG-GHSA-3j8r-jf9w-5cmh-1-G10",
+          "tier": "project-local",
+          "call": "self._extract_tasks"
+        }
+      ]
     },
     {
       "id": "GHSA-3pgj-pg6c-r5p7-1",
@@ -20628,7 +20797,53 @@
       "published": "2024-02-24T00:30:20Z",
       "reference": "https://github.com/mlflow/mlflow/commit/c43823750bffa5b6abcc086683b15a068513b67b",
       "file": "mlflow/recipes/cards/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G1",
+          "tier": "project-local",
+          "call": "packaging.version.Version"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G2",
+          "tier": "project-local",
+          "call": "packaging.version.Version"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G3",
+          "tier": "project-local",
+          "call": "packaging.version.Version"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G5",
+          "tier": "project-local",
+          "call": "styler.to_html"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G6",
+          "tier": "project-local",
+          "call": "styler.to_html"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G7",
+          "tier": "project-local",
+          "call": "styler.to_html"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G9",
+          "tier": "project-local",
+          "call": "styler.render"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G10",
+          "tier": "project-local",
+          "call": "styler.render"
+        },
+        {
+          "id": "AEG-GHSA-3v79-q7ph-j75h-1-G11",
+          "tier": "project-local",
+          "call": "styler.render"
+        }
+      ]
     },
     {
       "id": "GHSA-3v79-q7ph-j75h-2",
@@ -20706,6 +20921,26 @@
           "call": "esphome.codegen.new_Pvariable().set_password"
         },
         {
+          "id": "AEG-GHSA-48mj-p7x2-5jfm-1-G5",
+          "tier": "project-local",
+          "call": "esphome.core.CORE.relative_config_path"
+        },
+        {
+          "id": "AEG-GHSA-48mj-p7x2-5jfm-1-G6",
+          "tier": "project-local",
+          "call": "esphome.core.CORE.relative_config_path"
+        },
+        {
+          "id": "AEG-GHSA-48mj-p7x2-5jfm-1-G9",
+          "tier": "project-local",
+          "call": "esphome.codegen.new_Pvariable().set_css_include"
+        },
+        {
+          "id": "AEG-GHSA-48mj-p7x2-5jfm-1-G10",
+          "tier": "project-local",
+          "call": "esphome.codegen.new_Pvariable().set_css_include"
+        },
+        {
           "id": "AEG-GHSA-48mj-p7x2-5jfm-1-B2",
           "tier": "project-local",
           "call": "esphome.codegen.new_Pvariable().set_username"
@@ -20736,7 +20971,18 @@
       "published": "2026-01-09T19:48:57Z",
       "reference": "https://github.com/py-pdf/pypdf/commit/294165726b646bb7799be1cc787f593f2fdbcf45",
       "file": "pypdf/_doc_common.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4f6g-68pf-7vhv-1-G10",
+          "tier": "project-local",
+          "call": "inherit.items"
+        },
+        {
+          "id": "AEG-GHSA-4f6g-68pf-7vhv-1-G11",
+          "tier": "project-local",
+          "call": "inherit.items"
+        }
+      ]
     },
     {
       "id": "GHSA-4f6g-68pf-7vhv-2",
@@ -20752,6 +20998,11 @@
           "id": "AEG-GHSA-4f6g-68pf-7vhv-2-B18",
           "tier": "project-local",
           "call": "m.start().read_object_header"
+        },
+        {
+          "id": "AEG-GHSA-4f6g-68pf-7vhv-2-G7",
+          "tier": "project-local",
+          "call": "self.get_object().get"
         },
         {
           "id": "AEG-GHSA-4f6g-68pf-7vhv-2-B19",
@@ -20784,7 +21035,13 @@
       "published": "2026-08-17T17:20:48Z",
       "reference": "https://github.com/nicolargo/glances/commit/8d0f8276c2abd2e9d400bd6c84bdfba0dfcab065",
       "file": "glances/config.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4h34-v6r8-mmjc-1-G1",
+          "tier": "project-local",
+          "call": "options.items"
+        }
+      ]
     },
     {
       "id": "GHSA-4h34-v6r8-mmjc-2",
@@ -20828,7 +21085,13 @@
       "published": "2025-11-14T21:52:23Z",
       "reference": "https://github.com/AstrBotDevs/AstrBot/commit/d03e9fb90a0921a1bd10cf480bdacc9aaa246472",
       "file": "astrbot/dashboard/routes/auth.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4m32-cjv7-f425-3-G1",
+          "tier": "project-local",
+          "call": "jwt.encode"
+        }
+      ]
     },
     {
       "id": "GHSA-4m32-cjv7-f425-4",
@@ -20894,7 +21157,13 @@
       "published": "2026-09-10T15:09:20Z",
       "reference": "https://github.com/open-webui/open-webui/commit/fb5ef978bfb451c3f2221931e08e54250cec58ca",
       "file": "backend/open_webui/routers/auths.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4qg5-cxx4-g927-1-G8",
+          "tier": "project-local",
+          "call": "open_webui.models.users.Users.get_user_by_oauth_sub"
+        }
+      ]
     },
     {
       "id": "GHSA-4r4c-66gf-g9g5-1",
@@ -20916,7 +21185,48 @@
       "published": "2022-06-13T00:00:18Z",
       "reference": "https://github.com/Nuitka/Nuitka/commit/1765ffce2a9ab859853210337390de242cd80712",
       "file": "nuitka/__main__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G2",
+          "tier": "project-local",
+          "call": "nuitka.Options.parseArgs"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G3",
+          "tier": "project-local",
+          "call": "nuitka.Options.commentArgs"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G4",
+          "tier": "project-local",
+          "call": "nuitka.plugins.Plugins.activatePlugins"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G5",
+          "tier": "project-local",
+          "call": "nuitka.Options.isShowMemory"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G6",
+          "tier": "project-local",
+          "call": "nuitka.MainControl.main"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G8",
+          "tier": "project-local",
+          "call": "nuitka.utils.ReExecute.reExecuteNuitka"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G9",
+          "tier": "project-local",
+          "call": "nuitka.utils.MemoryUsage.startMemoryTracing"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-1-G10",
+          "tier": "project-local",
+          "call": "nuitka.importing.PreloadedPackages.setPreloadedPackagePaths"
+        }
+      ]
     },
     {
       "id": "GHSA-4v3r-hqr9-69jf-2",
@@ -20927,7 +21237,13 @@
       "published": "2022-06-13T00:00:18Z",
       "reference": "https://github.com/Nuitka/Nuitka/commit/1765ffce2a9ab859853210337390de242cd80712",
       "file": "nuitka/build/SconsCaching.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-2-G2",
+          "tier": "project-local",
+          "call": "nuitka.utils.FileOperations.getFileContents"
+        }
+      ]
     },
     {
       "id": "GHSA-4v3r-hqr9-69jf-3",
@@ -20938,7 +21254,28 @@
       "published": "2022-06-13T00:00:18Z",
       "reference": "https://github.com/Nuitka/Nuitka/commit/1765ffce2a9ab859853210337390de242cd80712",
       "file": "nuitka/nodes/NodeBases.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-3-G1",
+          "tier": "project-local",
+          "call": "extractKindAndArgsFromXML().fromXML"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-3-G2",
+          "tier": "project-local",
+          "call": "fromFlags"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-3-G3",
+          "tier": "project-local",
+          "call": "makeChild"
+        },
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-3-G4",
+          "tier": "project-local",
+          "call": "nuitka.Tracing.printLine"
+        }
+      ]
     },
     {
       "id": "GHSA-4v3r-hqr9-69jf-4",
@@ -20949,7 +21286,13 @@
       "published": "2022-06-13T00:00:18Z",
       "reference": "https://github.com/Nuitka/Nuitka/commit/1765ffce2a9ab859853210337390de242cd80712",
       "file": "nuitka/plugins/PluginBase.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-4v3r-hqr9-69jf-4-G1",
+          "tier": "project-local",
+          "call": "NamedTupleResult"
+        }
+      ]
     },
     {
       "id": "GHSA-4v3r-hqr9-69jf-5",
@@ -21004,7 +21347,28 @@
       "published": "2022-05-13T01:11:25Z",
       "reference": "https://github.com/pypa/pip/commit/043fe9f5700315d97f83609c1f59deece8f1b901",
       "file": "pip/commands/install.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-2-G3",
+          "tier": "project-local",
+          "call": "pip.req.RequirementSet"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-2-G6",
+          "tier": "project-local",
+          "call": "pip.locations.distutils_scheme"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-2-G9",
+          "tier": "project-local",
+          "call": "pip.req.RequirementSet().add_requirement"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-2-G10",
+          "tier": "project-local",
+          "call": "pip.req.parse_requirements"
+        }
+      ]
     },
     {
       "id": "GHSA-53mr-44pp-crf4-3",
@@ -21017,14 +21381,39 @@
       "file": "pip/commands/wheel.py",
       "rules": [
         {
-          "id": "AEG-GHSA-53mr-44pp-crf4-3-B32",
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G1",
           "tier": "project-local",
           "call": "pip.req.RequirementSet"
         },
         {
-          "id": "AEG-GHSA-53mr-44pp-crf4-3-B33",
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G4",
           "tier": "project-local",
-          "call": "pip.req.RequirementSet"
+          "call": "pip.req.RequirementSet().add_requirement"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G5",
+          "tier": "project-local",
+          "call": "pip.req.parse_requirements"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G7",
+          "tier": "project-local",
+          "call": "pip.wheel.WheelBuilder"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G8",
+          "tier": "project-local",
+          "call": "pip.req.InstallRequirement.from_line"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G9",
+          "tier": "project-local",
+          "call": "pip.req.InstallRequirement.from_editable"
+        },
+        {
+          "id": "AEG-GHSA-53mr-44pp-crf4-3-G10",
+          "tier": "project-local",
+          "call": "pip.wheel.WheelBuilder().build"
         }
       ]
     },
@@ -21037,33 +21426,7 @@
       "published": "2024-09-17T17:55:29Z",
       "reference": "https://github.com/getsentry/sentry/commit/590258255bcb3a5fa4c56f21297b6c99131cfb9d",
       "file": "src/sentry/api/endpoints/user_notification_settings_options_detail.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-54m3-95j9-v89j-1-B1",
-          "tier": "project-local",
-          "call": "sentry.models.notificationsettingoption.NotificationSettingOption.objects.get().delete"
-        },
-        {
-          "id": "AEG-GHSA-54m3-95j9-v89j-1-B2",
-          "tier": "project-local",
-          "call": "sentry.models.notificationsettingoption.NotificationSettingOption.objects.get"
-        },
-        {
-          "id": "AEG-GHSA-54m3-95j9-v89j-1-B3",
-          "tier": "project-local",
-          "call": "sentry.models.notificationsettingoption.NotificationSettingOption.objects.get"
-        },
-        {
-          "id": "AEG-GHSA-54m3-95j9-v89j-1-B4",
-          "tier": "project-local",
-          "call": "rest_framework.response.Response"
-        },
-        {
-          "id": "AEG-GHSA-54m3-95j9-v89j-1-B5",
-          "tier": "project-local",
-          "call": "rest_framework.response.Response"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-54qj-48vx-cr9f-1",
@@ -21085,7 +21448,23 @@
       "published": "2023-12-15T03:30:18Z",
       "reference": "https://github.com/mlflow/mlflow/commit/1da75dfcecd4d169e34809ade55748384e8af6c1",
       "file": "mlflow/utils/uri.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-554w-xh4j-8w64-1-G3",
+          "tier": "project-local",
+          "call": "is_file_uri"
+        },
+        {
+          "id": "AEG-GHSA-554w-xh4j-8w64-1-G5",
+          "tier": "project-local",
+          "call": "mlflow.utils.file_utils.local_file_uri_to_path().split"
+        },
+        {
+          "id": "AEG-GHSA-554w-xh4j-8w64-1-G8",
+          "tier": "project-local",
+          "call": "pathlib.PurePosixPath"
+        }
+      ]
     },
     {
       "id": "GHSA-57mc-wxv7-332q-1",
@@ -21153,12 +21532,32 @@
       "file": "airflow/models/dag.py",
       "rules": [
         {
-          "id": "AEG-GHSA-5946-8p38-vffp-1-B30",
+          "id": "AEG-GHSA-5946-8p38-vffp-1-G5",
           "tier": "project-local",
-          "call": ".create_dagrun"
+          "call": "copy.deepcopy().update"
         },
         {
-          "id": "AEG-GHSA-5946-8p38-vffp-1-B31",
+          "id": "AEG-GHSA-5946-8p38-vffp-1-G6",
+          "tier": "project-local",
+          "call": "copy.deepcopy().update"
+        },
+        {
+          "id": "AEG-GHSA-5946-8p38-vffp-1-G8",
+          "tier": "project-local",
+          "call": "copy.deepcopy().update"
+        },
+        {
+          "id": "AEG-GHSA-5946-8p38-vffp-1-G9",
+          "tier": "project-local",
+          "call": "copy.deepcopy().validate"
+        },
+        {
+          "id": "AEG-GHSA-5946-8p38-vffp-1-G10",
+          "tier": "project-local",
+          "call": "copy.deepcopy().validate"
+        },
+        {
+          "id": "AEG-GHSA-5946-8p38-vffp-1-B30",
           "tier": "project-local",
           "call": ".create_dagrun"
         }
@@ -21206,7 +21605,13 @@
       "published": "2023-12-20T06:30:25Z",
       "reference": "https://github.com/mlflow/mlflow/commit/8174250f83352a04c2d42079f414759060458555",
       "file": "mlflow/utils/request_utils.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-59v3-898r-qwhj-2-G1",
+          "tier": "project-local",
+          "call": "_get_request_session().request"
+        }
+      ]
     },
     {
       "id": "GHSA-5cpq-9538-jm2j-1",
@@ -21238,6 +21643,31 @@
           "id": "AEG-GHSA-5fqc-mrg8-w798-1-B5",
           "tier": "project-local",
           "call": "Index().commit"
+        },
+        {
+          "id": "AEG-GHSA-5fqc-mrg8-w798-1-G1",
+          "tier": "project-local",
+          "call": "self.index_filter"
+        },
+        {
+          "id": "AEG-GHSA-5fqc-mrg8-w798-1-G2",
+          "tier": "project-local",
+          "call": "self.index_filter"
+        },
+        {
+          "id": "AEG-GHSA-5fqc-mrg8-w798-1-G3",
+          "tier": "project-local",
+          "call": "self.index_filter"
+        },
+        {
+          "id": "AEG-GHSA-5fqc-mrg8-w798-1-G4",
+          "tier": "project-local",
+          "call": "self.index_filter"
+        },
+        {
+          "id": "AEG-GHSA-5fqc-mrg8-w798-1-G5",
+          "tier": "project-local",
+          "call": "self.index_filter"
         },
         {
           "id": "AEG-GHSA-5fqc-mrg8-w798-1-B6",
@@ -21373,6 +21803,11 @@
           "id": "AEG-GHSA-5hg3-6c2f-f3wr-2-B13",
           "tier": "general",
           "call": "urllib.parse.quote().startswith"
+        },
+        {
+          "id": "AEG-GHSA-5hg3-6c2f-f3wr-2-G2",
+          "tier": "project-local",
+          "call": "NoReverseMatch"
         }
       ]
     },
@@ -21396,7 +21831,18 @@
       "published": "2018-07-23T19:51:10Z",
       "reference": "https://github.com/django/django/commit/408c5c873ce1437c7eee9544ff279ecbad7e150a",
       "file": "django/contrib/csrf/middleware.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-5j2h-h5hg-3wf8-1-G1",
+          "tier": "project-local",
+          "call": "django.http.HttpResponseForbidden"
+        },
+        {
+          "id": "AEG-GHSA-5j2h-h5hg-3wf8-1-G2",
+          "tier": "project-local",
+          "call": "django.http.HttpResponseForbidden"
+        }
+      ]
     },
     {
       "id": "GHSA-5j2h-h5hg-3wf8-2",
@@ -21429,7 +21875,33 @@
       "published": "2026-07-22T22:37:15Z",
       "reference": "https://github.com/BerriAI/litellm/commit/6a15adcd64137d37f73dee76dfe7481f8c2d9196",
       "file": "litellm/llms/litellm_proxy/skills/sandbox_executor.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-5jmr-gcrj-2c9q-2-G3",
+          "tier": "general",
+          "call": "llm_sandbox.SandboxSession().run"
+        },
+        {
+          "id": "AEG-GHSA-5jmr-gcrj-2c9q-2-G4",
+          "tier": "general",
+          "call": "llm_sandbox.SandboxSession().run"
+        },
+        {
+          "id": "AEG-GHSA-5jmr-gcrj-2c9q-2-G5",
+          "tier": "project-local",
+          "call": "self._collect_generated_files"
+        },
+        {
+          "id": "AEG-GHSA-5jmr-gcrj-2c9q-2-G6",
+          "tier": "project-local",
+          "call": "self._collect_generated_files"
+        },
+        {
+          "id": "AEG-GHSA-5jmr-gcrj-2c9q-2-G9",
+          "tier": "project-local",
+          "call": "skill_files.items"
+        }
+      ]
     },
     {
       "id": "GHSA-5qwj-342r-h886-1",
@@ -21508,7 +21980,13 @@
       "published": "2024-03-16T09:30:35Z",
       "reference": "https://github.com/jazzband/djangorestframework-simplejwt/commit/14e8b2cf5fa0df954af82ff3926fa6d6c4ecf13e",
       "file": "rest_framework_simplejwt/tokens.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-5vcc-86wm-547q-1-G5",
+          "tier": "project-local",
+          "call": "get_md5_hash_password"
+        }
+      ]
     },
     {
       "id": "GHSA-5vcc-86wm-547q-2",
@@ -21530,7 +22008,23 @@
       "published": "2022-05-24T19:15:55Z",
       "reference": "https://github.com/furlongm/openvpn-monitor/commit/ddb9d31ef0ec56f578bdacf99ebe9d68455ed8ca",
       "file": "openvpn-monitor.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-5w5c-3g26-8mmc-1-G4",
+          "tier": "project-local",
+          "call": "self.vpns.items"
+        },
+        {
+          "id": "AEG-GHSA-5w5c-3g26-8mmc-1-G8",
+          "tier": "project-local",
+          "call": "geoip_data.endswith"
+        },
+        {
+          "id": "AEG-GHSA-5w5c-3g26-8mmc-1-G9",
+          "tier": "project-local",
+          "call": "geoip2.database.Reader"
+        }
+      ]
     },
     {
       "id": "GHSA-5xp3-jfq3-5q8x-1",
@@ -21541,7 +22035,13 @@
       "published": "2021-11-15T17:45:01Z",
       "reference": "https://github.com/pypa/pip/commit/e46bdda9711392fec0c45c1175bae6db847cb30b",
       "file": "src/pip/_internal/vcs/git.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-5xp3-jfq3-5q8x-1-G1",
+          "tier": "project-local",
+          "call": "refs.get"
+        }
+      ]
     },
     {
       "id": "GHSA-654x-cwwv-5j9c-1",
@@ -21585,7 +22085,28 @@
       "published": "2026-05-06T23:43:36Z",
       "reference": "https://github.com/Lookyloo/PlaywrightCapture/commit/49e289eba756e4fbac1322c33cfd111411562405",
       "file": "playwrightcapture/capture.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-687h-xw6f-q2qw-1-G1",
+          "tier": "project-local",
+          "call": "page.on"
+        },
+        {
+          "id": "AEG-GHSA-687h-xw6f-q2qw-1-G2",
+          "tier": "project-local",
+          "call": "page.goto"
+        },
+        {
+          "id": "AEG-GHSA-687h-xw6f-q2qw-1-G6",
+          "tier": "project-local",
+          "call": "page.bring_to_front"
+        },
+        {
+          "id": "AEG-GHSA-687h-xw6f-q2qw-1-G8",
+          "tier": "project-local",
+          "call": "page.expect_download"
+        }
+      ]
     },
     {
       "id": "GHSA-69rv-9gxw-r2jh-1",
@@ -21607,7 +22128,13 @@
       "published": "2026-11-10T15:56:59Z",
       "reference": "https://github.com/tmatens/compose-lint/commit/672bd11145621f787c295fb11f3a859cdec1b38d",
       "file": "src/compose_lint/_output.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-6f4g-xm8v-pgv6-1-G1",
+          "tier": "project-local",
+          "call": "_pattern().sub"
+        }
+      ]
     },
     {
       "id": "GHSA-6hwm-xvph-95vm-1",
@@ -21629,7 +22156,18 @@
       "published": "2026-09-01T20:27:20Z",
       "reference": "https://github.com/nltk/nltk/commit/1a3cd1764ab3deb084fb66d0ffb4873717659538",
       "file": "nltk/translate/api.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-6hwm-xvph-95vm-2-G1",
+          "tier": "project-local",
+          "call": "subprocess.Popen().communicate"
+        },
+        {
+          "id": "AEG-GHSA-6hwm-xvph-95vm-2-G3",
+          "tier": "project-local",
+          "call": "process.communicate().decode"
+        }
+      ]
     },
     {
       "id": "GHSA-6jp6-9rf9-gc66-1",
@@ -21640,7 +22178,33 @@
       "published": "2022-02-25T22:18:50Z",
       "reference": "https://github.com/WeblateOrg/weblate/commit/22d577b1f1e88665a88b4569380148030e0f8389",
       "file": "weblate/trans/views/reports.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-6jp6-9rf9-gc66-1-G2",
+          "tier": "project-local",
+          "call": "django.http.HttpResponse"
+        },
+        {
+          "id": "AEG-GHSA-6jp6-9rf9-gc66-1-G3",
+          "tier": "project-local",
+          "call": "language_format.format"
+        },
+        {
+          "id": "AEG-GHSA-6jp6-9rf9-gc66-1-G4",
+          "tier": "project-local",
+          "call": "translator_format.format"
+        },
+        {
+          "id": "AEG-GHSA-6jp6-9rf9-gc66-1-G5",
+          "tier": "project-local",
+          "call": "cell_name.format"
+        },
+        {
+          "id": "AEG-GHSA-6jp6-9rf9-gc66-1-G6",
+          "tier": "project-local",
+          "call": "cell_count.format"
+        }
+      ]
     },
     {
       "id": "GHSA-6m97-7527-mh74-1",
@@ -21684,43 +22248,7 @@
       "published": "2024-02-29T12:31:06Z",
       "reference": "https://github.com/apache/airflow/commit/08d25607abe8593ecb90a84e338896bb79692d7b",
       "file": "airflow/api_connexion/endpoints/import_error_endpoint.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B1",
-          "tier": "project-local",
-          "call": "airflow.api_connexion.parameters.apply_sorting().join"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B4",
-          "tier": "project-local",
-          "call": "sqlalchemy.select().join"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B7",
-          "tier": "project-local",
-          "call": "airflow.api_connexion.parameters.apply_sorting().offset"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B2",
-          "tier": "project-local",
-          "call": "airflow.api_connexion.parameters.apply_sorting().join"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B5",
-          "tier": "project-local",
-          "call": "sqlalchemy.select().join"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B8",
-          "tier": "project-local",
-          "call": "airflow.api_connexion.parameters.apply_sorting().offset"
-        },
-        {
-          "id": "AEG-GHSA-6v6w-h8m6-7mv2-1-B9",
-          "tier": "project-local",
-          "call": "airflow.api_connexion.parameters.apply_sorting().offset"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-6v6w-h8m6-7mv2-2",
@@ -21731,7 +22259,13 @@
       "published": "2024-02-29T12:31:06Z",
       "reference": "https://github.com/apache/airflow/commit/08d25607abe8593ecb90a84e338896bb79692d7b",
       "file": "airflow/www/views.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-6v6w-h8m6-7mv2-2-G2",
+          "tier": "project-local",
+          "call": "airflow.plugins_manager.import_errors.items"
+        }
+      ]
     },
     {
       "id": "GHSA-6vgw-5pg2-w6jp-1",
@@ -21769,18 +22303,7 @@
       "published": "2026-08-17T17:20:24Z",
       "reference": "https://github.com/nicolargo/glances/commit/ea4cf2f54f0d961e24aa0b24fff9584bab39db93",
       "file": "glances/actions.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-73wf-9vmv-5pv9-1-B5",
-          "tier": "project-local",
-          "call": "v.replace().replace"
-        },
-        {
-          "id": "AEG-GHSA-73wf-9vmv-5pv9-1-B4",
-          "tier": "project-local",
-          "call": "v.replace().replace"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-7488-6r32-c95q-1",
@@ -21791,7 +22314,18 @@
       "published": "2026-07-22T22:38:33Z",
       "reference": "https://github.com/BerriAI/litellm/commit/73869f0faf7d11ee21adcb5f91b8c33a340b6c2c",
       "file": "litellm/proxy/_experimental/mcp_server/auth/user_api_key_auth_mcp.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-7488-6r32-c95q-1-G1",
+          "tier": "project-local",
+          "call": "litellm.proxy._types.UserAPIKeyAuth"
+        },
+        {
+          "id": "AEG-GHSA-7488-6r32-c95q-1-G5",
+          "tier": "project-local",
+          "call": "litellm.proxy.auth.user_api_key_auth.user_api_key_auth"
+        }
+      ]
     },
     {
       "id": "GHSA-74m5-2c7w-9w3x-1",
@@ -21812,6 +22346,26 @@
           "id": "AEG-GHSA-74m5-2c7w-9w3x-1-B7",
           "tier": "project-local",
           "call": "starlette.datastructures.UploadFile().seek"
+        },
+        {
+          "id": "AEG-GHSA-74m5-2c7w-9w3x-1-G1",
+          "tier": "project-local",
+          "call": "multipart.MultipartParser().finalize"
+        },
+        {
+          "id": "AEG-GHSA-74m5-2c7w-9w3x-1-G2",
+          "tier": "project-local",
+          "call": "multipart.MultipartParser().finalize"
+        },
+        {
+          "id": "AEG-GHSA-74m5-2c7w-9w3x-1-G3",
+          "tier": "project-local",
+          "call": "multipart.MultipartParser().finalize"
+        },
+        {
+          "id": "AEG-GHSA-74m5-2c7w-9w3x-1-G4",
+          "tier": "project-local",
+          "call": "multipart.MultipartParser().finalize"
         },
         {
           "id": "AEG-GHSA-74m5-2c7w-9w3x-1-B2",
@@ -21891,7 +22445,13 @@
       "published": "2026-05-15T03:30:37Z",
       "reference": "https://github.com/mlflow/mlflow/commit/bb62e773263c14e9ba4d1a82fe72d0de2442c6aa",
       "file": "mlflow/server/auth/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-75cm-x2w3-8mgf-1-G4",
+          "tier": "project-local",
+          "call": "e.get_http_status_code"
+        }
+      ]
     },
     {
       "id": "GHSA-75mc-3pjc-727q-1",
@@ -21924,7 +22484,18 @@
       "published": "2026-06-26T21:03:43Z",
       "reference": "https://github.com/webcomics/dosage/commit/b91fd5cc3889aed3d9cc81b98834648197b2859a",
       "file": "dosagelib/events.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-75mw-h36v-2jv7-1-G5",
+          "tier": "project-local",
+          "call": "util.rfc822date"
+        },
+        {
+          "id": "AEG-GHSA-75mw-h36v-2jv7-1-G6",
+          "tier": "project-local",
+          "call": "self.rss.addItem"
+        }
+      ]
     },
     {
       "id": "GHSA-7fqg-chmv-c89g-1",
@@ -21957,7 +22528,23 @@
       "published": "2026-12-08T23:39:59Z",
       "reference": "https://github.com/django-cms/django-cms/commit/39699ff18abf392222fd62c7f1acdff219ec0cb9",
       "file": "cms/models/pagemodel.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-7fqg-chmv-c89g-3-G1",
+          "tier": "project-local",
+          "call": "self._clear_internal_cache"
+        },
+        {
+          "id": "AEG-GHSA-7fqg-chmv-c89g-3-G3",
+          "tier": "project-local",
+          "call": "self.move"
+        },
+        {
+          "id": "AEG-GHSA-7fqg-chmv-c89g-3-G7",
+          "tier": "project-local",
+          "call": "self.refresh_from_db"
+        }
+      ]
     },
     {
       "id": "GHSA-7fqg-chmv-c89g-4",
@@ -21979,7 +22566,18 @@
       "published": "2026-05-22T17:27:56Z",
       "reference": "https://github.com/vovchic17/aiosend/commit/db20f0a742209dfac181863d398ec5112687efa4",
       "file": "aiosend/webhook/aiohttp_manager.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-1-G1",
+          "tier": "project-local",
+          "call": "aiohttp.web.json_response"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-1-G2",
+          "tier": "project-local",
+          "call": "feed_update"
+        }
+      ]
     },
     {
       "id": "GHSA-7m8f-hgjq-8gc9-2",
@@ -21995,6 +22593,46 @@
           "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-B4",
           "tier": "project-local",
           "call": "aiosend.types.Update.model_validate"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G1",
+          "tier": "project-local",
+          "call": "headers.get"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G2",
+          "tier": "project-local",
+          "call": "hmac.HMAC"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G3",
+          "tier": "project-local",
+          "call": "self.propagate_event"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G4",
+          "tier": "project-local",
+          "call": "self.propagate_event"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G5",
+          "tier": "project-local",
+          "call": "aiosend.loggers.webhook.info"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G6",
+          "tier": "project-local",
+          "call": "aiosend.loggers.webhook.info"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G7",
+          "tier": "project-local",
+          "call": "aiosend.loggers.webhook.exception"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-G8",
+          "tier": "project-local",
+          "call": "aiosend.loggers.webhook.exception"
         },
         {
           "id": "AEG-GHSA-7m8f-hgjq-8gc9-2-B5",
@@ -22022,7 +22660,18 @@
       "published": "2026-05-22T17:27:56Z",
       "reference": "https://github.com/vovchic17/aiosend/commit/db20f0a742209dfac181863d398ec5112687efa4",
       "file": "aiosend/webhook/fastapi_manager.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-3-G1",
+          "tier": "project-local",
+          "call": "feed_update"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-3-G2",
+          "tier": "project-local",
+          "call": "fastapi.HTTPException"
+        }
+      ]
     },
     {
       "id": "GHSA-7m8f-hgjq-8gc9-4",
@@ -22038,6 +22687,11 @@
           "id": "AEG-GHSA-7m8f-hgjq-8gc9-4-B1",
           "tier": "project-local",
           "call": "flask.request.get_json"
+        },
+        {
+          "id": "AEG-GHSA-7m8f-hgjq-8gc9-4-G1",
+          "tier": "project-local",
+          "call": "feed_update"
         }
       ]
     },
@@ -22050,7 +22704,38 @@
       "published": "2021-04-20T16:40:27Z",
       "reference": "https://github.com/apache/airflow/commit/2f3b1c780472afd4c8a93633e6633feb7083792e",
       "file": "airflow/www/app.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G5",
+          "tier": "project-local",
+          "call": "flask_wtf.csrf.CSRFProtect().init_app"
+        },
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G6",
+          "tier": "project-local",
+          "call": "flask_wtf.csrf.CSRFProtect().init_app"
+        },
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G7",
+          "tier": "project-local",
+          "call": "airflow.load_login"
+        },
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G8",
+          "tier": "project-local",
+          "call": "airflow.load_login"
+        },
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G9",
+          "tier": "project-local",
+          "call": "airflow.login.LOGIN_MANAGER.init_app"
+        },
+        {
+          "id": "AEG-GHSA-7mx5-x372-xh87-1-G10",
+          "tier": "project-local",
+          "call": "airflow.login.LOGIN_MANAGER.init_app"
+        }
+      ]
     },
     {
       "id": "GHSA-83vg-56qc-22m7-1",
@@ -22083,7 +22768,18 @@
       "published": "2019-03-12T15:16:12Z",
       "reference": "https://github.com/marshmallow-code/webargs/commit/716bd8d1f24c84aaf99170efaa17d1d34206f6c0",
       "file": "src/webargs/core.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-8554-jxcw-454q-2-G1",
+          "tier": "project-local",
+          "call": "self._get_schema"
+        },
+        {
+          "id": "AEG-GHSA-8554-jxcw-454q-2-G5",
+          "tier": "project-local",
+          "call": "self._get_schema().load"
+        }
+      ]
     },
     {
       "id": "GHSA-8554-jxcw-454q-3",
@@ -22133,7 +22829,28 @@
       "published": "2026-11-19T23:53:18Z",
       "reference": "https://github.com/nltk/nltk/commit/0e474a7d73c95b42aa2c792f364e4f9bf4096c56",
       "file": "nltk/util.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-8846-p9w9-5frf-1-G2",
+          "tier": "project-local",
+          "call": "traversed.add"
+        },
+        {
+          "id": "AEG-GHSA-8846-p9w9-5frf-1-G3",
+          "tier": "project-local",
+          "call": "acyclic_depth_first"
+        },
+        {
+          "id": "AEG-GHSA-8846-p9w9-5frf-1-G5",
+          "tier": "project-local",
+          "call": "acyclic_branches_depth_first"
+        },
+        {
+          "id": "AEG-GHSA-8846-p9w9-5frf-1-G6",
+          "tier": "project-local",
+          "call": "traversed.union"
+        }
+      ]
     },
     {
       "id": "GHSA-894q-wpg5-mf2h-1",
@@ -22144,7 +22861,23 @@
       "published": "2022-12-10T12:30:18Z",
       "reference": "https://github.com/RDFLib/pyrdfa3/commit/ffd1d62dd50d5f4190013b39cedcdfbd81f3ce3e",
       "file": "pyRdfa/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-894q-wpg5-mf2h-1-G1",
+          "tier": "project-local",
+          "call": "pyRdfa().rdf_from_source"
+        },
+        {
+          "id": "AEG-GHSA-894q-wpg5-mf2h-1-G7",
+          "tier": "project-local",
+          "call": "sys.exc_info().print_exc"
+        },
+        {
+          "id": "AEG-GHSA-894q-wpg5-mf2h-1-G9",
+          "tier": "project-local",
+          "call": "StringIO.StringIO().getvalue"
+        }
+      ]
     },
     {
       "id": "GHSA-89p3-fcch-88ph-1",
@@ -22155,13 +22888,7 @@
       "published": "2026-11-14T00:08:50Z",
       "reference": "https://github.com/nltk/nltk/commit/0bb5b947bd235b950cf2f90e893a498e16da0fe3",
       "file": "nltk/ccg/lexicon.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-89p3-fcch-88ph-1-B1",
-          "tier": "project-local",
-          "call": "matchBrackets().startswith"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-89px-ww3j-g2mm-1",
@@ -22222,18 +22949,7 @@
       "published": "2019-04-12T20:42:25Z",
       "reference": "https://github.com/apache/airflow/commit/73280e489c8a766264f2dd9225c3c899f31be758",
       "file": "airflow/www/utils.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-1-B5",
-          "tier": "project-local",
-          "call": "sorted().append"
-        },
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-1-B4",
-          "tier": "project-local",
-          "call": "sorted().append"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-8p7v-2jvj-v54r-2",
@@ -22244,28 +22960,7 @@
       "published": "2019-04-12T20:42:25Z",
       "reference": "https://github.com/apache/airflow/commit/73280e489c8a766264f2dd9225c3c899f31be758",
       "file": "airflow/www_rbac/utils.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-2-B4",
-          "tier": "project-local",
-          "call": "wtforms.widgets.core.HTMLString"
-        },
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-2-B5",
-          "tier": "project-local",
-          "call": "wtforms.widgets.core.HTMLString"
-        },
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-2-B16",
-          "tier": "project-local",
-          "call": "sorted().append"
-        },
-        {
-          "id": "AEG-GHSA-8p7v-2jvj-v54r-2-B15",
-          "tier": "project-local",
-          "call": "sorted().append"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-8p7v-2jvj-v54r-3",
@@ -22386,7 +23081,13 @@
       "published": "2026-09-22T19:45:51Z",
       "reference": "https://github.com/psd-tools/psd-tools/commit/a3d9a53ad51e667b5772a4f636ca6f2e16f4b271",
       "file": "src/psd_tools/compression/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-8q6g-vjhf-jp8m-4-G6",
+          "tier": "project-local",
+          "call": "PIL.Image.new"
+        }
+      ]
     },
     {
       "id": "GHSA-8qvm-5x2c-j2w7-1",
@@ -22397,7 +23098,18 @@
       "published": "2025-06-16T16:02:58Z",
       "reference": "https://github.com/protocolbuffers/protobuf/commit/17838beda2943d08b8a9d4df5b68f5f04f26d901",
       "file": "python/google/protobuf/internal/decoder.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-8qvm-5x2c-j2w7-1-G9",
+          "tier": "project-local",
+          "call": "field_dict.setdefault().add"
+        },
+        {
+          "id": "AEG-GHSA-8qvm-5x2c-j2w7-1-G10",
+          "tier": "project-local",
+          "call": "field_dict.setdefault()._InternalParse"
+        }
+      ]
     },
     {
       "id": "GHSA-8v53-23mx-hcf9-1",
@@ -22430,7 +23142,28 @@
       "published": "2022-05-13T01:26:10Z",
       "reference": "https://github.com/openstack/keystone/commit/2989ff257e4fde6a168e25b926805e700406aa80",
       "file": "keystone/catalog/core.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-8v8f-vc72-pmhc-1-G1",
+          "tier": "project-local",
+          "call": "url.replace"
+        },
+        {
+          "id": "AEG-GHSA-8v8f-vc72-pmhc-1-G2",
+          "tier": "project-local",
+          "call": "keystone.openstack.common.log.getLogger().error"
+        },
+        {
+          "id": "AEG-GHSA-8v8f-vc72-pmhc-1-G3",
+          "tier": "project-local",
+          "call": "keystone.exception.MalformedEndpoint"
+        },
+        {
+          "id": "AEG-GHSA-8v8f-vc72-pmhc-1-G5",
+          "tier": "project-local",
+          "call": "keystone.i18n._LE"
+        }
+      ]
     },
     {
       "id": "GHSA-8v8f-vc72-pmhc-2",
@@ -22562,7 +23295,18 @@
       "published": "2023-01-23T15:30:33Z",
       "reference": "https://github.com/modoboa/modoboa/commit/38d778cc71e370216e067d054ce0169ad83078c8",
       "file": "modoboa/admin/views/identity.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9c64-x3cx-vgmm-1-G2",
+          "tier": "project-local",
+          "call": "Domain.objects.get().remove_admin"
+        },
+        {
+          "id": "AEG-GHSA-9c64-x3cx-vgmm-1-G6",
+          "tier": "project-local",
+          "call": "Domain.objects.get"
+        }
+      ]
     },
     {
       "id": "GHSA-9gq6-6936-885w-1",
@@ -22584,7 +23328,13 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/handlers/sharepoint_handler/sharepoint_api.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-2-G1",
+          "tier": "project-local",
+          "call": "mindsdb.integrations.handlers.sharepoint_handler.utils.create_an_entity"
+        }
+      ]
     },
     {
       "id": "GHSA-9gq6-6936-885w-3",
@@ -22595,7 +23345,33 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/handlers/weaviate_handler/weaviate_handler.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-3-G1",
+          "tier": "project-local",
+          "call": "query.with_near_vector().do"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-3-G4",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_near_vector"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-3-G5",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_where"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-3-G6",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_limit"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-3-G8",
+          "tier": "project-local",
+          "call": "query_obj.get"
+        }
+      ]
     },
     {
       "id": "GHSA-9gq6-6936-885w-4",
@@ -22606,7 +23382,23 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/libs/vectordatabase_handler.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-4-G1",
+          "tier": "project-local",
+          "call": "mindsdb.integrations.utilities.sql_utils.conditions_to_filter"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-4-G2",
+          "tier": "project-local",
+          "call": "row.update"
+        },
+        {
+          "id": "AEG-GHSA-9gq6-6936-885w-4-G4",
+          "tier": "project-local",
+          "call": "self.do_upsert"
+        }
+      ]
     },
     {
       "id": "GHSA-9j7f-3r4p-pwh6-1",
@@ -22652,6 +23444,46 @@
       "file": "airflow/api_connexion/endpoints/config_endpoint.py",
       "rules": [
         {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G1",
+          "tier": "project-local",
+          "call": "airflow.configuration.conf.getboolean"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G2",
+          "tier": "project-local",
+          "call": "flask.Response"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G3",
+          "tier": "project-local",
+          "call": "airflow.configuration.conf.as_dict"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G4",
+          "tier": "project-local",
+          "call": "_conf_dict_to_config"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G5",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.exceptions.PermissionDenied"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G6",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.exceptions.NotFound"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G7",
+          "tier": "project-local",
+          "call": "airflow.configuration.conf.as_dict().clear"
+        },
+        {
+          "id": "AEG-GHSA-9qqg-mh7c-chfq-1-G8",
+          "tier": "project-local",
+          "call": "airflow.configuration.conf.has_section"
+        },
+        {
           "id": "AEG-GHSA-9qqg-mh7c-chfq-1-B2",
           "tier": "project-local",
           "call": "airflow.configuration.conf.as_dict"
@@ -22667,13 +23499,7 @@
       "published": "2023-10-22T21:36:10Z",
       "reference": "https://github.com/sehmaschine/django-grappelli/commit/4ca94bcda0fa2720594506853d85e00c8212968f",
       "file": "grappelli/views/switch.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-9x43-5qcq-h79q-1-B3",
-          "tier": "project-local",
-          "call": "request.GET.get().startswith"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-9x4q-3gxw-849f-1",
@@ -22706,7 +23532,23 @@
       "published": "2026-07-29T16:32:34Z",
       "reference": "https://github.com/termux/proot-distro/commit/a96d7a9667f38e45d812614852ee3915d1c0ae45",
       "file": "proot_distro/commands/restore.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9xq3-3fqg-4vg7-1-G4",
+          "tier": "project-local",
+          "call": "pending_locks.values"
+        },
+        {
+          "id": "AEG-GHSA-9xq3-3fqg-4vg7-1-G8",
+          "tier": "project-local",
+          "call": "proot_distro.locking.ContainerLock().release"
+        },
+        {
+          "id": "AEG-GHSA-9xq3-3fqg-4vg7-1-G9",
+          "tier": "project-local",
+          "call": "_remove_existing"
+        }
+      ]
     },
     {
       "id": "GHSA-9xq3-3fqg-4vg7-2",
@@ -22734,7 +23576,18 @@
       "published": "2026-07-29T16:32:34Z",
       "reference": "https://github.com/termux/proot-distro/commit/a96d7a9667f38e45d812614852ee3915d1c0ae45",
       "file": "proot_distro/helpers/tar_extract.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-9xq3-3fqg-4vg7-3-G3",
+          "tier": "project-local",
+          "call": "proot_distro.progress.clear_bar"
+        },
+        {
+          "id": "AEG-GHSA-9xq3-3fqg-4vg7-3-G4",
+          "tier": "project-local",
+          "call": "proot_distro.progress.clear_bar"
+        }
+      ]
     },
     {
       "id": "GHSA-c336-7962-wfj2-1",
@@ -22745,7 +23598,18 @@
       "published": "2026-01-16T16:58:16Z",
       "reference": "https://github.com/dask/distributed/commit/ab72092a8a938923c2bb51a2cd14ca26614827fa",
       "file": "distributed/http/proxy.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c336-7962-wfj2-1-G1",
+          "tier": "project-local",
+          "call": "self.set_status"
+        },
+        {
+          "id": "AEG-GHSA-c336-7962-wfj2-1-G2",
+          "tier": "project-local",
+          "call": "self.finish"
+        }
+      ]
     },
     {
       "id": "GHSA-c33w-24p9-8m24-1",
@@ -22767,158 +23631,7 @@
       "published": "2026-10-07T18:03:55Z",
       "reference": "https://github.com/hydra-ecosystem/hydra/commit/ff3e4dba890c29a21d8c2bb867ee87d37ccf21d0",
       "file": "hydra/_internal/instantiate/_instantiate2.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B1",
-          "tier": "project-local",
-          "call": "_get_os_alias_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B4",
-          "tier": "project-local",
-          "call": "_get_os_alias_target().startswith"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B10",
-          "tier": "project-local",
-          "call": "_get_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B13",
-          "tier": "project-local",
-          "call": "_resolved_from_note"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B16",
-          "tier": "project-local",
-          "call": "_is_uncontrolled_execution_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B24",
-          "tier": "project-local",
-          "call": "_get_resolved_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B27",
-          "tier": "project-local",
-          "call": "_authorize_target_name"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B30",
-          "tier": "project-local",
-          "call": "_authorize_target_invocation"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B33",
-          "tier": "project-local",
-          "call": "_authorize_discovery_path"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B36",
-          "tier": "project-local",
-          "call": "_mediate_target_result"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B2",
-          "tier": "project-local",
-          "call": "_get_os_alias_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B3",
-          "tier": "project-local",
-          "call": "_get_os_alias_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B5",
-          "tier": "project-local",
-          "call": "_get_os_alias_target().startswith"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B11",
-          "tier": "project-local",
-          "call": "_get_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B12",
-          "tier": "project-local",
-          "call": "_get_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B14",
-          "tier": "project-local",
-          "call": "_resolved_from_note"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B15",
-          "tier": "project-local",
-          "call": "_resolved_from_note"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B17",
-          "tier": "project-local",
-          "call": "_is_uncontrolled_execution_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B18",
-          "tier": "project-local",
-          "call": "_is_uncontrolled_execution_target"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B25",
-          "tier": "project-local",
-          "call": "_get_resolved_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B26",
-          "tier": "project-local",
-          "call": "_get_resolved_target_name_for_check"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B28",
-          "tier": "project-local",
-          "call": "_authorize_target_name"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B29",
-          "tier": "project-local",
-          "call": "_authorize_target_name"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B31",
-          "tier": "project-local",
-          "call": "_authorize_target_invocation"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B32",
-          "tier": "project-local",
-          "call": "_authorize_target_invocation"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B34",
-          "tier": "project-local",
-          "call": "_authorize_discovery_path"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B35",
-          "tier": "project-local",
-          "call": "_authorize_discovery_path"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B37",
-          "tier": "project-local",
-          "call": "_mediate_target_result"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B38",
-          "tier": "project-local",
-          "call": "_mediate_target_result"
-        },
-        {
-          "id": "AEG-GHSA-c3wx-c55w-pxjq-1-B20",
-          "tier": "project-local",
-          "call": "os.environ.get().split"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-c3wx-c55w-pxjq-2",
@@ -23022,7 +23735,13 @@
       "published": "2025-05-05T19:32:27Z",
       "reference": "https://github.com/MobSF/Mobile-Security-Framework-MobSF/commit/6987a946485a795f4fd38cebdb4860b368a1995d",
       "file": "mobsf/StaticAnalyzer/views/common/shared_func.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c5vg-26p8-q8cr-6-G8",
+          "tier": "project-local",
+          "call": "os_unzip"
+        }
+      ]
     },
     {
       "id": "GHSA-c78w-2q4r-68r7-1",
@@ -23044,7 +23763,38 @@
       "published": "2026-10-08T22:01:11Z",
       "reference": "https://github.com/MervinPraison/PraisonAI/commit/846568c7a5d8ce9e71e56e4c213f027c04909753",
       "file": "src/praisonai-platform/praisonai_platform/api/routes/issues.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G2",
+          "tier": "project-local",
+          "call": "ActivityService"
+        },
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G4",
+          "tier": "project-local",
+          "call": "IssueService().create"
+        },
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G5",
+          "tier": "project-local",
+          "call": "ActivityService().log"
+        },
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G10",
+          "tier": "project-local",
+          "call": "IssueService().update"
+        },
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G11",
+          "tier": "project-local",
+          "call": "IssueService().update"
+        },
+        {
+          "id": "AEG-GHSA-c78w-2q4r-68r7-2-G12",
+          "tier": "project-local",
+          "call": "IssueService().update"
+        }
+      ]
     },
     {
       "id": "GHSA-c78w-2q4r-68r7-3",
@@ -23099,7 +23849,13 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/handlers/sharepoint_handler/sharepoint_api.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-2-G1",
+          "tier": "project-local",
+          "call": "mindsdb.integrations.handlers.sharepoint_handler.utils.create_an_entity"
+        }
+      ]
     },
     {
       "id": "GHSA-c85f-pcx6-2ghm-3",
@@ -23110,7 +23866,33 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/handlers/weaviate_handler/weaviate_handler.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-3-G1",
+          "tier": "project-local",
+          "call": "query.with_near_vector().do"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-3-G4",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_near_vector"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-3-G5",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_where"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-3-G6",
+          "tier": "project-local",
+          "call": "query.with_near_vector().with_limit"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-3-G8",
+          "tier": "project-local",
+          "call": "query_obj.get"
+        }
+      ]
     },
     {
       "id": "GHSA-c85f-pcx6-2ghm-4",
@@ -23121,7 +23903,23 @@
       "published": "2024-09-12T15:33:00Z",
       "reference": "https://github.com/mindsdb/mindsdb/commit/11a4db792ad36cf704f7307c7602128b17752c80",
       "file": "mindsdb/integrations/libs/vectordatabase_handler.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-4-G1",
+          "tier": "project-local",
+          "call": "mindsdb.integrations.utilities.sql_utils.conditions_to_filter"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-4-G2",
+          "tier": "project-local",
+          "call": "row.update"
+        },
+        {
+          "id": "AEG-GHSA-c85f-pcx6-2ghm-4-G4",
+          "tier": "project-local",
+          "call": "self.do_upsert"
+        }
+      ]
     },
     {
       "id": "GHSA-cc89-hg86-h2hx-1",
@@ -23187,7 +23985,18 @@
       "published": "2025-12-29T22:44:26Z",
       "reference": "https://github.com/mmaitre314/picklescan/commit/70c1c6c31beb6baaf52c8db1b6c3c0e84a6f9dab",
       "file": "src/picklescan/scanner.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-cffc-mxrf-mhh4-1-G3",
+          "tier": "project-local",
+          "call": "globals.append"
+        },
+        {
+          "id": "AEG-GHSA-cffc-mxrf-mhh4-1-G4",
+          "tier": "project-local",
+          "call": "globals.append"
+        }
+      ]
     },
     {
       "id": "GHSA-cgf9-327m-v77c-1",
@@ -23253,7 +24062,58 @@
       "published": "2023-10-14T12:30:23Z",
       "reference": "https://github.com/apache/airflow/commit/cf4eb3fb9b5cf4a8369b890e39523d4c05eed161",
       "file": "airflow/api_connexion/endpoints/dag_warning_endpoint.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G1",
+          "tier": "project-local",
+          "call": "airflow.utils.db.get_query_count"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G3",
+          "tier": "project-local",
+          "call": "airflow.utils.db.get_query_count"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G4",
+          "tier": "project-local",
+          "call": "airflow.utils.db.get_query_count"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G5",
+          "tier": "project-local",
+          "call": "airflow.utils.db.get_query_count"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G6",
+          "tier": "project-local",
+          "call": "airflow.utils.db.get_query_count"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G7",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.parameters.apply_sorting"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G9",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.parameters.apply_sorting"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G10",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.parameters.apply_sorting"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G11",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.parameters.apply_sorting"
+        },
+        {
+          "id": "AEG-GHSA-cgx2-rrmr-jx43-1-G12",
+          "tier": "project-local",
+          "call": "airflow.api_connexion.parameters.apply_sorting"
+        }
+      ]
     },
     {
       "id": "GHSA-chg9-3c3p-ch23-1",
@@ -23286,7 +24146,13 @@
       "published": "2022-05-13T01:30:21Z",
       "reference": "https://github.com/Netflix/lemur/commit/394e18f76e5eb534d95160945ebc231ec3b4c794",
       "file": "lemur/manage.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-chg9-3c3p-ch23-2-G1",
+          "tier": "project-local",
+          "call": "CONFIG_TEMPLATE.format"
+        }
+      ]
     },
     {
       "id": "GHSA-chg9-3c3p-ch23-3",
@@ -23341,28 +24207,7 @@
       "published": "2022-03-01T22:12:47Z",
       "reference": "https://github.com/scrapy/scrapy/commit/8ce01b3b76d4634f55067d6cfdf632ec70ba304a",
       "file": "scrapy/downloadermiddlewares/redirect.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-cjvr-mfj7-j4j8-1-B1",
-          "tier": "project-local",
-          "call": ".replace"
-        },
-        {
-          "id": "AEG-GHSA-cjvr-mfj7-j4j8-1-B3",
-          "tier": "project-local",
-          "call": ".replace"
-        },
-        {
-          "id": "AEG-GHSA-cjvr-mfj7-j4j8-1-B4",
-          "tier": "project-local",
-          "call": ".replace"
-        },
-        {
-          "id": "AEG-GHSA-cjvr-mfj7-j4j8-1-B8",
-          "tier": "project-local",
-          "call": ".replace"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-cmw6-hcpp-c6jp-1",
@@ -23373,18 +24218,7 @@
       "published": "2026-04-01T21:13:37Z",
       "reference": "https://github.com/onnx/onnx/commit/4755f8053928dce18a61db8fec71b69c74f786cb",
       "file": "onnx/external_data_helper.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-cmw6-hcpp-c6jp-1-B10",
-          "tier": "project-local",
-          "call": "open().seek"
-        },
-        {
-          "id": "AEG-GHSA-cmw6-hcpp-c6jp-1-B9",
-          "tier": "project-local",
-          "call": "open().seek"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-cmw6-hcpp-c6jp-2",
@@ -23396,6 +24230,21 @@
       "reference": "https://github.com/onnx/onnx/commit/4755f8053928dce18a61db8fec71b69c74f786cb",
       "file": "onnx/model_container.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-cmw6-hcpp-c6jp-2-G1",
+          "tier": "project-local",
+          "call": "onnx.helper.tensor_dtype_to_np_dtype"
+        },
+        {
+          "id": "AEG-GHSA-cmw6-hcpp-c6jp-2-G2",
+          "tier": "project-local",
+          "call": "onnx.helper.tensor_dtype_to_np_dtype"
+        },
+        {
+          "id": "AEG-GHSA-cmw6-hcpp-c6jp-2-G3",
+          "tier": "project-local",
+          "call": "onnx.helper.tensor_dtype_to_np_dtype"
+        },
         {
           "id": "AEG-GHSA-cmw6-hcpp-c6jp-2-B14",
           "tier": "project-local",
@@ -23434,33 +24283,7 @@
       "published": "2026-08-25T19:27:31Z",
       "reference": "https://github.com/collective/icalendar/commit/b6b2608ae3af6de40695b4e40f71847485aa0b49",
       "file": "src/icalendar/cal/component.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-cv84-9p8j-fj68-1-B13",
-          "tier": "project-local",
-          "call": "cls.get_component_class().from_jcal"
-        },
-        {
-          "id": "AEG-GHSA-cv84-9p8j-fj68-1-B23",
-          "tier": "project-local",
-          "call": "cls.types_factory.for_property().from_jcal"
-        },
-        {
-          "id": "AEG-GHSA-cv84-9p8j-fj68-1-B14",
-          "tier": "project-local",
-          "call": "cls.get_component_class().from_jcal"
-        },
-        {
-          "id": "AEG-GHSA-cv84-9p8j-fj68-1-B15",
-          "tier": "project-local",
-          "call": "cls.get_component_class().from_jcal"
-        },
-        {
-          "id": "AEG-GHSA-cv84-9p8j-fj68-1-B24",
-          "tier": "project-local",
-          "call": "cls.types_factory.for_property().from_jcal"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-cvf4-f829-762v-1",
@@ -23482,7 +24305,13 @@
       "published": "2025-11-13T15:30:30Z",
       "reference": "https://github.com/pgadmin-org/pgadmin4/commit/09d2b7eeb0e330df73b1aef0cba57788fde52b6b",
       "file": "web/pgadmin/authenticate/ldap.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-cvf4-f829-762v-2-G5",
+          "tier": "project-local",
+          "call": "self.conn.search"
+        }
+      ]
     },
     {
       "id": "GHSA-cwvm-v4w8-q58c-1",
@@ -23511,11 +24340,6 @@
           "call": "._vcs_split_rev_from_url"
         },
         {
-          "id": "AEG-GHSA-cx63-2mw6-8hw5-1-B40",
-          "tier": "general",
-          "call": "urllib.parse.urlsplit().split"
-        },
-        {
           "id": "AEG-GHSA-cx63-2mw6-8hw5-1-B21",
           "tier": "general",
           "call": "os.system"
@@ -23541,7 +24365,13 @@
       "published": "2026-10-21T21:21:07Z",
       "reference": "https://github.com/python-pillow/Pillow/commit/b3ebf20c694f2f12537a629c30229a1d5a53f777",
       "file": "src/PIL/PdfParser.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-f2g6-542v-9j58-1-G1",
+          "tier": "project-local",
+          "call": "pages_tree_node.get"
+        }
+      ]
     },
     {
       "id": "GHSA-f2mf-q878-gh58-1",
@@ -23554,9 +24384,9 @@
       "file": "parsl/monitoring/visualization/views.py",
       "rules": [
         {
-          "id": "AEG-GHSA-f2mf-q878-gh58-1-B32",
+          "id": "AEG-GHSA-f2mf-q878-gh58-1-G3",
           "tier": "project-local",
-          "call": "pandas.read_sql_query"
+          "call": "parsl.monitoring.visualization.plots.default.workflow_plots.workflow_dag_plot"
         }
       ]
     },
@@ -23580,7 +24410,13 @@
       "published": "2026-02-17T18:53:25Z",
       "reference": "https://github.com/indico/indico/commit/70d341826116fac5868719a6133f2c26d9345137",
       "file": "indico/util/network.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-f47c-3c5w-v7p4-2-G1",
+          "tier": "project-local",
+          "call": "is_private_url"
+        }
+      ]
     },
     {
       "id": "GHSA-f4g9-h89h-jgv9-1",
@@ -23602,7 +24438,23 @@
       "published": "2021-01-21T14:12:16Z",
       "reference": "https://github.com/IdentityPython/pysaml2/commit/1d8fd268f5bf887480a403a7a5ef8f048157cc14",
       "file": "src/saml2/sigver.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-f4g9-h89h-jgv9-2-G7",
+          "tier": "project-local",
+          "call": "validators.values"
+        },
+        {
+          "id": "AEG-GHSA-f4g9-h89h-jgv9-2-G8",
+          "tier": "project-local",
+          "call": "validators.values"
+        },
+        {
+          "id": "AEG-GHSA-f4g9-h89h-jgv9-2-G9",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        }
+      ]
     },
     {
       "id": "GHSA-f4q6-9qm4-h8j4-1",
@@ -23613,7 +24465,28 @@
       "published": "2022-06-09T23:48:49Z",
       "reference": "https://github.com/cookiecutter/cookiecutter/commit/fdffddb31fd2b46344dfa317531ff155e7999f77",
       "file": "cookiecutter/vcs.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-f4q6-9qm4-h8j4-1-G2",
+          "tier": "project-local",
+          "call": "clone_error.output.decode"
+        },
+        {
+          "id": "AEG-GHSA-f4q6-9qm4-h8j4-1-G5",
+          "tier": "project-local",
+          "call": "clone_error.output.decode().lower"
+        },
+        {
+          "id": "AEG-GHSA-f4q6-9qm4-h8j4-1-G6",
+          "tier": "project-local",
+          "call": "cookiecutter.exceptions.RepositoryNotFound"
+        },
+        {
+          "id": "AEG-GHSA-f4q6-9qm4-h8j4-1-G7",
+          "tier": "project-local",
+          "call": "cookiecutter.exceptions.RepositoryCloneFailed"
+        }
+      ]
     },
     {
       "id": "GHSA-f776-fp4w-266c-1",
@@ -23629,6 +24502,16 @@
           "id": "AEG-GHSA-f776-fp4w-266c-1-B2",
           "tier": "project-local",
           "call": "message.get().title"
+        },
+        {
+          "id": "AEG-GHSA-f776-fp4w-266c-1-G3",
+          "tier": "project-local",
+          "call": "content.replace().replace"
+        },
+        {
+          "id": "AEG-GHSA-f776-fp4w-266c-1-G5",
+          "tier": "project-local",
+          "call": "self.format_timestamp"
         }
       ]
     },
@@ -23648,6 +24531,11 @@
           "call": "keystone.exception.UserNotFound"
         },
         {
+          "id": "AEG-GHSA-f889-wfwm-6p7m-1-G2",
+          "tier": "project-local",
+          "call": "keystone.exception.RoleNotFound"
+        },
+        {
           "id": "AEG-GHSA-f889-wfwm-6p7m-1-B19",
           "tier": "project-local",
           "call": "keystone.exception.RoleNotFound"
@@ -23663,7 +24551,13 @@
       "published": "2018-07-31T18:28:09Z",
       "reference": "https://github.com/pyca/cryptography/commit/d4378e42937b56f473ddade2667f919ce32208cb",
       "file": "src/cryptography/hazmat/backends/openssl/ciphers.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-fcf9-3qw3-gxmj-1-G5",
+          "tier": "project-local",
+          "call": "self.finalize"
+        }
+      ]
     },
     {
       "id": "GHSA-fcf9-3qw3-gxmj-2",
@@ -23707,33 +24601,7 @@
       "published": "2025-03-31T17:23:21Z",
       "reference": "https://github.com/MobSF/Mobile-Security-Framework-MobSF/commit/4b8bab5a9858c69fe13be4631b82d82186e0d3bd",
       "file": "mobsf/MobSF/utils.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-fcfq-m8p6-gw56-3-B20",
-          "tier": "project-local",
-          "call": "socket.gethostbyname().startswith"
-        },
-        {
-          "id": "AEG-GHSA-fcfq-m8p6-gw56-3-B21",
-          "tier": "project-local",
-          "call": "socket.gethostbyname().startswith"
-        },
-        {
-          "id": "AEG-GHSA-fcfq-m8p6-gw56-3-B17",
-          "tier": "project-local",
-          "call": "socket.gethostbyname"
-        },
-        {
-          "id": "AEG-GHSA-fcfq-m8p6-gw56-3-B18",
-          "tier": "project-local",
-          "call": "socket.gethostbyname"
-        },
-        {
-          "id": "AEG-GHSA-fcfq-m8p6-gw56-3-B19",
-          "tier": "project-local",
-          "call": "socket.gethostbyname"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-fcfq-m8p6-gw56-4",
@@ -23749,6 +24617,26 @@
           "id": "AEG-GHSA-fcfq-m8p6-gw56-4-B4",
           "tier": "project-local",
           "call": "mobsf.MobSF.utils.valid_host"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-4-G1",
+          "tier": "general",
+          "call": "requests.get"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-4-G2",
+          "tier": "general",
+          "call": "requests.get"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-4-G9",
+          "tier": "general",
+          "call": "requests.get().json"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-4-G10",
+          "tier": "general",
+          "call": "requests.get().json"
         },
         {
           "id": "AEG-GHSA-fcfq-m8p6-gw56-4-B5",
@@ -23776,6 +24664,16 @@
           "id": "AEG-GHSA-fcfq-m8p6-gw56-5-B1",
           "tier": "project-local",
           "call": "mobsf.MobSF.utils.valid_host"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-5-G7",
+          "tier": "project-local",
+          "call": "requests.get"
+        },
+        {
+          "id": "AEG-GHSA-fcfq-m8p6-gw56-5-G9",
+          "tier": "project-local",
+          "call": "requests.get"
         },
         {
           "id": "AEG-GHSA-fcfq-m8p6-gw56-5-B2",
@@ -23831,7 +24729,18 @@
       "published": "2025-10-09T22:22:11Z",
       "reference": "https://github.com/blacklanternsecurity/bbot/commit/6325f2f4f8f6f4545703e4c9b8004e69f71bec82",
       "file": "bbot/modules/internal/unarchive.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-fhw8-8v9p-7jp7-1-G3",
+          "tier": "project-local",
+          "call": "output_dir.rmdir"
+        },
+        {
+          "id": "AEG-GHSA-fhw8-8v9p-7jp7-1-G4",
+          "tier": "project-local",
+          "call": "self.emit_event"
+        }
+      ]
     },
     {
       "id": "GHSA-fj52-5g4h-gmq8-1",
@@ -23842,7 +24751,13 @@
       "published": "2026-04-14T23:39:25Z",
       "reference": "https://github.com/pyload/pyload/commit/e95804fb0d06cbb07d2ba380fc494d9ff89b68c1",
       "file": "src/pyload/webui/app/blueprints/json_blueprint.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-fj52-5g4h-gmq8-1-G5",
+          "tier": "project-local",
+          "call": "api.set_user_permission"
+        }
+      ]
     },
     {
       "id": "GHSA-fj7x-q9j7-g6q6-1",
@@ -23858,6 +24773,16 @@
           "id": "AEG-GHSA-fj7x-q9j7-g6q6-1-B6",
           "tier": "project-local",
           "call": "FIRST_NON_WHITESPACE_RE.match().start"
+        },
+        {
+          "id": "AEG-GHSA-fj7x-q9j7-g6q6-1-G1",
+          "tier": "project-local",
+          "call": "s.endswith"
+        },
+        {
+          "id": "AEG-GHSA-fj7x-q9j7-g6q6-1-G2",
+          "tier": "project-local",
+          "call": "s.endswith"
         }
       ]
     },
@@ -23908,6 +24833,26 @@
           "id": "AEG-GHSA-fpwr-67px-3qhx-3-B7",
           "tier": "project-local",
           "call": "reversed().span"
+        },
+        {
+          "id": "AEG-GHSA-fpwr-67px-3qhx-3-G7",
+          "tier": "project-local",
+          "call": "potential_numeral.count"
+        },
+        {
+          "id": "AEG-GHSA-fpwr-67px-3qhx-3-G8",
+          "tier": "project-local",
+          "call": "potential_numeral.count"
+        },
+        {
+          "id": "AEG-GHSA-fpwr-67px-3qhx-3-G10",
+          "tier": "project-local",
+          "call": "potential_numeral.count"
+        },
+        {
+          "id": "AEG-GHSA-fpwr-67px-3qhx-3-G12",
+          "tier": "project-local",
+          "call": "potential_numeral.count"
         },
         {
           "id": "AEG-GHSA-fpwr-67px-3qhx-3-B12",
@@ -23980,13 +24925,7 @@
       "published": "2024-02-05T23:23:22Z",
       "reference": "https://github.com/pyload/pyload/commit/fe94451dcc2be90b3889e2fd9d07b483c8a6dccd",
       "file": "src/pyload/webui/app/blueprints/app_blueprint.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-g3cm-qg2v-2hj5-1-B36",
-          "tier": "project-local",
-          "call": "flask.url_for"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-g3cm-qg2v-2hj5-2",
@@ -24002,6 +24941,11 @@
           "id": "AEG-GHSA-g3cm-qg2v-2hj5-2-B7",
           "tier": "project-local",
           "call": "is_safe_url"
+        },
+        {
+          "id": "AEG-GHSA-g3cm-qg2v-2hj5-2-G4",
+          "tier": "project-local",
+          "call": "flask.redirect"
         },
         {
           "id": "AEG-GHSA-g3cm-qg2v-2hj5-2-B8",
@@ -24079,7 +25023,43 @@
       "published": "2023-07-18T19:22:18Z",
       "reference": "https://github.com/ethyca/fides/commit/5aea738463960d81821c11ae7ade1d627a46bf32",
       "file": "src/fides/api/service/connectors/saas/connector_registry_service.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G1",
+          "tier": "project-local",
+          "call": "zip_file.infolist"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G3",
+          "tier": "project-local",
+          "call": "fideslang.models.Dataset"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G4",
+          "tier": "general",
+          "call": "fides.api.models.custom_connector_template.CustomConnectorTemplate"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G6",
+          "tier": "general",
+          "call": "fides.api.models.custom_connector_template.CustomConnectorTemplate.create_or_update"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G7",
+          "tier": "project-local",
+          "call": "info.filename.endswith"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G8",
+          "tier": "project-local",
+          "call": "fides.api.common_exceptions.ValidationError"
+        },
+        {
+          "id": "AEG-GHSA-g95c-2jgm-hqc6-1-G10",
+          "tier": "project-local",
+          "call": "fides.api.util.saas_util.load_dataset_from_string"
+        }
+      ]
     },
     {
       "id": "GHSA-g99h-56mw-8263-1",
@@ -24090,7 +25070,18 @@
       "published": "2025-05-28T12:30:33Z",
       "reference": "https://github.com/run-llama/llama_index/commit/b57e76738c53ca82d88658b82f2d82d1c7839c7d",
       "file": "llama-index-cli/llama_index/cli/rag/base.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-g99h-56mw-8263-1-G1",
+          "tier": "project-local",
+          "call": "self.handle_question"
+        },
+        {
+          "id": "AEG-GHSA-g99h-56mw-8263-1-G2",
+          "tier": "project-local",
+          "call": "self.start_chat_repl"
+        }
+      ]
     },
     {
       "id": "GHSA-gj9m-f8ph-pmhr-1",
@@ -24133,13 +25124,7 @@
       "published": "2026-11-09T22:15:27Z",
       "reference": "https://github.com/gpustack/gpustack/commit/53f42a6a553542974396d16a4ff6b12bcbedb48d",
       "file": "gpustack/cmd/start.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-gj9m-f8ph-pmhr-2-B40",
-          "tier": "project-local",
-          "call": "parser_server.add_argument_group().add_argument"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-gj9m-f8ph-pmhr-3",
@@ -24194,7 +25179,13 @@
       "published": "2019-08-21T16:15:24Z",
       "reference": "https://github.com/pallets/werkzeug/commit/00bc43b1672e662e5e3b8cecd79e67fc968fa246",
       "file": "src/werkzeug/debug/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-gq9m-qvpx-68hc-1-G9",
+          "tier": "project-local",
+          "call": "_winreg.OpenKey"
+        }
+      ]
     },
     {
       "id": "GHSA-grgv-6hw6-v9g4-1",
@@ -24227,7 +25218,28 @@
       "published": "2023-10-15T21:30:26Z",
       "reference": "https://github.com/urllib3/urllib3/commit/adb358f8e06865406d1f05e581a16cbea2136fbc",
       "file": "src/urllib3/poolmanager.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-gwvm-45gx-3cf8-1-G3",
+          "tier": "project-local",
+          "call": "self.urlopen"
+        },
+        {
+          "id": "AEG-GHSA-gwvm-45gx-3cf8-1-G4",
+          "tier": "project-local",
+          "call": "self.urlopen"
+        },
+        {
+          "id": "AEG-GHSA-gwvm-45gx-3cf8-1-G7",
+          "tier": "project-local",
+          "call": "Retry.from_int().increment"
+        },
+        {
+          "id": "AEG-GHSA-gwvm-45gx-3cf8-1-G8",
+          "tier": "project-local",
+          "call": "Retry.from_int().increment"
+        }
+      ]
     },
     {
       "id": "GHSA-gwvm-45gx-3cf8-2",
@@ -24260,7 +25272,23 @@
       "published": "2026-10-28T21:16:51Z",
       "reference": "https://github.com/python-social-auth/social-core/commit/c2f2ae4663bef19ee8b07f2cf5a2344f9155d826",
       "file": "social_core/backends/open_id_connect.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h2r5-x5m7-3935-1-G2",
+          "tier": "project-local",
+          "call": "self.setting().split"
+        },
+        {
+          "id": "AEG-GHSA-h2r5-x5m7-3935-1-G4",
+          "tier": "project-local",
+          "call": "self.get_nonce"
+        },
+        {
+          "id": "AEG-GHSA-h2r5-x5m7-3935-1-G5",
+          "tier": "project-local",
+          "call": "self.get_nonce"
+        }
+      ]
     },
     {
       "id": "GHSA-h384-ph77-3699-1",
@@ -24271,7 +25299,33 @@
       "published": "2023-03-21T18:30:19Z",
       "reference": "https://github.com/zwczou/weixin-python/commit/e54abadc777715b6dcb545c13214d1dea63df6c9",
       "file": "weixin/msg.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-1-G1",
+          "tier": "project-local",
+          "call": "xml.etree.ElementTree.fromstring"
+        },
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-1-G2",
+          "tier": "project-local",
+          "call": "self.format"
+        },
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-1-G5",
+          "tier": "project-local",
+          "call": "self.format().update"
+        },
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-1-G6",
+          "tier": "project-local",
+          "call": "msg_parser"
+        },
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-1-G7",
+          "tier": "project-local",
+          "call": "self.parse_invalid_type"
+        }
+      ]
     },
     {
       "id": "GHSA-h384-ph77-3699-2",
@@ -24282,7 +25336,13 @@
       "published": "2023-03-21T18:30:19Z",
       "reference": "https://github.com/zwczou/weixin-python/commit/e54abadc777715b6dcb545c13214d1dea63df6c9",
       "file": "weixin/pay.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h384-ph77-3699-2-G1",
+          "tier": "project-local",
+          "call": "xml.etree.ElementTree.fromstring"
+        }
+      ]
     },
     {
       "id": "GHSA-h3qr-fjhm-jphw-1",
@@ -24293,7 +25353,13 @@
       "published": "2022-07-14T00:00:23Z",
       "reference": "https://github.com/codecov/codecov-python/commit/2a80aa434f74feb31242b6f213b75ce63ae97902",
       "file": "codecov/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h3qr-fjhm-jphw-1-G8",
+          "tier": "project-local",
+          "call": "reports.encode().extend"
+        }
+      ]
     },
     {
       "id": "GHSA-h4mc-mqxc-5vrm-1",
@@ -24419,7 +25485,13 @@
       "published": "2026-06-03T15:30:43Z",
       "reference": "https://github.com/django/django/commit/594360cbf58be7f56eb6da96d58644297c99ef85",
       "file": "django/http/response.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h7pc-vwp9-298g-4-G2",
+          "tier": "project-local",
+          "call": "django.core.signing.get_cookie_signer"
+        }
+      ]
     },
     {
       "id": "GHSA-h8gc-pgj2-vjm3-1",
@@ -24430,7 +25502,43 @@
       "published": "2023-11-03T06:36:30Z",
       "reference": "https://github.com/django/django/commit/be9c27c4d18c2e6a5be8af4e53c0797440794473",
       "file": "django/utils/text.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G2",
+          "tier": "project-local",
+          "call": "regex.search"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G3",
+          "tier": "project-local",
+          "call": "regex.search().end"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G4",
+          "tier": "project-local",
+          "call": "django.utils.regex_helper._lazy_re_compile().match"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G5",
+          "tier": "project-local",
+          "call": "re_tag.match().groups"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G6",
+          "tier": "project-local",
+          "call": "tagname.lower().lower"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G7",
+          "tier": "project-local",
+          "call": "open_tags.insert"
+        },
+        {
+          "id": "AEG-GHSA-h8gc-pgj2-vjm3-1-G8",
+          "tier": "project-local",
+          "call": "open_tags.index"
+        }
+      ]
     },
     {
       "id": "GHSA-h8pj-cxx2-jfg2-1",
@@ -24533,7 +25641,13 @@
       "published": "2023-12-18T19:21:45Z",
       "reference": "https://github.com/ronf/asyncssh/commit/0bc73254f41acb140187e0c89606311f88de5b7b",
       "file": "asyncssh/connection.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-hfmc-7525-mj55-1-G5",
+          "tier": "project-local",
+          "call": "handler.log_sent_packet"
+        }
+      ]
     },
     {
       "id": "GHSA-hgf8-39gv-g3f2-1",
@@ -24566,7 +25680,13 @@
       "published": "2026-03-16T16:34:23Z",
       "reference": "https://github.com/nicolargo/glances/commit/5850c564ee10804fdf884823b9c210eb954dd1f9",
       "file": "glances/outputs/glances_restful_api.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-hhcg-r27j-fhv9-1-G9",
+          "tier": "project-local",
+          "call": "config.get_bool_value"
+        }
+      ]
     },
     {
       "id": "GHSA-hhcg-r27j-fhv9-2",
@@ -24715,7 +25835,43 @@
       "published": "2026-06-18T17:22:02Z",
       "reference": "https://github.com/Labs64/NetLicensing-MCP/commit/b8fd0ea76d533202573eb24add9fb2fbd9331496",
       "file": "src/netlicensing_mcp/client.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G2",
+          "tier": "project-local",
+          "call": "_raise_on_error"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G3",
+          "tier": "project-local",
+          "call": "r.json"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G5",
+          "tier": "project-local",
+          "call": "_get_client().get"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G6",
+          "tier": "project-local",
+          "call": "_headers"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G7",
+          "tier": "project-local",
+          "call": "_get_client().post"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G8",
+          "tier": "project-local",
+          "call": "_get_client().put"
+        },
+        {
+          "id": "AEG-GHSA-hxpf-9xvq-wph8-1-G9",
+          "tier": "project-local",
+          "call": "_get_client().delete"
+        }
+      ]
     },
     {
       "id": "GHSA-j5fj-rfh6-qj85-1",
@@ -24759,7 +25915,23 @@
       "published": "2022-05-17T03:20:50Z",
       "reference": "https://github.com/django/django/commit/553779c4055e8742cc832ed525b9ee34b174934f",
       "file": "django/views/static.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-jhjg-w2cp-5j44-1-G1",
+          "tier": "project-local",
+          "call": "django.http.CompatibleStreamingHttpResponse"
+        },
+        {
+          "id": "AEG-GHSA-jhjg-w2cp-5j44-1-G2",
+          "tier": "project-local",
+          "call": "django.utils.http.http_date"
+        },
+        {
+          "id": "AEG-GHSA-jhjg-w2cp-5j44-1-G3",
+          "tier": "project-local",
+          "call": "stat.S_ISREG"
+        }
+      ]
     },
     {
       "id": "GHSA-jq3w-9mgf-43m4-1",
@@ -24770,7 +25942,68 @@
       "published": "2023-10-24T02:14:30Z",
       "reference": "https://github.com/ethyca/fides/commit/cd344d016b1441662a61d0759e7913e8228ed1ee",
       "file": "src/fides/api/service/connectors/saas/authenticated_client.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G1",
+          "tier": "project-local",
+          "call": "self.session.send"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G2",
+          "tier": "project-local",
+          "call": "self.session.send"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G3",
+          "tier": "project-local",
+          "call": "self.session.send"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G4",
+          "tier": "project-local",
+          "call": "log_request_and_response_for_debugging"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G5",
+          "tier": "project-local",
+          "call": "log_request_and_response_for_debugging"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G6",
+          "tier": "project-local",
+          "call": "log_request_and_response_for_debugging"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G7",
+          "tier": "project-local",
+          "call": "self._should_ignore_error"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G8",
+          "tier": "project-local",
+          "call": "self._should_ignore_error"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G9",
+          "tier": "project-local",
+          "call": "self._should_ignore_error"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G10",
+          "tier": "project-local",
+          "call": "RequestFailureResponseException"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G11",
+          "tier": "project-local",
+          "call": "RequestFailureResponseException"
+        },
+        {
+          "id": "AEG-GHSA-jq3w-9mgf-43m4-1-G12",
+          "tier": "project-local",
+          "call": "RequestFailureResponseException"
+        }
+      ]
     },
     {
       "id": "GHSA-jq3w-9mgf-43m4-2",
@@ -24826,6 +26059,36 @@
           "call": "sentry.api.invite_helper.add_invite_cookie"
         },
         {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G1",
+          "tier": "project-local",
+          "call": "self.get_helper().get_onboarding_steps"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G2",
+          "tier": "project-local",
+          "call": "data.update"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G4",
+          "tier": "project-local",
+          "call": "sentry.utils.auth.initiate_login"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G5",
+          "tier": "project-local",
+          "call": "sentry.models.AuthProvider.objects.get().get_provider"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G6",
+          "tier": "project-local",
+          "call": "helper.get_onboarding_steps().values"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-1-G7",
+          "tier": "project-local",
+          "call": "django.urls.reverse"
+        },
+        {
           "id": "AEG-GHSA-jv85-mqxj-3f9j-1-B7",
           "tier": "project-local",
           "call": "sentry.api.invite_helper.remove_invite_cookie"
@@ -24856,13 +26119,7 @@
       "published": "2022-12-12T21:27:09Z",
       "reference": "https://github.com/getsentry/sentry/commit/565f971da955d57c754a47f5802fe9f9f7c66b39",
       "file": "src/sentry/api/endpoints/user_authenticator_enroll.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-jv85-mqxj-3f9j-2-B37",
-          "tier": "project-local",
-          "call": "sentry.api.invite_helper.ApiInviteHelper.from_cookie"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-jv85-mqxj-3f9j-3",
@@ -24942,9 +26199,19 @@
           "call": "sentry.api.invite_helper.remove_invite_cookie"
         },
         {
-          "id": "AEG-GHSA-jv85-mqxj-3f9j-4-B31",
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-4-G1",
           "tier": "project-local",
-          "call": "sentry.api.invite_helper.ApiInviteHelper.from_cookie_or_email().handle_invite_not_approved"
+          "call": "sentry.models.OrganizationMember.objects.create"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-4-G4",
+          "tier": "project-local",
+          "call": "self.auth_provider.default_teams.all"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-4-G10",
+          "tier": "project-local",
+          "call": "sentry.features.has"
         },
         {
           "id": "AEG-GHSA-jv85-mqxj-3f9j-4-B12",
@@ -24977,6 +26244,26 @@
           "id": "AEG-GHSA-jv85-mqxj-3f9j-5-B5",
           "tier": "project-local",
           "call": "sentry.api.invite_helper.remove_invite_cookie"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-5-G4",
+          "tier": "project-local",
+          "call": "self.respond_login"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-5-G6",
+          "tier": "project-local",
+          "call": "self.respond_login"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-5-G10",
+          "tier": "project-local",
+          "call": "sentry.http.get_server_hostname"
+        },
+        {
+          "id": "AEG-GHSA-jv85-mqxj-3f9j-5-G12",
+          "tier": "project-local",
+          "call": "sentry.http.get_server_hostname"
         },
         {
           "id": "AEG-GHSA-jv85-mqxj-3f9j-5-B6",
@@ -25124,18 +26411,7 @@
       "published": "2026-08-13T20:45:05Z",
       "reference": "https://github.com/nltk/nltk/commit/aec4fce1b84ad725b8975f7365b23a4f626572a9",
       "file": "nltk/data.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-m42h-3232-vpv3-4-B22",
-          "tier": "project-local",
-          "call": "split_resource_url().lower"
-        },
-        {
-          "id": "AEG-GHSA-m42h-3232-vpv3-4-B14",
-          "tier": "project-local",
-          "call": "zipfile.ZipFile.__init__"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-m42h-3232-vpv3-5",
@@ -25146,7 +26422,13 @@
       "published": "2026-08-13T20:45:05Z",
       "reference": "https://github.com/nltk/nltk/commit/aec4fce1b84ad725b8975f7365b23a4f626572a9",
       "file": "nltk/downloader.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-m42h-3232-vpv3-5-G1",
+          "tier": "project-local",
+          "call": "subdirs.remove"
+        }
+      ]
     },
     {
       "id": "GHSA-m42h-3232-vpv3-6",
@@ -25158,6 +26440,21 @@
       "reference": "https://github.com/nltk/nltk/commit/aec4fce1b84ad725b8975f7365b23a4f626572a9",
       "file": "nltk/util.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-m42h-3232-vpv3-6-G1",
+          "tier": "project-local",
+          "call": "PermissionError"
+        },
+        {
+          "id": "AEG-GHSA-m42h-3232-vpv3-6-G4",
+          "tier": "project-local",
+          "call": "PermissionError"
+        },
+        {
+          "id": "AEG-GHSA-m42h-3232-vpv3-6-G5",
+          "tier": "project-local",
+          "call": "PermissionError"
+        },
         {
           "id": "AEG-GHSA-m42h-3232-vpv3-6-B29",
           "tier": "project-local",
@@ -25185,6 +26482,16 @@
       "reference": "https://github.com/langchain-ai/langchain/commit/43eef435505a1c907227b724c0c760ad5fc01790",
       "file": "libs/text-splitters/langchain_text_splitters/html.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-m42m-m8cr-8m58-1-G1",
+          "tier": "project-local",
+          "call": "lxml.etree.parse"
+        },
+        {
+          "id": "AEG-GHSA-m42m-m8cr-8m58-1-G2",
+          "tier": "project-local",
+          "call": "lxml.etree.XSLT"
+        },
         {
           "id": "AEG-GHSA-m42m-m8cr-8m58-1-B9",
           "tier": "general",
@@ -25217,6 +26524,26 @@
       "reference": "https://github.com/aio-libs/aiohttp/commit/8a74257b3804c9aac0bf644af93070f68f6c5a6f",
       "file": "aiohttp/multipart.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-m5qp-6w8w-w647-1-G1",
+          "tier": "project-local",
+          "call": "HeadersParser"
+        },
+        {
+          "id": "AEG-GHSA-m5qp-6w8w-w647-1-G2",
+          "tier": "project-local",
+          "call": "HeadersParser"
+        },
+        {
+          "id": "AEG-GHSA-m5qp-6w8w-w647-1-G3",
+          "tier": "project-local",
+          "call": "HeadersParser().parse_headers"
+        },
+        {
+          "id": "AEG-GHSA-m5qp-6w8w-w647-1-G4",
+          "tier": "project-local",
+          "call": "HeadersParser().parse_headers"
+        },
         {
           "id": "AEG-GHSA-m5qp-6w8w-w647-1-B6",
           "tier": "project-local",
@@ -25334,23 +26661,7 @@
       "published": "2026-05-14T20:28:02Z",
       "reference": "https://github.com/open-webui/open-webui/commit/e5035ea31e179977e805a7032c979ff59a71860a",
       "file": "backend/open_webui/routers/memories.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-m69w-p7m4-585j-1-B1",
-          "tier": "general",
-          "call": "fastapi.APIRouter().get"
-        },
-        {
-          "id": "AEG-GHSA-m69w-p7m4-585j-1-B17",
-          "tier": "project-local",
-          "call": ".EMBEDDING_FUNCTION"
-        },
-        {
-          "id": "AEG-GHSA-m69w-p7m4-585j-1-B18",
-          "tier": "project-local",
-          "call": ".EMBEDDING_FUNCTION"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-m69w-p7m4-585j-2",
@@ -25427,7 +26738,13 @@
       "published": "2022-12-27T15:30:19Z",
       "reference": "https://github.com/ikus060/rdiffweb/commit/c4a19cf67d575c4886171b8efcbf4675d51f3929",
       "file": "rdiffweb/core/model/__init__.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-m8r9-qxx8-mrxp-1-G6",
+          "tier": "project-local",
+          "call": "user_username_index.create"
+        }
+      ]
     },
     {
       "id": "GHSA-m8r9-qxx8-mrxp-2",
@@ -25471,38 +26788,7 @@
       "published": "2022-12-06T21:30:45Z",
       "reference": "https://github.com/miurahr/py7zr/commit/1bb43f17515c7f69673a1c88ab9cc72a7bbef406",
       "file": "py7zr/py7zr.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B38",
-          "tier": "project-local",
-          "call": "py7zr.win32compat.is_windows_native_python"
-        },
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B39",
-          "tier": "project-local",
-          "call": "path.joinpath().is_absolute"
-        },
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B40",
-          "tier": "project-local",
-          "call": "pathlib.WindowsPath"
-        },
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B37",
-          "tier": "project-local",
-          "call": "pathlib.Path().joinpath"
-        },
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B36",
-          "tier": "project-local",
-          "call": "pathlib.Path().joinpath"
-        },
-        {
-          "id": "AEG-GHSA-m8xw-9x5x-6vh3-2-B35",
-          "tier": "project-local",
-          "call": "pathlib.Path().joinpath"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-mh24-7wvg-v88g-1",
@@ -25513,7 +26799,13 @@
       "published": "2019-01-30T20:56:26Z",
       "reference": "https://github.com/pypiserver/pypiserver/commit/1375a67c55a9b8d4619df30d2a1c0b239d7357e6",
       "file": "pypiserver/_app.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-mh24-7wvg-v88g-1-G10",
+          "tier": "project-local",
+          "call": "config.fallback_url.rstrip"
+        }
+      ]
     },
     {
       "id": "GHSA-mh24-7wvg-v88g-2",
@@ -25557,7 +26849,13 @@
       "published": "2026-01-08T20:27:41Z",
       "reference": "https://github.com/zauberzeug/nicegui/commit/6c52eb2c90c4b67387c025b29646b4bc1578eb83",
       "file": "nicegui/client.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-mp55-g7pj-rvm2-1-G1",
+          "tier": "project-local",
+          "call": "background_tasks.create().delete"
+        }
+      ]
     },
     {
       "id": "GHSA-mp55-g7pj-rvm2-2",
@@ -25811,7 +27109,23 @@
       "published": "2026-08-28T18:12:17Z",
       "reference": "https://github.com/mar10/wsgidav/commit/6f35776c9188f130ab044ce557015d51aaa83500",
       "file": "wsgidav/samples/mysql_dav_provider.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-p6gw-4frg-j7jw-1-G1",
+          "tier": "project-local",
+          "call": "io.StringIO().seek"
+        },
+        {
+          "id": "AEG-GHSA-p6gw-4frg-j7jw-1-G6",
+          "tier": "project-local",
+          "call": "self.provider._get_record_by_primary_key"
+        },
+        {
+          "id": "AEG-GHSA-p6gw-4frg-j7jw-1-G10",
+          "tier": "project-local",
+          "call": "conn.cursor().fetchone"
+        }
+      ]
     },
     {
       "id": "GHSA-p6m5-h7pp-v2x5-1",
@@ -25899,7 +27213,13 @@
       "published": "2026-05-26T13:30:31Z",
       "reference": "https://github.com/NousResearch/hermes-agent/commit/0dee92df22bdc0cfbcad90ca954aa14916f018de",
       "file": "tools/memory_tool.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-pgp4-xr4j-h5cg-3-G1",
+          "tier": "project-local",
+          "call": "list()._render_block"
+        }
+      ]
     },
     {
       "id": "GHSA-ph72-cqr5-qpp7-1",
@@ -25932,7 +27252,23 @@
       "published": "2023-08-11T09:30:36Z",
       "reference": "https://github.com/gitpython-developers/GitPython/commit/ca965ecc81853bca7675261729143f54e5bf4cdd",
       "file": "git/repo/base.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-pr76-5cm5-w9cj-1-G2",
+          "tier": "project-local",
+          "call": "typing.cast().clone"
+        },
+        {
+          "id": "AEG-GHSA-pr76-5cm5-w9cj-1-G6",
+          "tier": "project-local",
+          "call": "repo.git.update_environment"
+        },
+        {
+          "id": "AEG-GHSA-pr76-5cm5-w9cj-1-G10",
+          "tier": "project-local",
+          "call": "git.cmd.handle_process_output"
+        }
+      ]
     },
     {
       "id": "GHSA-pxrr-hq57-q35p-1",
@@ -26015,7 +27351,13 @@
       "published": "2025-07-29T20:13:51Z",
       "reference": "https://github.com/bugsink/bugsink/commit/1001726f4389e982c486cdd5fa81941cb46cfc33",
       "file": "ingest/filestore.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-q78p-g86f-jg6q-1-G2",
+          "tier": "project-local",
+          "call": "bugsink.app_settings.get_settings"
+        }
+      ]
     },
     {
       "id": "GHSA-q986-4x7x-gx39-1",
@@ -26037,7 +27379,13 @@
       "published": "2026-09-25T21:48:03Z",
       "reference": "https://github.com/issdandavis/SCBE-AETHERMOORE/commit/de7779b722c501dbcf4eae95dd51bb3984506fb1",
       "file": "src/api/stripe_billing.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-q986-4x7x-gx39-2-G9",
+          "tier": "project-local",
+          "call": "line.strip().strip"
+        }
+      ]
     },
     {
       "id": "GHSA-qcpp-8x79-hhp3-1",
@@ -26059,7 +27407,58 @@
       "published": "2020-05-06T19:41:29Z",
       "reference": "https://github.com/IdentityPython/pysaml2/commit/5e9d5acbcd8ae45c4e736ac521fd2df5b1c62e25",
       "file": "src/saml2/sigver.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G1",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G2",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G3",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G4",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G5",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G6",
+          "tier": "project-local",
+          "call": "self.verify_signature"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G7",
+          "tier": "project-local",
+          "call": "self.cert_handler.verify_cert"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G8",
+          "tier": "project-local",
+          "call": "self.cert_handler.verify_cert"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G9",
+          "tier": "project-local",
+          "call": "self.cert_handler.verify_cert"
+        },
+        {
+          "id": "AEG-GHSA-qf7v-8hj3-4xw7-1-G10",
+          "tier": "project-local",
+          "call": "self.cert_handler.verify_cert"
+        }
+      ]
     },
     {
       "id": "GHSA-qr67-gv47-xwwh-1",
@@ -26070,7 +27469,13 @@
       "published": "2026-08-26T15:32:00Z",
       "reference": "https://github.com/ronf/asyncssh/commit/3d515ba9ba0cd9990d248bdf62bcf05d51261a88",
       "file": "asyncssh/config.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-qr67-gv47-xwwh-1-G2",
+          "tier": "project-local",
+          "call": "IllegalUserName"
+        }
+      ]
     },
     {
       "id": "GHSA-qrj3-hrgj-fm7r-1",
@@ -26114,7 +27519,28 @@
       "published": "2022-05-06T00:00:54Z",
       "reference": "https://github.com/savon-noir/python-libnmap/commit/c36fecde90017befeb4853396d0e2aac93c95b64",
       "file": "libnmap/process.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-qwqv-j7jr-4hp6-1-G2",
+          "tier": "project-local",
+          "call": "self._whereis().get_command_line"
+        },
+        {
+          "id": "AEG-GHSA-qwqv-j7jr-4hp6-1-G4",
+          "tier": "project-local",
+          "call": "self._whereis()._run_init"
+        },
+        {
+          "id": "AEG-GHSA-qwqv-j7jr-4hp6-1-G5",
+          "tier": "project-local",
+          "call": "options.split"
+        },
+        {
+          "id": "AEG-GHSA-qwqv-j7jr-4hp6-1-G8",
+          "tier": "project-local",
+          "call": "self._nmap_options.isdisjoint"
+        }
+      ]
     },
     {
       "id": "GHSA-r3xc-prgr-mg9p-1",
@@ -26246,6 +27672,36 @@
       "file": "PIL/EpsImagePlugin.py",
       "rules": [
         {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G5",
+          "tier": "project-local",
+          "call": "gs.stdin.close"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G6",
+          "tier": "project-local",
+          "call": "gs.stdin.close"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G7",
+          "tier": "project-local",
+          "call": "subprocess.Popen().wait"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G8",
+          "tier": "project-local",
+          "call": "subprocess.Popen().wait"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G9",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-1-G10",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
           "id": "AEG-GHSA-r854-96gq-rfg3-1-B1",
           "tier": "general",
           "call": "tempfile.mktemp"
@@ -26262,6 +27718,31 @@
       "reference": "https://github.com/python-imaging/Pillow/commit/4e9f367dfd3f04c8f5d23f7f759ec12782e10ee7",
       "file": "PIL/Image.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-2-G4",
+          "tier": "project-local",
+          "call": "self.im.save_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-2-G5",
+          "tier": "project-local",
+          "call": "self.im.save_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-2-G7",
+          "tier": "project-local",
+          "call": "self.save"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-2-G8",
+          "tier": "project-local",
+          "call": "self.save"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-2-G9",
+          "tier": "project-local",
+          "call": "self.save"
+        },
         {
           "id": "AEG-GHSA-r854-96gq-rfg3-2-B14",
           "tier": "general",
@@ -26280,6 +27761,26 @@
       "file": "PIL/IptcImagePlugin.py",
       "rules": [
         {
+          "id": "AEG-GHSA-r854-96gq-rfg3-3-G1",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm().field"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-3-G2",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm().field"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-3-G9",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-3-G10",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
           "id": "AEG-GHSA-r854-96gq-rfg3-3-B4",
           "tier": "general",
           "call": "tempfile.mktemp"
@@ -26297,6 +27798,26 @@
       "file": "PIL/JpegImagePlugin.py",
       "rules": [
         {
+          "id": "AEG-GHSA-r854-96gq-rfg3-4-G5",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-4-G6",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-4-G7",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
+          "id": "AEG-GHSA-r854-96gq-rfg3-4-G8",
+          "tier": "project-local",
+          "call": "PIL.Image.core.open_ppm"
+        },
+        {
           "id": "AEG-GHSA-r854-96gq-rfg3-4-B5",
           "tier": "general",
           "call": "tempfile.mktemp"
@@ -26312,7 +27833,18 @@
       "published": "2025-12-29T15:27:59Z",
       "reference": "https://github.com/mmaitre314/picklescan/commit/70c1c6c31beb6baaf52c8db1b6c3c0e84a6f9dab",
       "file": "src/picklescan/scanner.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-r8g5-cgf2-4m4m-1-G3",
+          "tier": "project-local",
+          "call": "globals.append"
+        },
+        {
+          "id": "AEG-GHSA-r8g5-cgf2-4m4m-1-G4",
+          "tier": "project-local",
+          "call": "globals.append"
+        }
+      ]
     },
     {
       "id": "GHSA-r8j9-5cj7-cv39-1",
@@ -26323,7 +27855,28 @@
       "published": "2023-12-01T19:23:16Z",
       "reference": "https://github.com/DarrenOfficial/dpaste/commit/44a666a79b3b29ed4f340600bfcf55113bfb7086",
       "file": "dpaste/views.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-r8j9-5cj7-cv39-1-G1",
+          "tier": "project-local",
+          "call": "dpaste.models.Snippet.objects.create"
+        },
+        {
+          "id": "AEG-GHSA-r8j9-5cj7-cv39-1-G6",
+          "tier": "project-local",
+          "call": "dpaste.forms.get_expire_values"
+        },
+        {
+          "id": "AEG-GHSA-r8j9-5cj7-cv39-1-G7",
+          "tier": "project-local",
+          "call": "self._format_default"
+        },
+        {
+          "id": "AEG-GHSA-r8j9-5cj7-cv39-1-G8",
+          "tier": "project-local",
+          "call": "pygments.lexers.get_lexer_for_filename"
+        }
+      ]
     },
     {
       "id": "GHSA-rcrv-228c-gprj-1",
@@ -26384,7 +27937,28 @@
       "published": "2025-02-14T15:16:40Z",
       "reference": "https://github.com/HumanSignal/label-studio-sdk/commit/4a9715c6b0b619371e89c09ea8d1c86ce5c880df",
       "file": "src/label_studio_sdk/_extensions/label_studio_tools/core/utils/io.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-rgv9-w7jp-m23g-1-G1",
+          "tier": "project-local",
+          "call": "download_and_cache"
+        },
+        {
+          "id": "AEG-GHSA-rgv9-w7jp-m23g-1-G5",
+          "tier": "project-local",
+          "call": "get_data_dir"
+        },
+        {
+          "id": "AEG-GHSA-rgv9-w7jp-m23g-1-G9",
+          "tier": "general",
+          "call": "shutil.copy"
+        },
+        {
+          "id": "AEG-GHSA-rgv9-w7jp-m23g-1-G10",
+          "tier": "project-local",
+          "call": "concat_urls"
+        }
+      ]
     },
     {
       "id": "GHSA-rgv9-w7jp-m23g-2",
@@ -26395,7 +27969,13 @@
       "published": "2025-02-14T15:16:40Z",
       "reference": "https://github.com/HumanSignal/label-studio-sdk/commit/4a9715c6b0b619371e89c09ea8d1c86ce5c880df",
       "file": "src/label_studio_sdk/converter/utils.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-rgv9-w7jp-m23g-2-G7",
+          "tier": "general",
+          "call": "shutil.copy"
+        }
+      ]
     },
     {
       "id": "GHSA-rhm9-p9w5-fwm7-1",
@@ -26461,13 +28041,7 @@
       "published": "2025-09-10T20:47:07Z",
       "reference": "https://github.com/opsmill/infrahub/commit/215185f217e2f754f7c0a0aa4b77e11079a063a1",
       "file": "backend/infrahub/core/account.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-v2p7-4pv4-3wwh-1-B10",
-          "tier": "project-local",
-          "call": "self.get_result().get"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-v3m2-pg96-w33m-1",
@@ -26566,7 +28140,28 @@
       "published": "2026-07-31T16:27:59Z",
       "reference": "https://github.com/onionshare/onionshare/commit/a090e97193efc91fbeac9dace7793ea568b83cf5",
       "file": "cli/onionshare_cli/web/receive_mode.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-v833-3823-cmhp-1-G2",
+          "tier": "project-local",
+          "call": "self.send_webhook_notification"
+        },
+        {
+          "id": "AEG-GHSA-v833-3823-cmhp-1-G3",
+          "tier": "project-local",
+          "call": "self.send_webhook_notification"
+        },
+        {
+          "id": "AEG-GHSA-v833-3823-cmhp-1-G4",
+          "tier": "project-local",
+          "call": "self.send_webhook_notification"
+        },
+        {
+          "id": "AEG-GHSA-v833-3823-cmhp-1-G5",
+          "tier": "project-local",
+          "call": "self.send_webhook_notification"
+        }
+      ]
     },
     {
       "id": "GHSA-v845-jxx5-vc9f-1",
@@ -26599,7 +28194,18 @@
       "published": "2021-11-23T17:55:46Z",
       "reference": "https://github.com/django-helpdesk/django-helpdesk/commit/04483bdac3b5196737516398b5ce0383875a5c60",
       "file": "helpdesk/lib.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vfrc-ggmc-5jwv-1-G1",
+          "tier": "general",
+          "call": "helpdesk.models.FollowUpAttachment().save"
+        },
+        {
+          "id": "AEG-GHSA-vfrc-ggmc-5jwv-1-G2",
+          "tier": "project-local",
+          "call": "attachments.append"
+        }
+      ]
     },
     {
       "id": "GHSA-vmcc-4p4x-x7wg-1",
@@ -26621,7 +28227,13 @@
       "published": "2022-05-14T03:20:03Z",
       "reference": "https://github.com/matrix-org/synapse/commit/33f469ba19586bbafa0cf2c7d7c35463bdab87eb",
       "file": "synapse/federation/federation_base.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vmcc-4p4x-x7wg-2-G1",
+          "tier": "project-local",
+          "call": "synapse.events.FrozenEvent"
+        }
+      ]
     },
     {
       "id": "GHSA-vmcc-4p4x-x7wg-3",
@@ -26671,7 +28283,18 @@
       "published": "2026-09-02T14:34:11Z",
       "reference": "https://github.com/nltk/nltk/commit/7808692d451b962711005d954859bb83aabcf8fa",
       "file": "nltk/corpus/reader/xmldocs.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vp2x-qp44-57v7-3-G1",
+          "tier": "project-local",
+          "call": "self._VALID_XML_RE.match"
+        },
+        {
+          "id": "AEG-GHSA-vp2x-qp44-57v7-3-G2",
+          "tier": "project-local",
+          "call": "self._VALID_XML_RE.match"
+        }
+      ]
     },
     {
       "id": "GHSA-vp2x-qp44-57v7-4",
@@ -26682,7 +28305,13 @@
       "published": "2026-09-02T14:34:11Z",
       "reference": "https://github.com/nltk/nltk/commit/7808692d451b962711005d954859bb83aabcf8fa",
       "file": "nltk/stem/porter.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vp2x-qp44-57v7-4-G1",
+          "tier": "project-local",
+          "call": "cv_sequence.count"
+        }
+      ]
     },
     {
       "id": "GHSA-vqxw-9pg7-v7v9-1",
@@ -26693,7 +28322,18 @@
       "published": "2022-05-24T17:34:03Z",
       "reference": "https://github.com/locustio/locust/commit/0d118179709b4a60174810bae4db41d40e4c99ad",
       "file": "locust/web.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vqxw-9pg7-v7v9-1-G1",
+          "tier": "project-local",
+          "call": "environment.runner.start"
+        },
+        {
+          "id": "AEG-GHSA-vqxw-9pg7-v7v9-1-G3",
+          "tier": "project-local",
+          "call": "environment.runner.start_shape"
+        }
+      ]
     },
     {
       "id": "GHSA-vv3m-f8x4-7377-1",
@@ -26704,7 +28344,13 @@
       "published": "2026-09-22T20:40:25Z",
       "reference": "https://github.com/HKUDS/LightRAG/commit/9207e7fd10cf6df3cf26e3dd1921490b34a2f132",
       "file": "lightrag/parser/markdown/parser.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vv3m-f8x4-7377-1-G1",
+          "tier": "project-local",
+          "call": "addrs.append"
+        }
+      ]
     },
     {
       "id": "GHSA-vvfc-fp59-m92g-1",
@@ -26715,7 +28361,38 @@
       "published": "2026-04-20T03:34:42Z",
       "reference": "https://github.com/langflow-ai/langflow/commit/b5662446bc8c54d928e278d3d26ad95b62425815",
       "file": "src/backend/base/langflow/api/v1/endpoints.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G3",
+          "tier": "project-local",
+          "call": "langflow.api.v1.schemas.UploadFileResponse"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G4",
+          "tier": "project-local",
+          "call": "langflow.api.v1.schemas.UploadFileResponse"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G5",
+          "tier": "project-local",
+          "call": "asyncio.to_thread"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G6",
+          "tier": "project-local",
+          "call": "asyncio.to_thread"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G7",
+          "tier": "project-local",
+          "call": "file_path.as_posix"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-1-G8",
+          "tier": "project-local",
+          "call": "file_path.as_posix"
+        }
+      ]
     },
     {
       "id": "GHSA-vvfc-fp59-m92g-2",
@@ -26727,6 +28404,16 @@
       "reference": "https://github.com/langflow-ai/langflow/commit/b5662446bc8c54d928e278d3d26ad95b62425815",
       "file": "src/lfx/src/lfx/load/utils.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-2-G2",
+          "tier": "project-local",
+          "call": "httpx.post"
+        },
+        {
+          "id": "AEG-GHSA-vvfc-fp59-m92g-2-G3",
+          "tier": "project-local",
+          "call": "httpx.post().json"
+        },
         {
           "id": "AEG-GHSA-vvfc-fp59-m92g-2-B1",
           "tier": "project-local",
@@ -26758,18 +28445,7 @@
       "published": "2023-02-28T23:19:24Z",
       "reference": "https://github.com/vantage6/vantage6/commit/798aca1de142a4eca175ef51112e2235642f4f24",
       "file": "vantage6-server/vantage6/server/resource/user.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-vvjv-97j8-94xh-1-B28",
-          "tier": "project-local",
-          "call": "logging.getLogger().warn"
-        },
-        {
-          "id": "AEG-GHSA-vvjv-97j8-94xh-1-B29",
-          "tier": "project-local",
-          "call": "logging.getLogger().warn"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-w429-xc55-hc48-1",
@@ -26830,23 +28506,7 @@
       "published": "2025-03-10T18:26:35Z",
       "reference": "https://github.com/mmaitre314/picklescan/commit/e58e45e0d9e091159c1554f9b04828bbb40b9781",
       "file": "src/picklescan/scanner.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-w8jq-xcqf-f792-1-B21",
-          "tier": "general",
-          "call": "zipfile.ZipFile().open"
-        },
-        {
-          "id": "AEG-GHSA-w8jq-xcqf-f792-1-B22",
-          "tier": "general",
-          "call": "zipfile.ZipFile().open"
-        },
-        {
-          "id": "AEG-GHSA-w8jq-xcqf-f792-1-B20",
-          "tier": "project-local",
-          "call": "zipfile.ZipFile().open"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-wcj4-jw5j-44wh-1",
@@ -26868,7 +28528,13 @@
       "published": "2025-12-31T22:01:38Z",
       "reference": "https://github.com/agronholm/cbor2/commit/f1d701cd2c411ee40bb1fe383afe7f365f35abf0",
       "file": "cbor2/_encoder.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-wcj4-jw5j-44wh-2-G1",
+          "tier": "project-local",
+          "call": "self.encode_break"
+        }
+      ]
     },
     {
       "id": "GHSA-wh37-37xw-54hr-1",
@@ -26879,7 +28545,13 @@
       "published": "2020-03-10T18:02:31Z",
       "reference": "https://github.com/mkomitee/requests-kerberos/commit/9c1e08cc17bb6950455a85d33d391ecd2bce6eb6",
       "file": "requests_kerberos/kerberos_.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-wh37-37xw-54hr-1-G1",
+          "tier": "project-local",
+          "call": "self.handle_other"
+        }
+      ]
     },
     {
       "id": "GHSA-wh3w-jcc7-mhmf-1",
@@ -26890,7 +28562,23 @@
       "published": "2023-04-20T21:33:27Z",
       "reference": "https://github.com/pretalx/pretalx/commit/60722c43cf975f319e94102e6bff320723776890",
       "file": "src/pretalx/agenda/management/commands/export_schedule_html.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-wh3w-jcc7-mhmf-1-G1",
+          "tier": "project-local",
+          "call": "path.parent.mkdir"
+        },
+        {
+          "id": "AEG-GHSA-wh3w-jcc7-mhmf-1-G2",
+          "tier": "project-local",
+          "call": "path.parent.mkdir"
+        },
+        {
+          "id": "AEG-GHSA-wh3w-jcc7-mhmf-1-G10",
+          "tier": "project-local",
+          "call": "path.lstrip"
+        }
+      ]
     },
     {
       "id": "GHSA-wjw6-2cqr-j4qr-1",
@@ -26911,6 +28599,21 @@
           "id": "AEG-GHSA-wjw6-2cqr-j4qr-1-B14",
           "tier": "project-local",
           "call": "tuf.formats.make_targets_fileinfo"
+        },
+        {
+          "id": "AEG-GHSA-wjw6-2cqr-j4qr-1-G7",
+          "tier": "project-local",
+          "call": "self._get_metadata_file"
+        },
+        {
+          "id": "AEG-GHSA-wjw6-2cqr-j4qr-1-G9",
+          "tier": "project-local",
+          "call": "securesystemslib.util.ensure_parent_dir"
+        },
+        {
+          "id": "AEG-GHSA-wjw6-2cqr-j4qr-1-G10",
+          "tier": "project-local",
+          "call": "self._get_metadata_file().seek"
         },
         {
           "id": "AEG-GHSA-wjw6-2cqr-j4qr-1-B12",
@@ -26967,6 +28670,21 @@
       "file": "model_tools.py",
       "rules": [
         {
+          "id": "AEG-GHSA-wm96-9gfh-vvgq-2-G1",
+          "tier": "project-local",
+          "call": "tools.code_execution_tool.build_execute_code_schema"
+        },
+        {
+          "id": "AEG-GHSA-wm96-9gfh-vvgq-2-G4",
+          "tier": "project-local",
+          "call": "desc.replace().replace"
+        },
+        {
+          "id": "AEG-GHSA-wm96-9gfh-vvgq-2-G5",
+          "tier": "project-local",
+          "call": "td.get"
+        },
+        {
           "id": "AEG-GHSA-wm96-9gfh-vvgq-2-B1",
           "tier": "general",
           "call": "tools.code_execution_tool.build_execute_code_schema"
@@ -27021,7 +28739,48 @@
       "published": "2020-06-05T16:20:44Z",
       "reference": "https://github.com/django/django/commit/07e59caa02831c4569bbebb9eb773bdd9cb4b206",
       "file": "django/core/cache/backends/memcached.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G1",
+          "tier": "project-local",
+          "call": "self._cache.add"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G3",
+          "tier": "project-local",
+          "call": "self._cache.get"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G4",
+          "tier": "project-local",
+          "call": "self._cache.set"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G6",
+          "tier": "project-local",
+          "call": "self._cache.get_multi"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G7",
+          "tier": "project-local",
+          "call": "key_map.keys"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G8",
+          "tier": "project-local",
+          "call": "self._cache.get_multi().items"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G9",
+          "tier": "project-local",
+          "call": "self._cache.decr"
+        },
+        {
+          "id": "AEG-GHSA-wpjr-j57x-wxfw-3-G10",
+          "tier": "project-local",
+          "call": "self._cache.incr"
+        }
+      ]
     },
     {
       "id": "GHSA-wvpx-g427-q9wc-1",
@@ -27032,7 +28791,18 @@
       "published": "2024-04-10T18:30:48Z",
       "reference": "https://github.com/run-llama/llama_index/commit/2c92e88838a5f481d50840240b1dd3180066c6f5",
       "file": "llama-index-core/llama_index/core/exec_utils.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-wvpx-g427-q9wc-1-G1",
+          "tier": "project-local",
+          "call": "DunderVisitor"
+        },
+        {
+          "id": "AEG-GHSA-wvpx-g427-q9wc-1-G2",
+          "tier": "project-local",
+          "call": "DunderVisitor().visit"
+        }
+      ]
     },
     {
       "id": "GHSA-ww7q-mxrj-5ffg-1",
@@ -27083,6 +28853,11 @@
       "file": "src/mistune/inline_parser.py",
       "rules": [
         {
+          "id": "AEG-GHSA-ww7q-mxrj-5ffg-3-G1",
+          "tier": "project-local",
+          "call": "openers_bottom.get"
+        },
+        {
           "id": "AEG-GHSA-ww7q-mxrj-5ffg-3-B8",
           "tier": "project-local",
           "call": "_has_strong_enabled"
@@ -27123,33 +28898,7 @@
       "published": "2022-05-13T01:54:10Z",
       "reference": "https://github.com/ansible/ansible/commit/952166f48eb0f5797b75b160fd156bbe1e8fc647",
       "file": "lib/ansible/plugins/connections/chroot.py",
-      "rules": [
-        {
-          "id": "AEG-GHSA-wwwh-47wp-m522-1-B18",
-          "tier": "project-local",
-          "call": "ansible.errors.AnsibleFileNotFound"
-        },
-        {
-          "id": "AEG-GHSA-wwwh-47wp-m522-1-B19",
-          "tier": "project-local",
-          "call": "ansible.errors.AnsibleFileNotFound"
-        },
-        {
-          "id": "AEG-GHSA-wwwh-47wp-m522-1-B20",
-          "tier": "project-local",
-          "call": "ansible.errors.AnsibleFileNotFound"
-        },
-        {
-          "id": "AEG-GHSA-wwwh-47wp-m522-1-B13",
-          "tier": "project-local",
-          "call": "os.path.join().startswith"
-        },
-        {
-          "id": "AEG-GHSA-wwwh-47wp-m522-1-B12",
-          "tier": "project-local",
-          "call": "os.path.join().startswith"
-        }
-      ]
+      "rules": []
     },
     {
       "id": "GHSA-x2ff-v5v8-m75m-1",
@@ -27183,6 +28932,36 @@
       "reference": "https://github.com/nicolargo/glances/commit/39161f0d6fd723d83f534b48f24cdca722573336",
       "file": "glances/exports/glances_timescaledb/__init__.py",
       "rules": [
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G1",
+          "tier": "project-local",
+          "call": "self.export"
+        },
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G2",
+          "tier": "project-local",
+          "call": "values_list.append"
+        },
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G3",
+          "tier": "project-local",
+          "call": "values_list.extend"
+        },
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G7",
+          "tier": "project-local",
+          "call": "self.normalize"
+        },
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G9",
+          "tier": "project-local",
+          "call": "item_list.append"
+        },
+        {
+          "id": "AEG-GHSA-x46r-mf5g-xpr6-1-G10",
+          "tier": "project-local",
+          "call": "item_list.extend"
+        },
         {
           "id": "AEG-GHSA-x46r-mf5g-xpr6-1-B2",
           "tier": "general",
@@ -27279,7 +29058,38 @@
       "published": "2024-07-10T06:33:52Z",
       "reference": "https://github.com/django/django/commit/07cefdee4a9d1fcd9a3a631cbd07c78defd1923b",
       "file": "django/contrib/auth/hashers.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G1",
+          "tier": "project-local",
+          "call": "identify_hasher().verify"
+        },
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G2",
+          "tier": "project-local",
+          "call": "identify_hasher().verify"
+        },
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G3",
+          "tier": "project-local",
+          "call": "get_hasher().must_update"
+        },
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G4",
+          "tier": "project-local",
+          "call": "get_hasher().must_update"
+        },
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G5",
+          "tier": "project-local",
+          "call": "identify_hasher().harden_runtime"
+        },
+        {
+          "id": "AEG-GHSA-x7q2-wr7g-xqmf-1-G6",
+          "tier": "project-local",
+          "call": "identify_hasher().harden_runtime"
+        }
+      ]
     },
     {
       "id": "GHSA-x8h4-xf47-pqc3-1",
@@ -27367,7 +29177,23 @@
       "published": "2024-07-17T21:31:38Z",
       "reference": "https://github.com/roundup-tracker/roundup/commit/860e3c8d07b05b77c6cdf5d0b6e7dbfe51b11631",
       "file": "roundup/cgi/client.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-xjgw-ghrx-wfff-1-G4",
+          "tier": "project-local",
+          "call": "email.utils.formatdate().write_html"
+        },
+        {
+          "id": "AEG-GHSA-xjgw-ghrx-wfff-1-G6",
+          "tier": "project-local",
+          "call": "email.utils.formatdate().renderFrontPage"
+        },
+        {
+          "id": "AEG-GHSA-xjgw-ghrx-wfff-1-G8",
+          "tier": "project-local",
+          "call": "email.utils.formatdate().header"
+        }
+      ]
     },
     {
       "id": "GHSA-xjhm-gp88-8pfx-1",
@@ -27378,7 +29204,23 @@
       "published": "2026-01-21T22:08:48Z",
       "reference": "https://github.com/copier-org/copier/commit/b3a7b3772d17cf0e7a4481978188c9f536c8d8f6",
       "file": "copier/_main.py",
-      "rules": []
+      "rules": [
+        {
+          "id": "AEG-GHSA-xjhm-gp88-8pfx-1-G1",
+          "tier": "project-local",
+          "call": "self._render_path"
+        },
+        {
+          "id": "AEG-GHSA-xjhm-gp88-8pfx-1-G2",
+          "tier": "project-local",
+          "call": "self._render_path"
+        },
+        {
+          "id": "AEG-GHSA-xjhm-gp88-8pfx-1-G3",
+          "tier": "project-local",
+          "call": "self._render_path"
+        }
+      ]
     },
     {
       "id": "GHSA-xv6x-43gq-4hfj-1",

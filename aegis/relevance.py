@@ -82,8 +82,19 @@ def _conditions(rule) -> list[tuple[str, dict]]:
     return out
 
 
+GUARD_VOCAB = re.compile(r"(?i)realpath|abspath|normpath|commonpath|commonprefix|resolve|canonical|startswith|is_relative_to|"
+                         r"secure_filename|safe_join|safe|escape|sanitiz|clean|bleach|quote|validate|verify|check|assert_|"
+                         r"permission|authori[sz]|authenticat|login_required|has_perm|is_allowed|can_|require|"
+                         r"limit|max|size|len$|timeout|is_safe_url|url_has_allowed_host|urlparse|ip_address|is_private|"
+                         r"compare_digest|constant_time|hmac")
+
+
 def tier(rule: dict, lang: str = "python") -> str:
     calls = _calls(rule)
+    if rule.get("unguarded"):  # missing-guard rule: a security sink without a recognisable check
+        sink = any(p.search(c) for c in calls for p in _COMPILED.get(lang, []))
+        guard = any(GUARD_VOCAB.search(g) for g in rule["unguarded"]["by"])
+        return "general" if sink and guard else "project-local"
     conds = _conditions(rule)
     sink = any(p.search(c) for c in calls for p in _COMPILED.get(lang, []))
     field = any(SECURITY_FIELD.search(name) for name, _ in conds if not name.startswith("arg") and name != "after") or \

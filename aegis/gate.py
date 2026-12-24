@@ -38,6 +38,10 @@ class Verdict:
     corpus_examples: list = field(default_factory=list)
 
 
+GUARD_SAMPLE = 20
+PARSE_CACHE = 800  # parsed corpus files kept in memory (common sinks would otherwise parse the whole corpus)
+
+
 class Corpus:
     """Third-party Python source, read once. A text prefilter keeps matching fast."""
 
@@ -72,8 +76,16 @@ class Corpus:
     def __len__(self):
         return len(self.files)
 
+    def sample(self, every: int = 5) -> "Corpus":
+        """A fixed, deterministic 1-in-`every` subset (same files every run), for expensive rule kinds."""
+        if getattr(self, "_sample", None) is None:
+            sub = Corpus.__new__(Corpus)
+            sub.files, sub._parsed, sub._memo = self.files[::every], {}, {}
+            self._sample = sub
+        return self._sample
+
     def hits(self, det: dict, cap: int = 10_000):
-        key = json.dumps({k: det.get(k) for k in ("call", "kwargs", "args")}, sort_keys=True) + f"|{cap}"
+        key = json.dumps({k: det.get(k) for k in ("call", "kwargs", "args", "after", "unguarded", "lang")}, sort_keys=True) + f"|{cap}"
         if key not in self._memo:
             self._memo[key] = self._hits(det, cap)
         return self._memo[key]
@@ -86,11 +98,15 @@ class Corpus:
         for p, text in self.files:
             if not rx.search(text):
                 continue
-            if p not in self._parsed:
+            if p in self._parsed:
+                pm = self._parsed.pop(p)  # LRU: move to the end
+            else:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
-                    self._parsed[p] = parse(text, p)
-            pm = self._parsed[p]
+                    pm = parse(text, p)
+            self._parsed[p] = pm
+            if len(self._parsed) > PARSE_CACHE:
+                self._parsed.pop(next(iter(self._parsed)))
             if pm is not None:
                 out.extend(match_parsed(det, pm, p))
             if len(out) >= cap:
@@ -113,7 +129,18 @@ def check(det: dict, pre: str, post: str, corpus, budget: int = DEFAULT_NOISE_BU
     if v.post_hits:
         v.reason = "still fires on the fixed code"
         return v
-    if corpus is not None:
+    if corpus is not None and det.get("unguarded") and hasattr(corpus, "sample"):
+        # Missing-guard rules need a full parse of every file that calls the sink, so they are
+        # checked on a fixed 1-in-20 sample (fits in the parse cache) with the noise budget scaled to the sample size.
+        sub = corpus.sample(GUARD_SAMPLE)
+        scaled = max(1, round(budget * len(sub) / max(1, len(corpus))))
+        hits = sub.hits(det, cap=scaled + 1)
+        v.corpus_hits = len(hits)
+        v.corpus_examples = [f"{h.file}:{h.line}: {h.snippet}" for h in hits[:5]]
+        if v.corpus_hits > scaled:
+            v.reason = f"too noisy: >{scaled} hits on the 1-in-{GUARD_SAMPLE} corpus sample"
+            return v
+    elif corpus is not None:
         hits = corpus.hits(det, cap=budget + 1)
         v.corpus_hits = len(hits)
         v.corpus_examples = [f"{h.file}:{h.line}: {h.snippet}" for h in hits[:5]]

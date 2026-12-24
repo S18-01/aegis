@@ -1,6 +1,19 @@
 # Aegis
 
-**A security fix lands once. Aegis finds the same bug everywhere else, proves it, and keeps it out of production.**
+**A security fix lands once. Aegis's LLM agents find the same bug everywhere else, deterministic checks prove every answer, and nothing unproven reaches production.**
+
+## The LLM agents, and what checks each one
+
+| Agent | What the model does | What proves it | Baseline it's scored against |
+|---|---|---|---|
+| **Rule writer** (`aegis/llm.py`) | Reads a fix diff and writes detectors for the whole API family and every unsafe value. For logic bugs it writes **missing-guard rules**: the sink without the check the fix added, plus every equivalent check. | Validation gate: hits the vulnerable code, misses the fix, quiet on a real corpus. Strict JSON, a language that can't execute, nonce-fenced input, additive only. | Deterministic synthesizer on the same cases (curated + 943 real advisories) |
+| **Vulnerable-API mapper** (`aegis/symbols.py`) | Advisories name a package, not functions. The model reads the real fix commit and picks which public functions expose the bug. | It may only choose candidates that have a verified call path to a function the fix changed, or symbols that exist in the package; invented names are dropped. Only a validated answer can turn a candidate path into "exposed". | Deterministic lift through the package call graph |
+| **Triage agent** (`aegis/agent.py`) | Investigates findings with tools: entry points, callers, function source, argument flow. | Must cite tool output, agree with the call graph, and point to real sanitizing code before calling anything safe. | Deterministic reachability verdicts |
+| **Ask router** (`aegis/service.py`) | Routes plain-language questions to tools over the signed artifacts. | Its pick is checked against a fixed tool list; answers are rendered from evidence. | Rule-based router |
+
+Run every agent with a real model: `./scripts/ai_eval.sh` (Ollama on a laptop, or any OpenAI-compatible endpoint via `AEGIS_LLM_URL`/`AEGIS_LLM_KEY`). It writes model and baseline results side by side and zips them. CI runs the same with Ollama (`eval`, `triage-agent`, `real-fixes` jobs).
+
+**Why the mapper needs a model, from this fleet:** for GHSA-6757-jp84-gxfx (PyYAML FullLoader), lifting the fix commit's 14 changed functions through PyYAML's call graph yields `yaml.load`, `load_all`, `safe_load`, `safe_load_all`, and plugin-host reaches `yaml.safe_load`. But `safe_load` only shares helper code with the fix. The deterministic step therefore records a candidate path, never an exposure; deciding which entry points really expose the bug is the model's job, under the guardrail above.
 
 Aegis covers Python, Go and Java. For each security fix it:
 
@@ -68,12 +81,12 @@ Curated cases show the mechanism works; this shows how far it goes on real code.
 |---|---|---|---|---|
 | Advisories (file pairs) | 303 (507) | 326 (631) | 314 (575) | **943** (1713) |
 | API-misuse fixes with a general rule | 26.7% of 45 | 14.3% of 35 | 30.4% of 69 | **25.5%** of 149 |
-| Logic-bug fixes with a general rule | 7.4% of 258 | 11.7% of 291 | 8.6% of 245 | 9.3% of 794 |
-| Deployed rules hitting other projects' fixed files (per 1k files, upper bound) | 65.4 | 85.4 | 44.2 | |
+| Logic-bug fixes with a general rule | 8.5% of 258 | 11.7% of 291 | 8.6% of 245 | 9.7% of 794 |
+| Deployed rules hitting other projects' fixed files (per 1k files, upper bound) | 58.8 | 85.4 | 44.2 | |
 
-Sample: 1,200 advisories drawn uniformly (seed 7) from the 11,062 reviewed GitHub advisories that link a fix commit; 943 had a usable source change. 11 cases crashed the pipeline and count as failures.
+Sample: 1,200 advisories drawn uniformly (seed 7) from the 11,062 reviewed GitHub advisories that link a fix commit; 943 had a usable source change. 33 cases crashed or exceeded the 60 s per-case limit and count as failures. Python logic fixes also get deterministic **missing-guard rules** (the sink without the check the fix added): 19 → 22 Python logic advisories with a general rule; generalizing guards across projects is the model's job (`scripts/ai_eval.sh`).
 
-**Temporal held-out** (70% of each language's advisories by publish date for training, the rest for testing, other projects only): 190 rules deployed after the learned noise filter dropped 16. They caught **2 of 40** later API-misuse advisories (5.0%), for example an XXE rule learned from one project catching GHSA-7g64-f2hm-vjxp in Apicurio Registry. In 25 later advisories a rule still fired on the fixed code. Rules from one project's fix rarely predict a different project's next bug; their value is variant analysis in the codebase that was fixed (72.5% held-out recall on curated variants) and regression guards. Cross-project recall with the model proposer is measured by the `real-fixes` CI job.
+**Temporal held-out** (70% of each language's advisories by publish date for training, the rest for testing, other projects only): 193 rules deployed after the learned noise filter dropped 18. They caught **2 of 40** later API-misuse advisories (5.0%), for example an XXE rule learned from one project catching GHSA-7g64-f2hm-vjxp in Apicurio Registry. In 24 later advisories a rule still fired on the fixed code. Rules from one project's fix rarely predict a different project's next bug; their value is variant analysis in the codebase that was fixed (72.5% held-out recall on curated variants) and regression guards. Cross-project recall with the model proposer is measured by `scripts/ai_eval.sh` and the `real-fixes` CI job.
 
 Most real advisories are logic bugs (missing path checks, resource limits, authorization), which no call-level rule expresses; they are counted, not hidden. On real fixes the gate alone was too permissive: a refactor removes ordinary calls and a rule on them separates vulnerable from fixed. So every rule is tiered (`aegis/relevance.py`): a **general** rule must target a known sink or a security-relevant parameter and survive a noise filter learned on training-period fixed code; everything else is a **project-local** regression guard, never run fleet-wide.
 
@@ -199,7 +212,8 @@ python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checko
 - **Taint** is intra-procedural and flow-insensitive. **Reachability** is static in all three languages. Go and Java entry points come from `main`, router and handler registration, and framework annotations; libraries fall back to their public API. Reflection makes the answer "unknown", never "safe".
 - **Fix-forward** only replays edits the original fix contains. Anything else is left to a model or a person, and must pass the same verification.
 - **CodeQL mapping:** keyword conditions on Go calls have no CodeQL equivalent, and the generated query says so rather than approximating.
-- **Noise budget:** a fixed number per rule, chosen once and reported. It was not tuned per case. On real data a second filter is learned from training-period fixed code only.
+- **Noise budget:** a fixed number per rule, chosen once and reported. It was not tuned per case. On real data a second filter is learned from training-period fixed code only. Missing-guard rules need a full parse of every file that calls the sink, so they are checked on a fixed 1-in-20 corpus sample with the budget scaled to match.
+- **Derived vulnerable symbols** come from function-level diffs, which over-claim when a fix touches shared helpers. They can only produce candidate paths; an exposure needs a model answer that passes the guardrail, and derived symbols never prove absence.
 - **Python build tracing** sees what the build or smoke run loads. A package imported lazily inside a function is not loaded and is reported as "presence not ruled out", never as absent; only "never imported in the source and never loaded" counts as `component_not_present`.
 - **Java builds here** can't reach Maven Central, so ledger-java's traced build only completes in CI (`build-provenance` job).
 - **Real advisories** mostly lack vulnerable-symbol data, so their reachability is not proven either way.

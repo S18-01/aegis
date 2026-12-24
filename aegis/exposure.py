@@ -43,6 +43,7 @@ from . import reach as R
 from .versions import cmp, osv_affected
 
 ECO = {"PyPI": "pypi", "Go": "golang", "Maven": "maven"}
+SPECIFIC = 8  # derived symbol sets at most this size are specific enough to prove a path
 RANK = {"exposed": 0, "exposed-unproven": 1, "present-unreachable": 2, "declared-only": 3, "not-affected": 4}
 
 
@@ -64,6 +65,8 @@ class Index:
         self.components: dict[str, dict[tuple[str, str], dict]] = {}
         self.prov: dict[str, dict | None] = {}
         self._graphs = {}
+        sp = self.results / "symbols.json"
+        self.derived = json.loads(sp.read_text())["advisories"] if sp.exists() else {}
         for s in self.services:
             comps = {}
             for c in json.loads((self.fleet / s / "sbom.cdx.json").read_text()).get("components", []):
@@ -162,7 +165,32 @@ def assess(ix: Index, adv: dict) -> list[dict]:
                 row.update(verdict="declared-only", why=f"SBOM lists {c['declared']}, but it is {c['why']} (VEX: component_not_present)")
             else:
                 syms = _symbols(adv, aff)
-                if eco == "pypi" and syms and (ix.fleet / s / "requirements.txt").exists():
+                dv = ix.derived.get(f"{adv['id']}:{name}") if not syms else None
+                if dv and dv.get("symbols") and eco == "pypi" and (ix.fleet / s / "requirements.txt").exists():
+                    by_model = dv.get("source", "").startswith("model")
+                    narrow = by_model or len(dv["symbols"]) <= SPECIFIC
+                    r = R.reachable(ix.graph(s), name, dv["symbols"]) if narrow else None
+                    how = (f"symbols derived from the fix commit ({len(dv['changed'])} changed function(s)"
+                           + (", narrowed by the model" if by_model else "") + ")")
+                    row["derivation"] = {"source": dv.get("source"), "symbols": dv["symbols"][:12], "changed": dv["changed"][:12],
+                                         "commit": dv.get("commit"), "model": dv.get("model")}
+                    if r is not None and r.status == "affected":
+                        p = r.paths[0]
+                        chain = f"{p['entry']}: {' → '.join(p['chain'])} → {p['call']} ({p['site']})"
+                        if by_model:
+                            row.update(verdict="exposed", path=p["chain"] + [p["call"]], why=f"reachable from {chain}; {how}")
+                        else:  # a shared helper the fix touched is not proof the entry point is vulnerable
+                            row.update(verdict="exposed-unproven", candidate_path=p["chain"] + [p["call"]],
+                                       why=f"candidate path from {chain} to code the fix changed; needs the model step to "
+                                           f"confirm {p['call']} exposes the bug")
+                    elif r is not None:  # derived symbols never prove absence: templates and frameworks call in indirectly
+                        row.update(verdict="exposed-unproven",
+                                   why=f"no direct call to {', '.join(dv['symbols'][:3])}; may be reached indirectly ({how})")
+                    else:
+                        row.update(verdict="exposed-unproven",
+                                   why=f"fix touches {len(dv['changed'])} function(s) reachable from {len(dv['symbols'])} public APIs: "
+                                       f"too broad to prove; the model step narrows it")
+                elif eco == "pypi" and syms and (ix.fleet / s / "requirements.txt").exists():
                     r = R.reachable(ix.graph(s), name, syms)
                     if r.status == "affected":
                         p = r.paths[0]

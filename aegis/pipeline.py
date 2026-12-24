@@ -32,7 +32,9 @@ def _admit(verdicts, corpus, budget, noise: set):
 
 def baseline_candidates(pre: str, post: str, case_id: str, lang: str) -> list[dict]:
     if lang == "python":
-        return candidates(pre, post, case_id)
+        from .synth import guard_candidates
+        call_level = candidates(pre, post, case_id)
+        return call_level[:MAX_CANDIDATES - 10] + guard_candidates(pre, post, case_id)  # keep room for guard rules
     from .match import facts
     from .synth_facts import candidates_facts
     return [dict(d, lang=lang) for d in candidates_facts(facts(pre, lang, "pre"), facts(post, lang, "post"), lang, case_id)]

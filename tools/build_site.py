@@ -37,7 +37,7 @@ for row in base["cases"]:
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale", "prov", "exposure", "realbench")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale", "prov", "exposure", "realbench", "symbols", "rb-", "ai-run")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -90,6 +90,25 @@ data["attest"] = {s_: {"findings": v["statement"]["predicate"]["findings"], "sum
                   for s_, v in store.att.items() if "statement" in v}
 data["check"] = j(R / "check-run.json")["output"]
 data["scale"] = j(R / "scale.json")
+sym = j(R / "symbols.json") if (R / "symbols.json").exists() else None
+ex_rows = j(R / "exposure-sweep.json")["rows"] if (R / "exposure-sweep.json").exists() else []
+why = next((r for r in ex_rows if r.get("candidate_path")), None)
+mfile = next((f for f in sorted(glob.glob(str(R / "symbols-*.json"))) if "baseline" not in f), None)
+msym = j(mfile) if mfile else None
+tri_m = next((j(f) for f in sorted(glob.glob(str(R / "triage-*.json"))) if "deterministic" not in f and "scripted" not in f), None)
+tri_d = j(R / "triage-deterministic.json")["metrics"]
+data["ai"] = {"base_recall": base["metrics"]["variant_recall"], "model_recall": (models[0]["metrics"].get("variant_recall") if models else None),
+              "injection": f"{base['metrics'].get('injection_impact', 0)}/{base['metrics'].get('injection_cases', 0)} rules changed by injected text",
+              "sym": sym["summary"] if sym else {"derived": 0, "advisories": 0},
+              "sym_model": ({"kept": sum(len(v.get("model", {}).get("kept", [])) for v in msym["advisories"].values()),
+                             "dropped": sum(len(v.get("model", {}).get("dropped", [])) for v in msym["advisories"].values())} if msym else None),
+              "triage_det": f"{round(tri_d['deterministic_accuracy'] * tri_d['cases'])}/{tri_d['cases']} correct",
+              "triage_model": (f"{round(tri_m['metrics']['accepted_accuracy'] * tri_m['metrics']['cases'])}/{tri_m['metrics']['cases']} correct, "
+                               f"{tri_m['metrics']['model_verdicts_rejected']} verdicts rejected" if tri_m else None),
+              "model_name": (models[0]["model"] if models else None),
+              "why": ({"advisory": why["advisory"], "package": why["package"].split("/", 1)[1], "summary": why["summary"],
+                       "changed": len(why["derivation"]["changed"]), "symbols": why["derivation"]["symbols"],
+                       "path": why["candidate_path"]} if why else None)}
 data["prov"] = {p.stem[6:]: j(p) for p in sorted(R.glob("provv-*.json")) if not p.stem.startswith("provv-shared")}
 data["prov_shared"] = j(R / "provv-shared-runner-checkout-api.json") if (R / "provv-shared-runner-checkout-api.json").exists() else None
 ex = j(R / "exposure-sweep.json") if (R / "exposure-sweep.json").exists() else None

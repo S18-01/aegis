@@ -1,0 +1,2572 @@
+{
+  "summary": {
+    "advisories": 16,
+    "derived": 10,
+    "with_symbols": 10,
+    "model": null
+  },
+  "advisories": {
+    "GHSA-2c2j-9gv5-cj73:starlette": {
+      "advisory": "GHSA-2c2j-9gv5-cj73",
+      "package": "starlette",
+      "status": "derived",
+      "symbols": [
+        "starlette.applications.Starlette",
+        "starlette.datastructures.Address",
+        "starlette.datastructures.CommaSeparatedStrings",
+        "starlette.datastructures.FormData",
+        "starlette.datastructures.Headers",
+        "starlette.datastructures.ImmutableMultiDict",
+        "starlette.datastructures.MultiDict",
+        "starlette.datastructures.MutableHeaders",
+        "starlette.datastructures.QueryParams",
+        "starlette.datastructures.Secret",
+        "starlette.datastructures.State",
+        "starlette.datastructures.URL",
+        "starlette.datastructures.URLPath",
+        "starlette.datastructures.UploadFile",
+        "starlette.endpoints.HTTPEndpoint",
+        "starlette.formparsers.FormParser",
+        "starlette.formparsers.MultiPartParser",
+        "starlette.middleware.authentication.AuthenticationMiddleware",
+        "starlette.middleware.cors.CORSMiddleware",
+        "starlette.middleware.errors.ServerErrorMiddleware",
+        "starlette.middleware.exceptions.ExceptionMiddleware",
+        "starlette.middleware.gzip.GZipMiddleware",
+        "starlette.middleware.gzip.GZipResponder",
+        "starlette.middleware.gzip.IdentityResponder",
+        "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware",
+        "starlette.middleware.sessions.SessionMiddleware",
+        "starlette.middleware.trustedhost.TrustedHostMiddleware",
+        "starlette.requests.HTTPConnection",
+        "starlette.requests.Request",
+        "starlette.responses.FileResponse",
+        "starlette.responses.Response",
+        "starlette.routing.BaseRoute",
+        "starlette.routing.Host",
+        "starlette.routing.Mount",
+        "starlette.routing.Route",
+        "starlette.routing.Router",
+        "starlette.routing.WebSocketRoute",
+        "starlette.routing.request_response",
+        "starlette.staticfiles.StaticFiles",
+        "starlette.templating.Jinja2Templates",
+        "starlette.testclient.TestClient",
+        "starlette.testclient.WebSocketDenialResponse",
+        "starlette.testclient.WebSocketTestSession"
+      ],
+      "changed": [
+        "starlette.datastructures.UploadFile.__init__",
+        "starlette.datastructures.UploadFile._will_roll",
+        "starlette.datastructures.UploadFile.write"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/encode/starlette/commit/9f7ec2eb512fcc3fe90b43cb9dd9e1d08696bec1",
+      "lifted": {
+        "starlette.applications.Starlette": [
+          "starlette.applications.Starlette",
+          "starlette.datastructures.State",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.Address": [
+          "starlette.datastructures.Address",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.CommaSeparatedStrings": [
+          "starlette.datastructures.CommaSeparatedStrings",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.FormData": [
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.Headers": [
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.ImmutableMultiDict": [
+          "starlette.datastructures.ImmutableMultiDict",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.MultiDict": [
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.MutableHeaders": [
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.QueryParams": [
+          "starlette.datastructures.QueryParams",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.Secret": [
+          "starlette.datastructures.Secret",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.State": [
+          "starlette.datastructures.State",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.URL": [
+          "starlette.datastructures.URL",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.URLPath": [
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.datastructures.UploadFile": [
+          "starlette.datastructures.UploadFile",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.endpoints.HTTPEndpoint": [
+          "starlette.endpoints.HTTPEndpoint",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.formparsers.FormParser": [
+          "starlette.formparsers.FormParser",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "starlette.formparsers.MultiPartParser": [
+          "starlette.formparsers.MultiPartParser",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "starlette.middleware.authentication.AuthenticationMiddleware": [
+          "starlette.middleware.authentication.AuthenticationMiddleware",
+          "starlette.requests.HTTPConnection",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.cors.CORSMiddleware": [
+          "starlette.middleware.cors.CORSMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.errors.ServerErrorMiddleware": [
+          "starlette.middleware.errors.ServerErrorMiddleware",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.exceptions.ExceptionMiddleware": [
+          "starlette.middleware.exceptions.ExceptionMiddleware",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.gzip.GZipMiddleware": [
+          "starlette.middleware.gzip.GZipMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.gzip.GZipResponder": [
+          "starlette.middleware.gzip.GZipResponder",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "starlette.middleware.gzip.IdentityResponder": [
+          "starlette.middleware.gzip.IdentityResponder",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware": [
+          "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware",
+          "starlette.datastructures.URL",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.sessions.SessionMiddleware": [
+          "starlette.middleware.sessions.SessionMiddleware",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.middleware.trustedhost.TrustedHostMiddleware": [
+          "starlette.middleware.trustedhost.TrustedHostMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.requests.HTTPConnection": [
+          "starlette.requests.HTTPConnection",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.requests.Request": [
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.responses.FileResponse": [
+          "starlette.responses.FileResponse",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.responses.Response": [
+          "starlette.responses.Response",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.BaseRoute": [
+          "starlette.routing.BaseRoute",
+          "starlette.datastructures.MultiDict.update",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.Host": [
+          "starlette.routing.Host",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.Mount": [
+          "starlette.routing.Mount",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.Route": [
+          "starlette.routing.Route",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.Router": [
+          "starlette.routing.Router",
+          "starlette.datastructures.URL",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.WebSocketRoute": [
+          "starlette.routing.WebSocketRoute",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.routing.request_response": [
+          "starlette.routing.request_response",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.staticfiles.StaticFiles": [
+          "starlette.staticfiles.StaticFiles",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.templating.Jinja2Templates": [
+          "starlette.templating.Jinja2Templates",
+          "starlette.datastructures.MultiDict.update",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.UploadFile.__init__"
+        ],
+        "starlette.testclient.TestClient": [
+          "starlette.testclient.TestClient",
+          "starlette.testclient._TestClientTransport",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "starlette.testclient.WebSocketDenialResponse": [
+          "starlette.testclient.WebSocketDenialResponse",
+          "starlette.testclient.TestClient.__init__",
+          "starlette.testclient._TestClientTransport",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "starlette.testclient.WebSocketTestSession": [
+          "starlette.testclient.WebSocketTestSession",
+          "starlette.testclient._TestClientTransport.handle_request.send",
+          "starlette.datastructures.UploadFile.write"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-3pqx-4fqf-j49f:pyyaml": {
+      "advisory": "GHSA-3pqx-4fqf-j49f",
+      "package": "pyyaml",
+      "status": "no fix commit",
+      "symbols": [],
+      "changed": [],
+      "evidence": {}
+    },
+    "GHSA-6757-jp84-gxfx:pyyaml": {
+      "advisory": "GHSA-6757-jp84-gxfx",
+      "package": "pyyaml",
+      "status": "derived",
+      "symbols": [
+        "yaml.load",
+        "yaml.load_all",
+        "yaml.safe_load",
+        "yaml.safe_load_all"
+      ],
+      "changed": [
+        "yaml.cyaml.CFullLoader.__init__",
+        "yaml.cyaml.CUnsafeLoader.__init__",
+        "yaml.full_load",
+        "yaml.full_load_all",
+        "yaml.load",
+        "yaml.load_all",
+        "yaml.load_warning",
+        "yaml.loader.FullLoader.__init__",
+        "yaml.loader.UnsafeLoader.__init__",
+        "yaml.safe_load",
+        "yaml.safe_load_all",
+        "yaml.unsafe_load",
+        "yaml.unsafe_load_all",
+        "yaml.warnings"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/yaml/pyyaml/commit/0cedb2a0697b2bc49e4f3841b8d4590b6b15657e",
+      "lifted": {
+        "yaml.load": [
+          "yaml.load"
+        ],
+        "yaml.load_all": [
+          "yaml.load_all"
+        ],
+        "yaml.safe_load": [
+          "yaml.safe_load"
+        ],
+        "yaml.safe_load_all": [
+          "yaml.safe_load_all"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-68rp-wp8r-4726:flask": {
+      "advisory": "GHSA-68rp-wp8r-4726",
+      "package": "flask",
+      "status": "derived",
+      "symbols": [
+        "flask.Blueprint",
+        "flask.Config",
+        "flask.Flask",
+        "flask.Request",
+        "flask.after_this_request",
+        "flask.app.Flask",
+        "flask.blueprints.Blueprint",
+        "flask.cli.AppGroup",
+        "flask.cli.CertParamType",
+        "flask.cli.FlaskGroup",
+        "flask.cli.NoAppException",
+        "flask.cli.ScriptInfo",
+        "flask.cli.SeparatedPathType",
+        "flask.cli.find_app_by_string",
+        "flask.cli.find_best_app",
+        "flask.cli.locate_app",
+        "flask.cli.routes_command",
+        "flask.cli.run_command",
+        "flask.cli.shell_command",
+        "flask.cli.with_appcontext",
+        "flask.config.Config",
+        "flask.copy_current_request_context",
+        "flask.ctx.AppContext",
+        "flask.ctx.RequestContext",
+        "flask.ctx.after_this_request",
+        "flask.ctx.copy_current_request_context",
+        "flask.ctx.has_app_context",
+        "flask.ctx.has_request_context",
+        "flask.debughelpers.attach_enctype_error_multidict",
+        "flask.flash",
+        "flask.get_flashed_messages",
+        "flask.has_app_context",
+        "flask.has_request_context",
+        "flask.helpers.flash",
+        "flask.helpers.get_debug_flag",
+        "flask.helpers.get_flashed_messages",
+        "flask.helpers.get_load_dotenv",
+        "flask.helpers.get_root_path",
+        "flask.helpers.make_response",
+        "flask.helpers.send_file",
+        "flask.helpers.send_from_directory",
+        "flask.helpers.stream_with_context",
+        "flask.helpers.url_for",
+        "flask.json.dump",
+        "flask.json.dumps",
+        "flask.json.jsonify",
+        "flask.json.provider.DefaultJSONProvider",
+        "flask.json.provider.JSONProvider",
+        "flask.json.tag.JSONTag",
+        "flask.json.tag.PassDict",
+        "flask.json.tag.PassList",
+        "flask.json.tag.TagBytes",
+        "flask.json.tag.TagDateTime",
+        "flask.json.tag.TagDict",
+        "flask.json.tag.TagMarkup",
+        "flask.json.tag.TagTuple",
+        "flask.json.tag.TagUUID",
+        "flask.json.tag.TaggedJSONSerializer",
+        "flask.jsonify",
+        "flask.make_response",
+        "flask.render_template",
+        "flask.render_template_string",
+        "flask.sansio.app.App",
+        "flask.sansio.blueprints.Blueprint",
+        "flask.sansio.blueprints.BlueprintSetupState",
+        "flask.sansio.scaffold.Scaffold",
+        "flask.send_file",
+        "flask.send_from_directory",
+        "flask.sessions.SecureCookieSession",
+        "flask.sessions.SecureCookieSessionInterface",
+        "flask.sessions.SessionMixin",
+        "flask.stream_template",
+        "flask.stream_template_string",
+        "flask.stream_with_context",
+        "flask.templating.render_template",
+        "flask.templating.render_template_string",
+        "flask.templating.stream_template",
+        "flask.templating.stream_template_string",
+        "flask.testing.EnvironBuilder",
+        "flask.testing.FlaskCliRunner",
+        "flask.testing.FlaskClient",
+        "flask.url_for",
+        "flask.wrappers.Request"
+      ],
+      "changed": [
+        "flask.app.Flask.process_response",
+        "flask.ctx.RequestContext.__init__",
+        "flask.ctx.RequestContext.copy",
+        "flask.ctx.RequestContext.push",
+        "flask.ctx.RequestContext.session",
+        "flask.sessions.SecureCookieSession.__getitem__",
+        "flask.sessions.SecureCookieSession.__init__.on_update",
+        "flask.sessions.SecureCookieSession.get",
+        "flask.sessions.SecureCookieSession.setdefault",
+        "flask.templating._default_template_ctx_processor"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/flask/commit/089cb86dd22bff589a4eafb7ab8e42dc357623b4",
+      "lifted": {
+        "flask.Blueprint": [
+          "flask.blueprints.Blueprint",
+          "flask.cli.AppGroup",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.Config": [
+          "flask.config.Config",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.Flask": [
+          "flask.app.Flask",
+          "flask.app.Flask.process_response"
+        ],
+        "flask.Request": [
+          "flask.wrappers.Request",
+          "flask.debughelpers.attach_enctype_error_multidict",
+          "flask.sessions.SecureCookieSession.__getitem__"
+        ],
+        "flask.after_this_request": [
+          "flask.ctx.after_this_request",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.app.Flask": [
+          "flask.app.Flask",
+          "flask.app.Flask.process_response"
+        ],
+        "flask.blueprints.Blueprint": [
+          "flask.blueprints.Blueprint",
+          "flask.cli.AppGroup",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.AppGroup": [
+          "flask.cli.AppGroup",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.CertParamType": [
+          "flask.cli.CertParamType",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.FlaskGroup": [
+          "flask.cli.FlaskGroup",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.NoAppException": [
+          "flask.cli.NoAppException",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.ScriptInfo": [
+          "flask.cli.ScriptInfo",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.SeparatedPathType": [
+          "flask.cli.SeparatedPathType",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.find_app_by_string": [
+          "flask.cli.find_app_by_string",
+          "flask.cli.NoAppException",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.find_best_app": [
+          "flask.cli.find_best_app",
+          "flask.cli.NoAppException",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.locate_app": [
+          "flask.cli.locate_app",
+          "flask.cli.NoAppException",
+          "flask.cli.FlaskGroup.__init__",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.cli.routes_command": [
+          "flask.cli.routes_command",
+          "flask.cli.AppGroup.command",
+          "flask.ctx.AppContext.pop",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.cli.run_command": [
+          "flask.cli.run_command",
+          "flask.helpers.get_debug_flag",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.cli.shell_command": [
+          "flask.cli.shell_command",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.cli.with_appcontext": [
+          "flask.cli.with_appcontext",
+          "flask.app.Flask.app_context",
+          "flask.ctx.AppContext",
+          "flask.ctx.RequestContext.__init__"
+        ],
+        "flask.config.Config": [
+          "flask.config.Config",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.copy_current_request_context": [
+          "flask.ctx.copy_current_request_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.ctx.AppContext": [
+          "flask.ctx.AppContext",
+          "flask.ctx.RequestContext.__init__"
+        ],
+        "flask.ctx.RequestContext": [
+          "flask.ctx.RequestContext",
+          "flask.ctx.RequestContext.__init__"
+        ],
+        "flask.ctx.after_this_request": [
+          "flask.ctx.after_this_request",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.ctx.copy_current_request_context": [
+          "flask.ctx.copy_current_request_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.ctx.has_app_context": [
+          "flask.ctx.has_app_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.ctx.has_request_context": [
+          "flask.ctx.has_request_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.debughelpers.attach_enctype_error_multidict": [
+          "flask.debughelpers.attach_enctype_error_multidict",
+          "flask.sessions.SecureCookieSession.__getitem__"
+        ],
+        "flask.flash": [
+          "flask.helpers.flash",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.get_flashed_messages": [
+          "flask.helpers.get_flashed_messages",
+          "flask.ctx.AppContext.pop",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.has_app_context": [
+          "flask.ctx.has_app_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.has_request_context": [
+          "flask.ctx.has_request_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.flash": [
+          "flask.helpers.flash",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.get_debug_flag": [
+          "flask.helpers.get_debug_flag",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.get_flashed_messages": [
+          "flask.helpers.get_flashed_messages",
+          "flask.ctx.AppContext.pop",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.get_load_dotenv": [
+          "flask.helpers.get_load_dotenv",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.get_root_path": [
+          "flask.helpers.get_root_path",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.make_response": [
+          "flask.helpers.make_response",
+          "flask.app.Flask.make_response",
+          "flask.json.provider.DefaultJSONProvider.response",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.helpers.send_file": [
+          "flask.helpers.send_file",
+          "flask.helpers._prepare_send_file_kwargs",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.send_from_directory": [
+          "flask.helpers.send_from_directory",
+          "flask.helpers._prepare_send_file_kwargs",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.stream_with_context": [
+          "flask.helpers.stream_with_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.helpers.url_for": [
+          "flask.helpers.url_for",
+          "flask.app.Flask.url_for",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.json.dump": [
+          "flask.json.dump",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.json.dumps": [
+          "flask.json.dumps",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.json.jsonify": [
+          "flask.json.jsonify",
+          "flask.json.provider.DefaultJSONProvider.response",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.json.provider.DefaultJSONProvider": [
+          "flask.json.provider.DefaultJSONProvider",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.json.provider.JSONProvider": [
+          "flask.json.provider.JSONProvider",
+          "flask.json.provider.DefaultJSONProvider.dumps",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.json.tag.JSONTag": [
+          "flask.json.tag.JSONTag",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.PassDict": [
+          "flask.json.tag.PassDict",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.PassList": [
+          "flask.json.tag.PassList",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagBytes": [
+          "flask.json.tag.TagBytes",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagDateTime": [
+          "flask.json.tag.TagDateTime",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagDict": [
+          "flask.json.tag.TagDict",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagMarkup": [
+          "flask.json.tag.TagMarkup",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagTuple": [
+          "flask.json.tag.TagTuple",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TagUUID": [
+          "flask.json.tag.TagUUID",
+          "flask.json.tag.TaggedJSONSerializer.__init__",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.json.tag.TaggedJSONSerializer": [
+          "flask.json.tag.TaggedJSONSerializer",
+          "flask.sansio.blueprints.Blueprint.register",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.jsonify": [
+          "flask.json.jsonify",
+          "flask.json.provider.DefaultJSONProvider.response",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.make_response": [
+          "flask.helpers.make_response",
+          "flask.app.Flask.make_response",
+          "flask.json.provider.DefaultJSONProvider.response",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.render_template": [
+          "flask.templating.render_template",
+          "flask.templating._render",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.render_template_string": [
+          "flask.templating.render_template_string",
+          "flask.templating._render",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.sansio.app.App": [
+          "flask.sansio.app.App",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.sansio.blueprints.Blueprint": [
+          "flask.sansio.blueprints.Blueprint",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.sansio.blueprints.BlueprintSetupState": [
+          "flask.sansio.blueprints.BlueprintSetupState",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.sansio.scaffold.Scaffold": [
+          "flask.sansio.scaffold.Scaffold",
+          "flask.sessions.SecureCookieSession.setdefault"
+        ],
+        "flask.send_file": [
+          "flask.helpers.send_file",
+          "flask.helpers._prepare_send_file_kwargs",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.send_from_directory": [
+          "flask.helpers.send_from_directory",
+          "flask.helpers._prepare_send_file_kwargs",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.sessions.SecureCookieSession": [
+          "flask.sessions.SecureCookieSession",
+          "flask.sessions.SecureCookieSession.__getitem__"
+        ],
+        "flask.sessions.SecureCookieSessionInterface": [
+          "flask.sessions.SecureCookieSessionInterface",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.sessions.SessionMixin": [
+          "flask.sessions.SessionMixin",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.stream_template": [
+          "flask.templating.stream_template",
+          "flask.templating._stream",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.stream_template_string": [
+          "flask.templating.stream_template_string",
+          "flask.templating._stream",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.stream_with_context": [
+          "flask.helpers.stream_with_context",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.templating.render_template": [
+          "flask.templating.render_template",
+          "flask.templating._render",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.templating.render_template_string": [
+          "flask.templating.render_template_string",
+          "flask.templating._render",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.templating.stream_template": [
+          "flask.templating.stream_template",
+          "flask.templating._stream",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.templating.stream_template_string": [
+          "flask.templating.stream_template_string",
+          "flask.templating._stream",
+          "flask.app.Flask.update_template_context",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.testing.EnvironBuilder": [
+          "flask.testing.EnvironBuilder",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.testing.FlaskCliRunner": [
+          "flask.testing.FlaskCliRunner",
+          "flask.testing.EnvironBuilder.__init__",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.testing.FlaskClient": [
+          "flask.testing.FlaskClient",
+          "flask.ctx.RequestContext.copy"
+        ],
+        "flask.url_for": [
+          "flask.helpers.url_for",
+          "flask.app.Flask.url_for",
+          "flask.sessions.SecureCookieSession.get"
+        ],
+        "flask.wrappers.Request": [
+          "flask.wrappers.Request",
+          "flask.debughelpers.attach_enctype_error_multidict",
+          "flask.sessions.SecureCookieSession.__getitem__"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-82w8-qh3p-5jfq:starlette": {
+      "advisory": "GHSA-82w8-qh3p-5jfq",
+      "package": "starlette",
+      "status": "no fix commit",
+      "symbols": [],
+      "changed": [],
+      "evidence": {}
+    },
+    "GHSA-86qp-5c8j-p5mr:starlette": {
+      "advisory": "GHSA-86qp-5c8j-p5mr",
+      "package": "starlette",
+      "status": "derived",
+      "symbols": [
+        "starlette.applications.Starlette",
+        "starlette.datastructures.Address",
+        "starlette.datastructures.CommaSeparatedStrings",
+        "starlette.datastructures.FormData",
+        "starlette.datastructures.Headers",
+        "starlette.datastructures.ImmutableMultiDict",
+        "starlette.datastructures.MultiDict",
+        "starlette.datastructures.MutableHeaders",
+        "starlette.datastructures.QueryParams",
+        "starlette.datastructures.Secret",
+        "starlette.datastructures.State",
+        "starlette.datastructures.URL",
+        "starlette.datastructures.URLPath",
+        "starlette.datastructures.UploadFile",
+        "starlette.endpoints.HTTPEndpoint",
+        "starlette.formparsers.FormParser",
+        "starlette.formparsers.MultiPartParser",
+        "starlette.middleware.authentication.AuthenticationMiddleware",
+        "starlette.middleware.cors.CORSMiddleware",
+        "starlette.middleware.errors.ServerErrorMiddleware",
+        "starlette.middleware.exceptions.ExceptionMiddleware",
+        "starlette.middleware.gzip.GZipMiddleware",
+        "starlette.middleware.gzip.GZipResponder",
+        "starlette.middleware.gzip.IdentityResponder",
+        "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware",
+        "starlette.middleware.sessions.Session",
+        "starlette.middleware.sessions.SessionMiddleware",
+        "starlette.middleware.trustedhost.TrustedHostMiddleware",
+        "starlette.requests.HTTPConnection",
+        "starlette.requests.Request",
+        "starlette.responses.FileResponse",
+        "starlette.responses.Response",
+        "starlette.routing.BaseRoute",
+        "starlette.routing.Host",
+        "starlette.routing.Mount",
+        "starlette.routing.Route",
+        "starlette.routing.Router",
+        "starlette.routing.WebSocketRoute",
+        "starlette.routing.request_response",
+        "starlette.staticfiles.StaticFiles",
+        "starlette.templating.Jinja2Templates"
+      ],
+      "changed": [
+        "starlette.datastructures.URL.__init__"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/Kludex/starlette/commit/764dab0dcfb9033d75442d7a359645c9f94648c6",
+      "lifted": {
+        "starlette.applications.Starlette": [
+          "starlette.applications.Starlette",
+          "starlette.datastructures.State",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.Address": [
+          "starlette.datastructures.Address",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.CommaSeparatedStrings": [
+          "starlette.datastructures.CommaSeparatedStrings",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.FormData": [
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.Headers": [
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.ImmutableMultiDict": [
+          "starlette.datastructures.ImmutableMultiDict",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.MultiDict": [
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.MutableHeaders": [
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.QueryParams": [
+          "starlette.datastructures.QueryParams",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.Secret": [
+          "starlette.datastructures.Secret",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.State": [
+          "starlette.datastructures.State",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.URL": [
+          "starlette.datastructures.URL",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.URLPath": [
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.datastructures.UploadFile": [
+          "starlette.datastructures.UploadFile",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.endpoints.HTTPEndpoint": [
+          "starlette.endpoints.HTTPEndpoint",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.formparsers.FormParser": [
+          "starlette.formparsers.FormParser",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.formparsers.MultiPartParser": [
+          "starlette.formparsers.MultiPartParser",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.authentication.AuthenticationMiddleware": [
+          "starlette.middleware.authentication.AuthenticationMiddleware",
+          "starlette.requests.HTTPConnection",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.cors.CORSMiddleware": [
+          "starlette.middleware.cors.CORSMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.errors.ServerErrorMiddleware": [
+          "starlette.middleware.errors.ServerErrorMiddleware",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.exceptions.ExceptionMiddleware": [
+          "starlette.middleware.exceptions.ExceptionMiddleware",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.gzip.GZipMiddleware": [
+          "starlette.middleware.gzip.GZipMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.gzip.GZipResponder": [
+          "starlette.middleware.gzip.GZipResponder",
+          "starlette.middleware.gzip.GZipMiddleware.__call__",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.gzip.IdentityResponder": [
+          "starlette.middleware.gzip.IdentityResponder",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware": [
+          "starlette.middleware.httpsredirect.HTTPSRedirectMiddleware",
+          "starlette.datastructures.URL",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.sessions.Session": [
+          "starlette.middleware.sessions.Session",
+          "starlette.datastructures.MultiDict.update",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.sessions.SessionMiddleware": [
+          "starlette.middleware.sessions.SessionMiddleware",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.middleware.trustedhost.TrustedHostMiddleware": [
+          "starlette.middleware.trustedhost.TrustedHostMiddleware",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.requests.HTTPConnection": [
+          "starlette.requests.HTTPConnection",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.requests.Request": [
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.responses.FileResponse": [
+          "starlette.responses.FileResponse",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.responses.Response": [
+          "starlette.responses.Response",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.BaseRoute": [
+          "starlette.routing.BaseRoute",
+          "starlette.datastructures.MultiDict.update",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.Host": [
+          "starlette.routing.Host",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.Mount": [
+          "starlette.routing.Mount",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.Route": [
+          "starlette.routing.Route",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.Router": [
+          "starlette.routing.Router",
+          "starlette.datastructures.URL",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.WebSocketRoute": [
+          "starlette.routing.WebSocketRoute",
+          "starlette.datastructures.URLPath",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.routing.request_response": [
+          "starlette.routing.request_response",
+          "starlette.requests.Request",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.staticfiles.StaticFiles": [
+          "starlette.staticfiles.StaticFiles",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.URL.__init__"
+        ],
+        "starlette.templating.Jinja2Templates": [
+          "starlette.templating.Jinja2Templates",
+          "starlette.datastructures.MultiDict.update",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.URL.__init__"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-8q59-q68h-6hv4:pyyaml": {
+      "advisory": "GHSA-8q59-q68h-6hv4",
+      "package": "pyyaml",
+      "status": "fix changes no function bodies (module-level or data change)",
+      "symbols": [],
+      "changed": [],
+      "evidence": {},
+      "commit": "https://github.com/yaml/pyyaml/commit/a001f2782501ad2d24986959f0239a354675f9dc"
+    },
+    "GHSA-cpwx-vrp4-4pq7:jinja2": {
+      "advisory": "GHSA-cpwx-vrp4-4pq7",
+      "package": "jinja2",
+      "status": "derived",
+      "symbols": [
+        "jinja2.filters.do_attr"
+      ],
+      "changed": [
+        "jinja2.filters.do_attr"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403",
+      "lifted": {
+        "jinja2.filters.do_attr": [
+          "jinja2.filters.do_attr"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-f96h-pmfr-66vw:starlette": {
+      "advisory": "GHSA-f96h-pmfr-66vw",
+      "package": "starlette",
+      "status": "derived",
+      "symbols": [
+        "starlette.endpoints.HTTPEndpoint",
+        "starlette.formparsers.MultiPartParser",
+        "starlette.middleware.errors.ServerErrorMiddleware",
+        "starlette.middleware.exceptions.ExceptionMiddleware",
+        "starlette.requests.Request",
+        "starlette.routing.request_response"
+      ],
+      "changed": [
+        "starlette.formparsers.MultiPartParser.on_part_data",
+        "starlette.formparsers._user_safe_decode"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/encode/starlette/commit/fd038f3070c302bff17ef7d173dbb0b007617733",
+      "lifted": {
+        "starlette.endpoints.HTTPEndpoint": [
+          "starlette.endpoints.HTTPEndpoint",
+          "starlette.requests.Request",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ],
+        "starlette.formparsers.MultiPartParser": [
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ],
+        "starlette.middleware.errors.ServerErrorMiddleware": [
+          "starlette.middleware.errors.ServerErrorMiddleware",
+          "starlette.requests.Request",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ],
+        "starlette.middleware.exceptions.ExceptionMiddleware": [
+          "starlette.middleware.exceptions.ExceptionMiddleware",
+          "starlette.requests.Request",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ],
+        "starlette.requests.Request": [
+          "starlette.requests.Request",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ],
+        "starlette.routing.request_response": [
+          "starlette.routing.request_response",
+          "starlette.requests.Request",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.formparsers.MultiPartParser.on_part_data"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-gmj6-6f8f-6699:jinja2": {
+      "advisory": "GHSA-gmj6-6f8f-6699",
+      "package": "jinja2",
+      "status": "derived",
+      "symbols": [
+        "jinja2.compiler.CodeGenerator"
+      ],
+      "changed": [
+        "jinja2.compiler.CodeGenerator.visit_FromImport"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/jinja/commit/767b23617628419ae3709ccfb02f9602ae9fe51f",
+      "lifted": {
+        "jinja2.compiler.CodeGenerator": [
+          "jinja2.compiler.CodeGenerator",
+          "jinja2.compiler.CodeGenerator.visit_FromImport"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-h5c8-rqwp-cp95:jinja2": {
+      "advisory": "GHSA-h5c8-rqwp-cp95",
+      "package": "jinja2",
+      "status": "derived",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "changed": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/jinja/commit/716795349a41d4983a9a4771f7d883c96ea17be7",
+      "lifted": {
+        "jinja2.filters.do_xmlattr": [
+          "jinja2.filters.do_xmlattr"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-h75v-3vvj-5mfj:jinja2": {
+      "advisory": "GHSA-h75v-3vvj-5mfj",
+      "package": "jinja2",
+      "status": "derived",
+      "symbols": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "changed": [
+        "jinja2.filters.do_xmlattr"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/jinja/commit/0668239dc6b44ef38e7a6c9f91f312fd4ca581cb",
+      "lifted": {
+        "jinja2.filters.do_xmlattr": [
+          "jinja2.filters.do_xmlattr"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-jp82-jpqv-5vv3:starlette": {
+      "advisory": "GHSA-jp82-jpqv-5vv3",
+      "package": "starlette",
+      "status": "no fix commit",
+      "symbols": [],
+      "changed": [],
+      "evidence": {}
+    },
+    "GHSA-q2x7-8rv6-6q7h:jinja2": {
+      "advisory": "GHSA-q2x7-8rv6-6q7h",
+      "package": "jinja2",
+      "status": "derived",
+      "symbols": [
+        "jinja2.BaseLoader",
+        "jinja2.BytecodeCache",
+        "jinja2.ChainableUndefined",
+        "jinja2.ChoiceLoader",
+        "jinja2.DebugUndefined",
+        "jinja2.DictLoader",
+        "jinja2.Environment",
+        "jinja2.FileSystemBytecodeCache",
+        "jinja2.FileSystemLoader",
+        "jinja2.FunctionLoader",
+        "jinja2.MemcachedBytecodeCache",
+        "jinja2.ModuleLoader",
+        "jinja2.PackageLoader",
+        "jinja2.PrefixLoader",
+        "jinja2.StrictUndefined",
+        "jinja2.Template",
+        "jinja2.TemplateAssertionError",
+        "jinja2.TemplateError",
+        "jinja2.TemplateNotFound",
+        "jinja2.TemplateRuntimeError",
+        "jinja2.TemplateSyntaxError",
+        "jinja2.TemplatesNotFound",
+        "jinja2.Undefined",
+        "jinja2.UndefinedError",
+        "jinja2.async_utils.auto_aiter",
+        "jinja2.bccache.Bucket",
+        "jinja2.bccache.BytecodeCache",
+        "jinja2.bccache.FileSystemBytecodeCache",
+        "jinja2.bccache.MemcachedBytecodeCache",
+        "jinja2.compiler.CodeGenerator",
+        "jinja2.compiler.CompilerExit",
+        "jinja2.compiler.DependencyFinderVisitor",
+        "jinja2.compiler.Frame",
+        "jinja2.compiler.MacroRef",
+        "jinja2.compiler.UndeclaredNameVisitor",
+        "jinja2.compiler.VisitorExit",
+        "jinja2.compiler.find_undeclared",
+        "jinja2.compiler.generate",
+        "jinja2.compiler.optimizeconst",
+        "jinja2.debug.get_template_locals",
+        "jinja2.environment.Environment",
+        "jinja2.environment.Template",
+        "jinja2.environment.TemplateExpression",
+        "jinja2.environment.TemplateModule",
+        "jinja2.environment.TemplateStream",
+        "jinja2.environment.copy_cache",
+        "jinja2.environment.create_cache",
+        "jinja2.environment.load_extensions",
+        "jinja2.exceptions.FilterArgumentError",
+        "jinja2.exceptions.SecurityError",
+        "jinja2.exceptions.TemplateAssertionError",
+        "jinja2.exceptions.TemplateError",
+        "jinja2.exceptions.TemplateNotFound",
+        "jinja2.exceptions.TemplateRuntimeError",
+        "jinja2.exceptions.TemplateSyntaxError",
+        "jinja2.exceptions.TemplatesNotFound",
+        "jinja2.exceptions.UndefinedError",
+        "jinja2.ext.DebugExtension",
+        "jinja2.ext.ExprStmtExtension",
+        "jinja2.ext.Extension",
+        "jinja2.ext.InternationalizationExtension",
+        "jinja2.ext.LoopControlExtension",
+        "jinja2.ext.babel_extract",
+        "jinja2.filters.async_select_or_reject",
+        "jinja2.filters.do_attr",
+        "jinja2.filters.do_dictsort",
+        "jinja2.filters.do_format",
+        "jinja2.filters.do_groupby",
+        "jinja2.filters.do_join",
+        "jinja2.filters.do_map",
+        "jinja2.filters.do_max",
+        "jinja2.filters.do_min",
+        "jinja2.filters.do_reverse",
+        "jinja2.filters.do_round",
+        "jinja2.filters.do_sort",
+        "jinja2.filters.do_sum",
+        "jinja2.filters.do_tojson",
+        "jinja2.filters.do_unique",
+        "jinja2.filters.do_urlize",
+        "jinja2.filters.make_attrgetter",
+        "jinja2.filters.make_multi_attrgetter",
+        "jinja2.filters.prepare_map",
+        "jinja2.filters.prepare_select_or_reject",
+        "jinja2.filters.select_or_reject",
+        "jinja2.filters.sync_do_groupby",
+        "jinja2.filters.sync_do_join",
+        "jinja2.filters.sync_do_map",
+        "jinja2.filters.sync_do_sum",
+        "jinja2.filters.sync_do_unique",
+        "jinja2.idtracking.FrameSymbolVisitor",
+        "jinja2.idtracking.RootVisitor",
+        "jinja2.idtracking.Symbols",
+        "jinja2.idtracking.find_symbols",
+        "jinja2.idtracking.symbols_for_node",
+        "jinja2.lexer.Failure",
+        "jinja2.lexer.Lexer",
+        "jinja2.lexer.OptionalLStrip",
+        "jinja2.lexer.Token",
+        "jinja2.lexer.TokenStream",
+        "jinja2.lexer.TokenStreamIterator",
+        "jinja2.lexer.get_lexer",
+        "jinja2.loaders.BaseLoader",
+        "jinja2.loaders.ChoiceLoader",
+        "jinja2.loaders.DictLoader",
+        "jinja2.loaders.FileSystemLoader",
+        "jinja2.loaders.FunctionLoader",
+        "jinja2.loaders.ModuleLoader",
+        "jinja2.loaders.PackageLoader",
+        "jinja2.loaders.PrefixLoader",
+        "jinja2.loaders.split_template_path",
+        "jinja2.meta.TrackingCodeGenerator",
+        "jinja2.meta.find_undeclared_variables",
+        "jinja2.nativetypes.NativeCodeGenerator",
+        "jinja2.nativetypes.NativeEnvironment",
+        "jinja2.nativetypes.NativeTemplate",
+        "jinja2.nodes.Add",
+        "jinja2.nodes.And",
+        "jinja2.nodes.Assign",
+        "jinja2.nodes.AssignBlock",
+        "jinja2.nodes.BinExpr",
+        "jinja2.nodes.Block",
+        "jinja2.nodes.Break",
+        "jinja2.nodes.Call",
+        "jinja2.nodes.CallBlock",
+        "jinja2.nodes.Compare",
+        "jinja2.nodes.Concat",
+        "jinja2.nodes.CondExpr",
+        "jinja2.nodes.Const",
+        "jinja2.nodes.ContextReference",
+        "jinja2.nodes.Continue",
+        "jinja2.nodes.DerivedContextReference",
+        "jinja2.nodes.Dict",
+        "jinja2.nodes.Div",
+        "jinja2.nodes.EnvironmentAttribute",
+        "jinja2.nodes.EvalContext",
+        "jinja2.nodes.EvalContextModifier",
+        "jinja2.nodes.Expr",
+        "jinja2.nodes.ExprStmt",
+        "jinja2.nodes.Extends",
+        "jinja2.nodes.ExtensionAttribute",
+        "jinja2.nodes.Filter",
+        "jinja2.nodes.FilterBlock",
+        "jinja2.nodes.FloorDiv",
+        "jinja2.nodes.For",
+        "jinja2.nodes.FromImport",
+        "jinja2.nodes.Getattr",
+        "jinja2.nodes.Getitem",
+        "jinja2.nodes.Helper",
+        "jinja2.nodes.If",
+        "jinja2.nodes.Import",
+        "jinja2.nodes.ImportedName",
+        "jinja2.nodes.Impossible",
+        "jinja2.nodes.Include",
+        "jinja2.nodes.InternalName",
+        "jinja2.nodes.Keyword",
+        "jinja2.nodes.List",
+        "jinja2.nodes.Literal",
+        "jinja2.nodes.Macro",
+        "jinja2.nodes.MarkSafe",
+        "jinja2.nodes.MarkSafeIfAutoescape",
+        "jinja2.nodes.Mod",
+        "jinja2.nodes.Mul",
+        "jinja2.nodes.NSRef",
+        "jinja2.nodes.Name",
+        "jinja2.nodes.Neg",
+        "jinja2.nodes.Node",
+        "jinja2.nodes.NodeType",
+        "jinja2.nodes.Not",
+        "jinja2.nodes.Operand",
+        "jinja2.nodes.Or",
+        "jinja2.nodes.Output",
+        "jinja2.nodes.OverlayScope",
+        "jinja2.nodes.Pair",
+        "jinja2.nodes.Pos",
+        "jinja2.nodes.Pow",
+        "jinja2.nodes.Scope",
+        "jinja2.nodes.ScopedEvalContextModifier",
+        "jinja2.nodes.Slice",
+        "jinja2.nodes.Stmt",
+        "jinja2.nodes.Sub",
+        "jinja2.nodes.Template",
+        "jinja2.nodes.TemplateData",
+        "jinja2.nodes.Test",
+        "jinja2.nodes.Tuple",
+        "jinja2.nodes.UnaryExpr",
+        "jinja2.nodes.With",
+        "jinja2.nodes.args_as_const",
+        "jinja2.nodes.get_eval_context",
+        "jinja2.optimizer.Optimizer",
+        "jinja2.optimizer.optimize",
+        "jinja2.parser.Parser",
+        "jinja2.runtime.AsyncLoopContext",
+        "jinja2.runtime.BlockReference",
+        "jinja2.runtime.ChainableUndefined",
+        "jinja2.runtime.Context",
+        "jinja2.runtime.DebugUndefined",
+        "jinja2.runtime.LoopContext",
+        "jinja2.runtime.Macro",
+        "jinja2.runtime.StrictUndefined",
+        "jinja2.runtime.TemplateReference",
+        "jinja2.runtime.Undefined",
+        "jinja2.sandbox.ImmutableSandboxedEnvironment",
+        "jinja2.sandbox.SandboxedEnvironment",
+        "jinja2.sandbox.SandboxedEscapeFormatter",
+        "jinja2.sandbox.SandboxedFormatter",
+        "jinja2.sandbox.inspect_format_method",
+        "jinja2.utils.Cycler",
+        "jinja2.utils.Joiner",
+        "jinja2.utils.LRUCache",
+        "jinja2.utils.Namespace",
+        "jinja2.utils.import_string",
+        "jinja2.visitor.NodeTransformer",
+        "jinja2.visitor.NodeVisitor"
+      ],
+      "changed": [
+        "jinja2.sandbox.SandboxedEnvironment.call",
+        "jinja2.sandbox.SandboxedEnvironment.format_string",
+        "jinja2.sandbox.SandboxedEnvironment.getattr",
+        "jinja2.sandbox.SandboxedEnvironment.getitem",
+        "jinja2.sandbox.SandboxedEnvironment.wrap_str_format.wrapper",
+        "jinja2.sandbox.inspect_format_method"
+      ],
+      "evidence": {},
+      "commit": "https://github.com/pallets/jinja/commit/48b0687e05a5466a91cd5812d604fa37ad0943b4",
+      "lifted": {
+        "jinja2.BaseLoader": [
+          "jinja2.loaders.BaseLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.BytecodeCache": [
+          "jinja2.bccache.BytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ChainableUndefined": [
+          "jinja2.runtime.ChainableUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ChoiceLoader": [
+          "jinja2.loaders.ChoiceLoader",
+          "jinja2.loaders.ModuleLoader.load",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.DebugUndefined": [
+          "jinja2.runtime.DebugUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.DictLoader": [
+          "jinja2.loaders.DictLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.Environment": [
+          "jinja2.environment.Environment",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.FileSystemBytecodeCache": [
+          "jinja2.bccache.FileSystemBytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.FileSystemLoader": [
+          "jinja2.loaders.FileSystemLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.FunctionLoader": [
+          "jinja2.loaders.FunctionLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.MemcachedBytecodeCache": [
+          "jinja2.bccache.MemcachedBytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ModuleLoader": [
+          "jinja2.loaders.ModuleLoader",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.PackageLoader": [
+          "jinja2.loaders.PackageLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.PrefixLoader": [
+          "jinja2.loaders.PrefixLoader",
+          "jinja2.loaders.ModuleLoader.load",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.StrictUndefined": [
+          "jinja2.runtime.StrictUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.Template": [
+          "jinja2.environment.Template",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplateAssertionError": [
+          "jinja2.exceptions.TemplateAssertionError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplateError": [
+          "jinja2.exceptions.TemplateError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplateNotFound": [
+          "jinja2.exceptions.TemplateNotFound",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplateRuntimeError": [
+          "jinja2.exceptions.TemplateRuntimeError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplateSyntaxError": [
+          "jinja2.exceptions.TemplateSyntaxError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.TemplatesNotFound": [
+          "jinja2.exceptions.TemplatesNotFound",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.Undefined": [
+          "jinja2.runtime.Undefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.UndefinedError": [
+          "jinja2.exceptions.UndefinedError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.async_utils.auto_aiter": [
+          "jinja2.async_utils.auto_aiter",
+          "jinja2.async_utils._IteratorToAsyncIterator",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.bccache.Bucket": [
+          "jinja2.bccache.Bucket",
+          "jinja2.nodes.Node.dump",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.bccache.BytecodeCache": [
+          "jinja2.bccache.BytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.bccache.FileSystemBytecodeCache": [
+          "jinja2.bccache.FileSystemBytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.bccache.MemcachedBytecodeCache": [
+          "jinja2.bccache.MemcachedBytecodeCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.CodeGenerator": [
+          "jinja2.compiler.CodeGenerator",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.CompilerExit": [
+          "jinja2.compiler.CompilerExit",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.DependencyFinderVisitor": [
+          "jinja2.compiler.DependencyFinderVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.Frame": [
+          "jinja2.compiler.Frame",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.MacroRef": [
+          "jinja2.compiler.MacroRef",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.UndeclaredNameVisitor": [
+          "jinja2.compiler.UndeclaredNameVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.VisitorExit": [
+          "jinja2.compiler.VisitorExit",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.find_undeclared": [
+          "jinja2.compiler.find_undeclared",
+          "jinja2.compiler.UndeclaredNameVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.generate": [
+          "jinja2.compiler.generate",
+          "jinja2.visitor.NodeVisitor.visit",
+          "jinja2.visitor.NodeVisitor.get_visitor",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.compiler.optimizeconst": [
+          "jinja2.compiler.optimizeconst",
+          "jinja2.visitor.NodeVisitor.visit",
+          "jinja2.visitor.NodeVisitor.get_visitor",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.debug.get_template_locals": [
+          "jinja2.debug.get_template_locals",
+          "jinja2.compiler.Frame.copy",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.Environment": [
+          "jinja2.environment.Environment",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.Template": [
+          "jinja2.environment.Template",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.TemplateExpression": [
+          "jinja2.environment.TemplateExpression",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.TemplateModule": [
+          "jinja2.environment.TemplateModule",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.TemplateStream": [
+          "jinja2.environment.TemplateStream",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.copy_cache": [
+          "jinja2.environment.copy_cache",
+          "jinja2.utils.LRUCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.create_cache": [
+          "jinja2.environment.create_cache",
+          "jinja2.utils.LRUCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.environment.load_extensions": [
+          "jinja2.environment.load_extensions",
+          "jinja2.utils.import_string",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.FilterArgumentError": [
+          "jinja2.exceptions.FilterArgumentError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.SecurityError": [
+          "jinja2.exceptions.SecurityError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplateAssertionError": [
+          "jinja2.exceptions.TemplateAssertionError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplateError": [
+          "jinja2.exceptions.TemplateError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplateNotFound": [
+          "jinja2.exceptions.TemplateNotFound",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplateRuntimeError": [
+          "jinja2.exceptions.TemplateRuntimeError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplateSyntaxError": [
+          "jinja2.exceptions.TemplateSyntaxError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.TemplatesNotFound": [
+          "jinja2.exceptions.TemplatesNotFound",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.exceptions.UndefinedError": [
+          "jinja2.exceptions.UndefinedError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.DebugExtension": [
+          "jinja2.ext.DebugExtension",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.ExprStmtExtension": [
+          "jinja2.ext.ExprStmtExtension",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.Extension": [
+          "jinja2.ext.Extension",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.InternationalizationExtension": [
+          "jinja2.ext.InternationalizationExtension",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.LoopControlExtension": [
+          "jinja2.ext.LoopControlExtension",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.ext.babel_extract": [
+          "jinja2.ext.babel_extract",
+          "jinja2.environment.Environment",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.async_select_or_reject": [
+          "jinja2.filters.async_select_or_reject",
+          "jinja2.filters.prepare_select_or_reject",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_attr": [
+          "jinja2.filters.do_attr",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_dictsort": [
+          "jinja2.filters.do_dictsort",
+          "jinja2.exceptions.FilterArgumentError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_format": [
+          "jinja2.filters.do_format",
+          "jinja2.exceptions.FilterArgumentError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_groupby": [
+          "jinja2.filters.do_groupby",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_join": [
+          "jinja2.filters.do_join",
+          "jinja2.filters.sync_do_join",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_map": [
+          "jinja2.filters.do_map",
+          "jinja2.filters.prepare_map",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_max": [
+          "jinja2.filters.do_max",
+          "jinja2.filters._min_or_max",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_min": [
+          "jinja2.filters.do_min",
+          "jinja2.filters._min_or_max",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_reverse": [
+          "jinja2.filters.do_reverse",
+          "jinja2.exceptions.FilterArgumentError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_round": [
+          "jinja2.filters.do_round",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_sort": [
+          "jinja2.filters.do_sort",
+          "jinja2.filters.make_multi_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_sum": [
+          "jinja2.filters.do_sum",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_tojson": [
+          "jinja2.filters.do_tojson",
+          "jinja2.compiler.Frame.copy",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.do_unique": [
+          "jinja2.filters.do_unique",
+          "jinja2.filters.sync_do_unique",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.do_urlize": [
+          "jinja2.filters.do_urlize",
+          "jinja2.exceptions.FilterArgumentError",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.filters.make_attrgetter": [
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.make_multi_attrgetter": [
+          "jinja2.filters.make_multi_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.prepare_map": [
+          "jinja2.filters.prepare_map",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.prepare_select_or_reject": [
+          "jinja2.filters.prepare_select_or_reject",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.select_or_reject": [
+          "jinja2.filters.select_or_reject",
+          "jinja2.filters.prepare_select_or_reject",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.sync_do_groupby": [
+          "jinja2.filters.sync_do_groupby",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.sync_do_join": [
+          "jinja2.filters.sync_do_join",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.sync_do_map": [
+          "jinja2.filters.sync_do_map",
+          "jinja2.filters.prepare_map",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.sync_do_sum": [
+          "jinja2.filters.sync_do_sum",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.filters.sync_do_unique": [
+          "jinja2.filters.sync_do_unique",
+          "jinja2.filters.make_attrgetter",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.idtracking.FrameSymbolVisitor": [
+          "jinja2.idtracking.FrameSymbolVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.idtracking.RootVisitor": [
+          "jinja2.idtracking.RootVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.idtracking.Symbols": [
+          "jinja2.idtracking.Symbols",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.idtracking.find_symbols": [
+          "jinja2.idtracking.find_symbols",
+          "jinja2.idtracking.FrameSymbolVisitor",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.idtracking.symbols_for_node": [
+          "jinja2.idtracking.symbols_for_node",
+          "jinja2.idtracking.Symbols",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.Failure": [
+          "jinja2.lexer.Failure",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.Lexer": [
+          "jinja2.lexer.Lexer",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.OptionalLStrip": [
+          "jinja2.lexer.OptionalLStrip",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.Token": [
+          "jinja2.lexer.Token",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.TokenStream": [
+          "jinja2.lexer.TokenStream",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.TokenStreamIterator": [
+          "jinja2.lexer.TokenStreamIterator",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.lexer.get_lexer": [
+          "jinja2.lexer.get_lexer",
+          "jinja2.lexer.Lexer",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.BaseLoader": [
+          "jinja2.loaders.BaseLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.ChoiceLoader": [
+          "jinja2.loaders.ChoiceLoader",
+          "jinja2.loaders.ModuleLoader.load",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.DictLoader": [
+          "jinja2.loaders.DictLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.FileSystemLoader": [
+          "jinja2.loaders.FileSystemLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.FunctionLoader": [
+          "jinja2.loaders.FunctionLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.ModuleLoader": [
+          "jinja2.loaders.ModuleLoader",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.PackageLoader": [
+          "jinja2.loaders.PackageLoader",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.PrefixLoader": [
+          "jinja2.loaders.PrefixLoader",
+          "jinja2.loaders.ModuleLoader.load",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.loaders.split_template_path": [
+          "jinja2.loaders.split_template_path",
+          "jinja2.exceptions.TemplateNotFound",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.meta.TrackingCodeGenerator": [
+          "jinja2.meta.TrackingCodeGenerator",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.meta.find_undeclared_variables": [
+          "jinja2.meta.find_undeclared_variables",
+          "jinja2.meta.TrackingCodeGenerator",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nativetypes.NativeCodeGenerator": [
+          "jinja2.nativetypes.NativeCodeGenerator",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nativetypes.NativeEnvironment": [
+          "jinja2.nativetypes.NativeEnvironment",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nativetypes.NativeTemplate": [
+          "jinja2.nativetypes.NativeTemplate",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Add": [
+          "jinja2.nodes.Add",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.And": [
+          "jinja2.nodes.And",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Assign": [
+          "jinja2.nodes.Assign",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.AssignBlock": [
+          "jinja2.nodes.AssignBlock",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.BinExpr": [
+          "jinja2.nodes.BinExpr",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Block": [
+          "jinja2.nodes.Block",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Break": [
+          "jinja2.nodes.Break",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Call": [
+          "jinja2.nodes.Call",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.CallBlock": [
+          "jinja2.nodes.CallBlock",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Compare": [
+          "jinja2.nodes.Compare",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Concat": [
+          "jinja2.nodes.Concat",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.CondExpr": [
+          "jinja2.nodes.CondExpr",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Const": [
+          "jinja2.nodes.Const",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.ContextReference": [
+          "jinja2.nodes.ContextReference",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Continue": [
+          "jinja2.nodes.Continue",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.DerivedContextReference": [
+          "jinja2.nodes.DerivedContextReference",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Dict": [
+          "jinja2.nodes.Dict",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Div": [
+          "jinja2.nodes.Div",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.EnvironmentAttribute": [
+          "jinja2.nodes.EnvironmentAttribute",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.EvalContext": [
+          "jinja2.nodes.EvalContext",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.EvalContextModifier": [
+          "jinja2.nodes.EvalContextModifier",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Expr": [
+          "jinja2.nodes.Expr",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.ExprStmt": [
+          "jinja2.nodes.ExprStmt",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Extends": [
+          "jinja2.nodes.Extends",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.ExtensionAttribute": [
+          "jinja2.nodes.ExtensionAttribute",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Filter": [
+          "jinja2.nodes.Filter",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.FilterBlock": [
+          "jinja2.nodes.FilterBlock",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.FloorDiv": [
+          "jinja2.nodes.FloorDiv",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.For": [
+          "jinja2.nodes.For",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.FromImport": [
+          "jinja2.nodes.FromImport",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Getattr": [
+          "jinja2.nodes.Getattr",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Getitem": [
+          "jinja2.nodes.Getitem",
+          "jinja2.sandbox.SandboxedEnvironment.getitem"
+        ],
+        "jinja2.nodes.Helper": [
+          "jinja2.nodes.Helper",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.If": [
+          "jinja2.nodes.If",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Import": [
+          "jinja2.nodes.Import",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.ImportedName": [
+          "jinja2.nodes.ImportedName",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Impossible": [
+          "jinja2.nodes.Impossible",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Include": [
+          "jinja2.nodes.Include",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.InternalName": [
+          "jinja2.nodes.InternalName",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Keyword": [
+          "jinja2.nodes.Keyword",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.List": [
+          "jinja2.nodes.List",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Literal": [
+          "jinja2.nodes.Literal",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Macro": [
+          "jinja2.nodes.Macro",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.MarkSafe": [
+          "jinja2.nodes.MarkSafe",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.MarkSafeIfAutoescape": [
+          "jinja2.nodes.MarkSafeIfAutoescape",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Mod": [
+          "jinja2.nodes.Mod",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Mul": [
+          "jinja2.nodes.Mul",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.NSRef": [
+          "jinja2.nodes.NSRef",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Name": [
+          "jinja2.nodes.Name",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Neg": [
+          "jinja2.nodes.Neg",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Node": [
+          "jinja2.nodes.Node",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.NodeType": [
+          "jinja2.nodes.NodeType",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Not": [
+          "jinja2.nodes.Not",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Operand": [
+          "jinja2.nodes.Operand",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Or": [
+          "jinja2.nodes.Or",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Output": [
+          "jinja2.nodes.Output",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.OverlayScope": [
+          "jinja2.nodes.OverlayScope",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Pair": [
+          "jinja2.nodes.Pair",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Pos": [
+          "jinja2.nodes.Pos",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Pow": [
+          "jinja2.nodes.Pow",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Scope": [
+          "jinja2.nodes.Scope",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.ScopedEvalContextModifier": [
+          "jinja2.nodes.ScopedEvalContextModifier",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Slice": [
+          "jinja2.nodes.Slice",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Stmt": [
+          "jinja2.nodes.Stmt",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Sub": [
+          "jinja2.nodes.Sub",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Template": [
+          "jinja2.nodes.Template",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.TemplateData": [
+          "jinja2.nodes.TemplateData",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Test": [
+          "jinja2.nodes.Test",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.Tuple": [
+          "jinja2.nodes.Tuple",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.UnaryExpr": [
+          "jinja2.nodes.UnaryExpr",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.With": [
+          "jinja2.nodes.With",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.args_as_const": [
+          "jinja2.nodes.args_as_const",
+          "jinja2.nodes.Getattr.as_const",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.nodes.get_eval_context": [
+          "jinja2.nodes.get_eval_context",
+          "jinja2.nodes.EvalContext",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.optimizer.Optimizer": [
+          "jinja2.optimizer.Optimizer",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.optimizer.optimize": [
+          "jinja2.optimizer.optimize",
+          "jinja2.optimizer.Optimizer",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.parser.Parser": [
+          "jinja2.parser.Parser",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.AsyncLoopContext": [
+          "jinja2.runtime.AsyncLoopContext",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.BlockReference": [
+          "jinja2.runtime.BlockReference",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.ChainableUndefined": [
+          "jinja2.runtime.ChainableUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.Context": [
+          "jinja2.runtime.Context",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.DebugUndefined": [
+          "jinja2.runtime.DebugUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.LoopContext": [
+          "jinja2.runtime.LoopContext",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.Macro": [
+          "jinja2.runtime.Macro",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.StrictUndefined": [
+          "jinja2.runtime.StrictUndefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.TemplateReference": [
+          "jinja2.runtime.TemplateReference",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.runtime.Undefined": [
+          "jinja2.runtime.Undefined",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.sandbox.ImmutableSandboxedEnvironment": [
+          "jinja2.sandbox.ImmutableSandboxedEnvironment",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.sandbox.SandboxedEnvironment": [
+          "jinja2.sandbox.SandboxedEnvironment",
+          "jinja2.sandbox.SandboxedEnvironment.call"
+        ],
+        "jinja2.sandbox.SandboxedEscapeFormatter": [
+          "jinja2.sandbox.SandboxedEscapeFormatter",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.sandbox.SandboxedFormatter": [
+          "jinja2.sandbox.SandboxedFormatter",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.sandbox.inspect_format_method": [
+          "jinja2.sandbox.inspect_format_method"
+        ],
+        "jinja2.utils.Cycler": [
+          "jinja2.utils.Cycler",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.utils.Joiner": [
+          "jinja2.utils.Joiner",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.utils.LRUCache": [
+          "jinja2.utils.LRUCache",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.utils.Namespace": [
+          "jinja2.utils.Namespace",
+          "jinja2.nodes.NodeType.__new__",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.utils.import_string": [
+          "jinja2.utils.import_string",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.visitor.NodeTransformer": [
+          "jinja2.visitor.NodeTransformer",
+          "jinja2.nodes.Node.iter_fields",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ],
+        "jinja2.visitor.NodeVisitor": [
+          "jinja2.visitor.NodeVisitor",
+          "jinja2.sandbox.SandboxedEnvironment.getattr"
+        ]
+      },
+      "source": "fix-diff"
+    },
+    "GHSA-wqp7-x3pw-xc5r:starlette": {
+      "advisory": "GHSA-wqp7-x3pw-xc5r",
+      "package": "starlette",
+      "status": "no fix commit",
+      "symbols": [],
+      "changed": [],
+      "evidence": {}
+    },
+    "GHSA-x746-7m8f-x49c:starlette": {
+      "advisory": "GHSA-x746-7m8f-x49c",
+      "package": "starlette",
+      "status": "no fix commit",
+      "symbols": [],
+      "changed": [],
+      "evidence": {}
+    }
+  }
+}

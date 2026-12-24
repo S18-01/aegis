@@ -43,8 +43,38 @@
       "fix_version": "5.3.1",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "yaml.load",
+          "yaml.load_all",
+          "yaml.safe_load",
+          "yaml.safe_load_all"
+        ],
+        "changed": [
+          "yaml.cyaml.CFullLoader.__init__",
+          "yaml.cyaml.CUnsafeLoader.__init__",
+          "yaml.full_load",
+          "yaml.full_load_all",
+          "yaml.load",
+          "yaml.load_all",
+          "yaml.load_warning",
+          "yaml.loader.FullLoader.__init__",
+          "yaml.loader.UnsafeLoader.__init__",
+          "yaml.safe_load",
+          "yaml.safe_load_all",
+          "yaml.unsafe_load"
+        ],
+        "commit": "https://github.com/yaml/pyyaml/commit/0cedb2a0697b2bc49e4f3841b8d4590b6b15657e",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "candidate_path": [
+        "host.<main>",
+        "host.settings",
+        "yaml.safe_load"
+      ],
+      "why": "candidate path from __main__: host.<main> \u2192 host.settings \u2192 yaml.safe_load (host.py:13) to code the fix changed; needs the model step to confirm yaml.safe_load exposes the bug"
     },
     {
       "service": "plugin-host",
@@ -112,8 +142,32 @@
       "fix_version": "0.47.2",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "starlette.applications.Starlette",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.CommaSeparatedStrings",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.ImmutableMultiDict",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.QueryParams",
+          "starlette.datastructures.Secret",
+          "starlette.datastructures.State",
+          "starlette.datastructures.URL"
+        ],
+        "changed": [
+          "starlette.datastructures.UploadFile.__init__",
+          "starlette.datastructures.UploadFile._will_roll",
+          "starlette.datastructures.UploadFile.write"
+        ],
+        "commit": "https://github.com/encode/starlette/commit/9f7ec2eb512fcc3fe90b43cb9dd9e1d08696bec1",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "fix touches 3 function(s) reachable from 43 public APIs: too broad to prove; the model step narrows it"
     },
     {
       "service": "search-api",
@@ -158,8 +212,30 @@
       "fix_version": "1.0.1",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "starlette.applications.Starlette",
+          "starlette.datastructures.Address",
+          "starlette.datastructures.CommaSeparatedStrings",
+          "starlette.datastructures.FormData",
+          "starlette.datastructures.Headers",
+          "starlette.datastructures.ImmutableMultiDict",
+          "starlette.datastructures.MultiDict",
+          "starlette.datastructures.MutableHeaders",
+          "starlette.datastructures.QueryParams",
+          "starlette.datastructures.Secret",
+          "starlette.datastructures.State",
+          "starlette.datastructures.URL"
+        ],
+        "changed": [
+          "starlette.datastructures.URL.__init__"
+        ],
+        "commit": "https://github.com/Kludex/starlette/commit/764dab0dcfb9033d75442d7a359645c9f94648c6",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "fix touches 1 function(s) reachable from 41 public APIs: too broad to prove; the model step narrows it"
     },
     {
       "service": "search-api",
@@ -181,8 +257,25 @@
       "fix_version": "0.40.0",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "starlette.endpoints.HTTPEndpoint",
+          "starlette.formparsers.MultiPartParser",
+          "starlette.middleware.errors.ServerErrorMiddleware",
+          "starlette.middleware.exceptions.ExceptionMiddleware",
+          "starlette.requests.Request",
+          "starlette.routing.request_response"
+        ],
+        "changed": [
+          "starlette.formparsers.MultiPartParser.on_part_data",
+          "starlette.formparsers._user_safe_decode"
+        ],
+        "commit": "https://github.com/encode/starlette/commit/fd038f3070c302bff17ef7d173dbb0b007617733",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "no direct call to starlette.endpoints.HTTPEndpoint, starlette.formparsers.MultiPartParser, starlette.middleware.errors.ServerErrorMiddleware; may be reached indirectly (symbols derived from the fix commit (2 changed function(s)))"
     },
     {
       "service": "search-api",
@@ -296,8 +389,39 @@
       "fix_version": "3.1.3",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "flask.Blueprint",
+          "flask.Config",
+          "flask.Flask",
+          "flask.Request",
+          "flask.after_this_request",
+          "flask.app.Flask",
+          "flask.blueprints.Blueprint",
+          "flask.cli.AppGroup",
+          "flask.cli.CertParamType",
+          "flask.cli.FlaskGroup",
+          "flask.cli.NoAppException",
+          "flask.cli.ScriptInfo"
+        ],
+        "changed": [
+          "flask.app.Flask.process_response",
+          "flask.ctx.RequestContext.__init__",
+          "flask.ctx.RequestContext.copy",
+          "flask.ctx.RequestContext.push",
+          "flask.ctx.RequestContext.session",
+          "flask.sessions.SecureCookieSession.__getitem__",
+          "flask.sessions.SecureCookieSession.__init__.on_update",
+          "flask.sessions.SecureCookieSession.get",
+          "flask.sessions.SecureCookieSession.setdefault",
+          "flask.templating._default_template_ctx_processor"
+        ],
+        "commit": "https://github.com/pallets/flask/commit/089cb86dd22bff589a4eafb7ab8e42dc357623b4",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "fix touches 10 function(s) reachable from 83 public APIs: too broad to prove; the model step narrows it"
     },
     {
       "service": "checkout-api",
@@ -319,8 +443,39 @@
       "fix_version": "3.1.3",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "flask.Blueprint",
+          "flask.Config",
+          "flask.Flask",
+          "flask.Request",
+          "flask.after_this_request",
+          "flask.app.Flask",
+          "flask.blueprints.Blueprint",
+          "flask.cli.AppGroup",
+          "flask.cli.CertParamType",
+          "flask.cli.FlaskGroup",
+          "flask.cli.NoAppException",
+          "flask.cli.ScriptInfo"
+        ],
+        "changed": [
+          "flask.app.Flask.process_response",
+          "flask.ctx.RequestContext.__init__",
+          "flask.ctx.RequestContext.copy",
+          "flask.ctx.RequestContext.push",
+          "flask.ctx.RequestContext.session",
+          "flask.sessions.SecureCookieSession.__getitem__",
+          "flask.sessions.SecureCookieSession.__init__.on_update",
+          "flask.sessions.SecureCookieSession.get",
+          "flask.sessions.SecureCookieSession.setdefault",
+          "flask.templating._default_template_ctx_processor"
+        ],
+        "commit": "https://github.com/pallets/flask/commit/089cb86dd22bff589a4eafb7ab8e42dc357623b4",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "fix touches 10 function(s) reachable from 83 public APIs: too broad to prove; the model step narrows it"
     },
     {
       "service": "checkout-api",
@@ -365,8 +520,19 @@
       "fix_version": "3.1.6",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "jinja2.filters.do_attr"
+        ],
+        "changed": [
+          "jinja2.filters.do_attr"
+        ],
+        "commit": "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "no direct call to jinja2.filters.do_attr; may be reached indirectly (symbols derived from the fix commit (1 changed function(s)))"
     },
     {
       "service": "checkout-api",
@@ -388,8 +554,19 @@
       "fix_version": "3.1.5",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "jinja2.compiler.CodeGenerator"
+        ],
+        "changed": [
+          "jinja2.compiler.CodeGenerator.visit_FromImport"
+        ],
+        "commit": "https://github.com/pallets/jinja/commit/767b23617628419ae3709ccfb02f9602ae9fe51f",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "no direct call to jinja2.compiler.CodeGenerator; may be reached indirectly (symbols derived from the fix commit (1 changed function(s)))"
     },
     {
       "service": "checkout-api",
@@ -411,8 +588,19 @@
       "fix_version": "3.1.3",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "jinja2.filters.do_xmlattr"
+        ],
+        "changed": [
+          "jinja2.filters.do_xmlattr"
+        ],
+        "commit": "https://github.com/pallets/jinja/commit/716795349a41d4983a9a4771f7d883c96ea17be7",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "no direct call to jinja2.filters.do_xmlattr; may be reached indirectly (symbols derived from the fix commit (1 changed function(s)))"
     },
     {
       "service": "checkout-api",
@@ -434,8 +622,19 @@
       "fix_version": "3.1.4",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "jinja2.filters.do_xmlattr"
+        ],
+        "changed": [
+          "jinja2.filters.do_xmlattr"
+        ],
+        "commit": "https://github.com/pallets/jinja/commit/0668239dc6b44ef38e7a6c9f91f312fd4ca581cb",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "no direct call to jinja2.filters.do_xmlattr; may be reached indirectly (symbols derived from the fix commit (1 changed function(s)))"
     },
     {
       "service": "checkout-api",
@@ -457,8 +656,35 @@
       "fix_version": "3.1.5",
       "sbom_drift": false,
       "path": null,
+      "derivation": {
+        "source": "fix-diff",
+        "symbols": [
+          "jinja2.BaseLoader",
+          "jinja2.BytecodeCache",
+          "jinja2.ChainableUndefined",
+          "jinja2.ChoiceLoader",
+          "jinja2.DebugUndefined",
+          "jinja2.DictLoader",
+          "jinja2.Environment",
+          "jinja2.FileSystemBytecodeCache",
+          "jinja2.FileSystemLoader",
+          "jinja2.FunctionLoader",
+          "jinja2.MemcachedBytecodeCache",
+          "jinja2.ModuleLoader"
+        ],
+        "changed": [
+          "jinja2.sandbox.SandboxedEnvironment.call",
+          "jinja2.sandbox.SandboxedEnvironment.format_string",
+          "jinja2.sandbox.SandboxedEnvironment.getattr",
+          "jinja2.sandbox.SandboxedEnvironment.getitem",
+          "jinja2.sandbox.SandboxedEnvironment.wrap_str_format.wrapper",
+          "jinja2.sandbox.inspect_format_method"
+        ],
+        "commit": "https://github.com/pallets/jinja/commit/48b0687e05a5466a91cd5812d604fa37ad0943b4",
+        "model": null
+      },
       "verdict": "exposed-unproven",
-      "why": "in the build; the advisory names no vulnerable symbols"
+      "why": "fix touches 6 function(s) reachable from 213 public APIs: too broad to prove; the model step narrows it"
     },
     {
       "service": "ledger-java",
@@ -5588,7 +5814,7 @@
     ],
     "advisories_in_database": 38877,
     "advisories_touching_fleet": 179,
-    "seconds": 2.01,
+    "seconds": 11.07,
     "services": 8
   }
 }

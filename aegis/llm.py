@@ -44,6 +44,13 @@ LANGUAGE_SPEC = """Detector language (JSON). Fields:
           tainted   = value reaches the call from a function parameter, request.*, input(), sys.argv, os.environ
   "after": {"missing_call": ".method"}  (Go/Java) the created value is bound to a variable and that
           method is never called on it afterwards, e.g. a parser factory never hardened with .setFeature
+  "unguarded": {"by": [guard names]}  (Python) the call matches only if no guard call runs before it in the
+          same function or wraps its arguments. For LOGIC fixes that add a check before an existing call
+          (path canonicalisation, an authorization check, a size limit, URL validation). List every
+          equivalent guard, not only the one in this diff, e.g. for path traversal:
+          {"call": ["open", "send_file", "shutil.copy"], "unguarded": {"by": ["os.path.realpath",
+          "os.path.abspath", ".resolve", ".startswith", "os.path.commonpath", "werkzeug.utils.safe_join",
+          "werkzeug.utils.secure_filename"]}}
   "cwe", "title", "message": strings.
 Names by language:
   Python: imports resolved; "yaml.load" matches `import yaml as y; y.load(...)` and `from yaml import load`.

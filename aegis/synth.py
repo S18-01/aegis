@@ -107,3 +107,82 @@ def candidates(pre: str, post: str, case_id: str = "case") -> list[dict]:
         d["title"] = f"Derived from fix: {d['call']}"
         d["source"] = "baseline"
     return out
+
+
+# ---------- missing-guard rules (logic fixes) ----------
+
+NOT_GUARDS = {"print", "str", "int", "float", "bool", "repr", "format", "isinstance", "super", "list", "dict", "set", "tuple",
+              ".append", ".extend", ".format", ".get", ".items", ".keys", ".values", ".encode", ".decode", ".strip",
+              ".split", ".lower", ".upper", ".debug", ".info", ".warning", ".error", ".exception", ".log", ".update",
+              ".add", ".pop", ".setdefault", ".copy", ".join"}
+GUARD_CAP = 10
+
+
+def _fn_calls(pm):
+    """qualified function name -> [(call node, name)] for every function in a parsed file."""
+    from .detector import _scopes
+    sc = _scopes(pm)
+    names = {}
+    for node in ast.walk(pm.tree):
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                names[id(ch)] = (names.get(id(node), "") + "." + ch.name).lstrip(".")
+    out = {}
+    for c in pm.calls:
+        f = sc.get(id(c))
+        if f is None or f is pm.tree or id(f) not in names:
+            continue
+        q = call_name(c, pm)
+        n = q or ("." + c.func.attr if isinstance(c.func, ast.Attribute) else None)
+        if n:
+            out.setdefault(names[id(f)], []).append((c, n))
+    return out
+
+
+def guard_candidates(pre: str, post: str, case_id: str = "case") -> list[dict]:
+    """A fix that adds a check before an existing call: rule = that call without that check.
+
+    For each function in both versions: calls the fix added are guard candidates; calls present
+    before and after the fix that run after (or wrap) an added call are sink candidates."""
+    a, b = parse(pre), parse(post)
+    if not a or not b:
+        return []
+    fa, fb = _fn_calls(a), _fn_calls(b)
+    out = []
+    for fn, post_calls in fb.items():
+        pre_calls = fa.get(fn)
+        if not pre_calls or len(post_calls) > 400:  # generated or giant functions: no meaningful guard diff
+            continue
+        from collections import Counter
+        pre_names = {n for _, n in pre_calls}
+        left = Counter(n for _, n in pre_calls)
+        added = []
+        for c, n in post_calls:
+            if left[n] > 0:
+                left[n] -= 1
+            elif n not in NOT_GUARDS and n.split(".")[-1] not in ("debug", "info", "warning", "error"):
+                added.append((c, n))
+        if not added:
+            continue
+        first = min((c.lineno, c.col_offset) for c, _ in added)
+        guards = list(dict.fromkeys(("." + n.rsplit(".", 1)[1]) if "()" in n else n for _, n in added))[:6]
+        for c, n in post_calls:
+            if n.startswith(".") or n not in pre_names or any(n == g for g in guards):
+                continue
+            sub = {id(x) for x in ast.walk(c)}
+            wraps = any(id(g) in sub for g, _ in added)
+            if (c.lineno, c.col_offset) <= first and not wraps:
+                continue
+            for g in guards:
+                d = {"call": n, "unguarded": {"by": [g]}}
+                if d not in out:
+                    out.append(d)
+            if len(out) >= GUARD_CAP:
+                break
+        if len(out) >= GUARD_CAP:
+            break
+    for i, d in enumerate(out):
+        d["id"] = f"AEG-{case_id}-G{i + 1}"
+        d["title"] = f"Derived from fix: {d['call']} without {d['unguarded']['by'][0]}"
+        d["source"] = "baseline"
+    return out

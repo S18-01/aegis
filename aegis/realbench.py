@@ -41,6 +41,7 @@ from .match import match, prime
 from .pipeline import derive
 from .relevance import tier
 
+CASE_TIMEOUT = 60  # seconds; a case that exceeds it counts as an error, not a stall
 API_MISUSE = {"CWE-78", "CWE-77", "CWE-88", "CWE-89", "CWE-94", "CWE-95", "CWE-502", "CWE-611", "CWE-776", "CWE-295",
               "CWE-297", "CWE-327", "CWE-328", "CWE-330", "CWE-338", "CWE-916", "CWE-1336", "CWE-643", "CWE-90",
               "CWE-917", "CWE-470", "CWE-1188", "CWE-757", "CWE-326", "CWE-347"}
@@ -72,6 +73,9 @@ def main(argv=None):
     if not cases:
         print("no cases; run tools/mine_fixes_git.py")
         return 1
+    if os.environ.get("AEGIS_STALL_DUMP"):
+        import faulthandler
+        faulthandler.dump_traceback_later(120, repeat=True, file=open(os.environ["AEGIS_STALL_DUMP"], "w"))
     t0 = time.time()
     prime([(c[k], c["lang"], k) for c in cases for k in ("pre", "post") if c["lang"] != "python"])
     t_parse = time.time() - t0
@@ -92,9 +96,17 @@ def main(argv=None):
     rows, errors = [], []
     t1 = time.time()
     for i, c in enumerate(cases, 1):
+        import signal
+
+        def _alarm(*_):
+            raise TimeoutError(f"case took over {CASE_TIMEOUT}s")
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(CASE_TIMEOUT if not a.model else CASE_TIMEOUT * 10)
         try:
             d = derive(c["id"], c["pre"], c["post"], corpora[c["lang"]], prop, c["cwe"], lang=c["lang"])
-        except Exception as e:  # real code finds front-end and synthesizer bugs: count them, don't stop
+            signal.alarm(0)
+        except Exception as e:
+            signal.alarm(0)  # real code finds front-end and synthesizer bugs: count them, don't stop
             errors.append({"id": c["id"], "error": f"{type(e).__name__}: {e}"[:200]})
             from .pipeline import Derivation
             d = Derivation(c["id"])
@@ -103,7 +115,7 @@ def main(argv=None):
         rows.append({"id": c["id"], "ghsa": c["ghsa"], "lang": c["lang"], "cwe": c["cwe"], "class": klass(c),
                      "published": c.get("published", ""), "reference": c["reference"], "file": c["file"],
                      "rules": d.rules, "reasons": Counter(v.reason for v in d.verdicts if not v.ok).most_common(2)})
-        if i % 200 == 0:
+        if i % 20 == 0:
             print(f"  {i}/{len(cases)} derived ({time.time() - t1:.0f}s)", flush=True)
     t_derive = time.time() - t1
     by_case = {c["id"]: c for c in cases}

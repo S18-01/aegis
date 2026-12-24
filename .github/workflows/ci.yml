@@ -281,8 +281,10 @@ jobs:
         run: python tools/mine_fixes_git.py --adb adb --per-eco 400 --seed 7 --out bench/real-mined
       - name: Fleet exposure sweep against every reviewed advisory
         run: python -m aegis.exposure sweep --adb adb --out results/exposure-sweep.json
-      - name: Score on real fixes (deterministic)
-        run: python -m aegis.realbench --dir bench/real-mined --out results/realbench.json
+      - name: Score on real fixes (deterministic), one language per process
+        run: |
+          for l in python go java; do python -m aegis.realbench --dir bench/real-mined --lang $l --out rb-$l.json; done
+          python -m aegis.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench.json
       - name: Start Ollama
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -293,12 +295,19 @@ jobs:
         env:
           AEGIS_LLM_URL: http://localhost:11434/v1
           AEGIS_LLM_MODEL: qwen2.5-coder:3b
-        run: python -m aegis.realbench --dir bench/real-mined --model --out results/realbench-qwen2.5-coder-3b.json
+        run: |
+          python -m aegis.symbols --adb adb --out results/symbols-baseline.json
+          python -m aegis.symbols --adb adb --model --out results/symbols-qwen2.5-coder-3b.json
+          for l in python go java; do
+            python -m aegis.realbench --dir bench/real-mined --lang $l --model --out rb-$l.json
+          done
+          python -m aegis.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench-qwen2.5-coder-3b.json
       - uses: actions/upload-artifact@v4
         with:
           name: real-fixes
           path: |
             results/realbench*.json
+            results/symbols*.json
             results/exposure-sweep.json
             bench/real-mined/_mined.json
 
