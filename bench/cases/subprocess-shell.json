@@ -1,0 +1,17 @@
+{
+  "id": "subprocess-shell",
+  "cwe": "CWE-78",
+  "title": "subprocess with shell=True on dynamic input",
+  "reference": "OS command injection class",
+  "pre": "import subprocess\n\ndef convert(name):\n    subprocess.run(f'convert {name} out.png', shell=True)\n",
+  "post": "import subprocess\n\ndef convert(name):\n    subprocess.run(['convert', name, 'out.png'])\n",
+  "variants_pos": [
+    "import subprocess as sp\nsp.call('ls ' + d, shell=True)\n",
+    "from subprocess import Popen\nPopen(cmd, shell=True)\n",
+    "import subprocess\nsubprocess.check_output(c, shell=True)\n"
+  ],
+  "variants_neg": [
+    "import subprocess\nsubprocess.run(['ls', d])\n",
+    "import subprocess\nsubprocess.run(cmd, shell=False)\n"
+  ]
+}

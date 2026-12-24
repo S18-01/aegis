@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.6.0",
+  "id": "EXAMPLE-PYYAML-FULLLOAD",
+  "summary": "Arbitrary code execution when untrusted YAML is loaded with FullLoader (example advisory modeled on the PyYAML FullLoader class of bugs; CI uses real OSV records)",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyyaml"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.4"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "yaml",
+            "symbols": [
+              "load",
+              "load_all",
+              "full_load",
+              "full_load_all"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "database_specific": {
+    "note": "example data for the offline demo"
+  }
+}

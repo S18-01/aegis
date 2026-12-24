@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "service": "checkout-api",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "status": "affected",
+      "why": "1 reachable call(s) to the vulnerable code",
+      "paths": [
+        {
+          "entry": "decorated: @app.route",
+          "chain": [
+            "app.import_cart",
+            "checkout.config.parse_cart",
+            "checkout.config._load"
+          ],
+          "call": "yaml.load",
+          "site": "config.py:9"
+        }
+      ],
+      "unreached": [],
+      "dynamic": []
+    },
+    {
+      "service": "plugin-host",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "package": "pyyaml",
+      "version": "5.1",
+      "status": "under_investigation",
+      "why": "no static path, but reachable code dispatches dynamically",
+      "paths": [],
+      "unreached": [],
+      "dynamic": [
+        [
+          "host.load_plugins",
+          "importlib.import_module",
+          8
+        ]
+      ]
+    },
+    {
+      "service": "billing-cron",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "status": "not_affected",
+      "why": "pyyaml is never imported by this service",
+      "paths": [],
+      "unreached": [],
+      "dynamic": []
+    },
+    {
+      "service": "report-worker",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "status": "not_affected",
+      "why": "pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s))",
+      "paths": [],
+      "unreached": [
+        {
+          "func": "worker.legacy_import",
+          "call": "yaml.load",
+          "site": "worker.py:16"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "service": "search-api",
+      "advisory": "EXAMPLE-PYYAML-FULLLOAD",
+      "package": "pyyaml",
+      "version": "6.0.1",
+      "status": "not_affected",
+      "why": "version outside affected range",
+      "paths": []
+    }
+  ],
+  "vex_drafts": []
+}

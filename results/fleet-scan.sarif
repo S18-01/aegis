@@ -1,0 +1,100 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "aegis",
+          "informationUri": "https://github.com/S18-01/aegis",
+          "rules": [
+            {
+              "id": "AEG-yaml-load-B2",
+              "name": "AEG-yaml-load-B2",
+              "shortDescription": {
+                "text": "yaml.load without a safe Loader"
+              },
+              "properties": {
+                "cwe": "CWE-502",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "yaml-load",
+                  "reference": "CVE-2017-18342 (PyYAML) pattern",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 10
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "pack_digest": "sha256:f3e8c741653e19f80f266937b8c95f01d857006eb5e7bf56c21293e9f1359214",
+        "pack_verification": "UNVERIFIED (--allow-unsigned)"
+      },
+      "results": [
+        {
+          "ruleId": "AEG-yaml-load-B2",
+          "level": "error",
+          "message": {
+            "text": "yaml.load without a safe Loader: return yaml.load(text, Loader=yaml.FullLoader)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "checkout-api/checkout/config.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-yaml-load-B2",
+          "level": "error",
+          "message": {
+            "text": "yaml.load without a safe Loader: return yaml.load(text, Loader=yaml.FullLoader)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "report-worker/worker.py"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-yaml-load-B2",
+          "level": "error",
+          "message": {
+            "text": "yaml.load without a safe Loader: return yaml.load(open(\"synonyms.yml\"), Loader=yaml.FullLoader)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "search-api/api.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

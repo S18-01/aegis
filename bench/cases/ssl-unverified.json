@@ -1,0 +1,16 @@
+{
+  "id": "ssl-unverified",
+  "cwe": "CWE-295",
+  "title": "Unverified SSL context",
+  "reference": "Certificate validation class",
+  "pre": "import ssl, urllib.request\nctx = ssl._create_unverified_context()\nurllib.request.urlopen(u, context=ctx)\n",
+  "post": "import ssl, urllib.request\nctx = ssl.create_default_context()\nurllib.request.urlopen(u, context=ctx)\n",
+  "variants_pos": [
+    "import ssl\nc = ssl._create_unverified_context()\n",
+    "from ssl import _create_unverified_context as u\nu()\n"
+  ],
+  "variants_neg": [
+    "import ssl\nssl.create_default_context()\n",
+    "import ssl\nssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
+  ]
+}

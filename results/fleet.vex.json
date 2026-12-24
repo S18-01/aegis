@@ -1,0 +1,149 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://aegis.local/vex/ca65f3c9c2c08417",
+  "author": "aegis",
+  "timestamp": "2026-12-24T02:11:56+00:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "EXAMPLE-PYYAML-FULLLOAD",
+        "aliases": []
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/billing-cron",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/pyyaml@5.3.1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "impact_statement": "billing-cron is not affected: pyyaml is never imported by this service.",
+      "aegis_evidence": {
+        "paths": [],
+        "unreachable_calls": [],
+        "dynamic": [],
+        "statement_origin": "template"
+      },
+      "justification": "vulnerable_code_not_in_execute_path"
+    },
+    {
+      "vulnerability": {
+        "name": "EXAMPLE-PYYAML-FULLLOAD",
+        "aliases": []
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/checkout-api",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/pyyaml@5.3.1"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "status_notes": "checkout-api uses pyyaml 5.3.1 and calls the vulnerable code: app.import_cart -> checkout.config.parse_cart -> checkout.config._load reaches yaml.load at config.py:9 (entry: decorated: @app.route).",
+      "aegis_evidence": {
+        "paths": [
+          {
+            "entry": "decorated: @app.route",
+            "chain": [
+              "app.import_cart",
+              "checkout.config.parse_cart",
+              "checkout.config._load"
+            ],
+            "call": "yaml.load",
+            "site": "config.py:9"
+          }
+        ],
+        "unreachable_calls": [],
+        "dynamic": [],
+        "statement_origin": "template"
+      },
+      "action_statement": "Upgrade pyyaml to a fixed version, or stop passing untrusted input to yaml.load."
+    },
+    {
+      "vulnerability": {
+        "name": "EXAMPLE-PYYAML-FULLLOAD",
+        "aliases": []
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/plugin-host",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/pyyaml@5.1"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "plugin-host is under investigation: no static path, but reachable code dispatches dynamically.",
+      "aegis_evidence": {
+        "paths": [],
+        "unreachable_calls": [],
+        "dynamic": [
+          {
+            "func": "host.load_plugins",
+            "call": "importlib.import_module",
+            "line": 8
+          }
+        ],
+        "statement_origin": "template"
+      }
+    },
+    {
+      "vulnerability": {
+        "name": "EXAMPLE-PYYAML-FULLLOAD",
+        "aliases": []
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/report-worker",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/pyyaml@5.3.1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "impact_statement": "report-worker is not affected: pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s)).",
+      "aegis_evidence": {
+        "paths": [],
+        "unreachable_calls": [
+          {
+            "func": "worker.legacy_import",
+            "call": "yaml.load",
+            "site": "worker.py:16"
+          }
+        ],
+        "dynamic": [],
+        "statement_origin": "template"
+      },
+      "justification": "vulnerable_code_not_in_execute_path"
+    },
+    {
+      "vulnerability": {
+        "name": "EXAMPLE-PYYAML-FULLLOAD"
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/search-api",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/pyyaml@6.0.1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "pyyaml 6.0.1 is outside the affected range."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tar-extractall",
+  "cwe": "CWE-22",
+  "title": "tarfile extraction without a filter",
+  "reference": "CVE-2007-4559 pattern",
+  "pre": "import tarfile\n\ndef unpack(path, dest):\n    with tarfile.open(path) as tf:\n        tf.extractall(dest)\n",
+  "post": "import tarfile\n\ndef unpack(path, dest):\n    with tarfile.open(path) as tf:\n        tf.extractall(dest, filter='data')\n",
+  "variants_pos": [
+    "import tarfile\narchive = tarfile.open(upload)\narchive.extractall('/srv/data')\n",
+    "import tarfile as t\nwith t.open(p, 'r:gz') as a:\n    a.extractall(path=out)\n"
+  ],
+  "variants_neg": [
+    "import tarfile\nwith tarfile.open(p) as a:\n    a.extractall(out, filter='data')\n",
+    "import zipfile\nwith zipfile.ZipFile(p) as z:\n    z.extractall(out, filter='data')\n",
+    "import tarfile\nwith tarfile.open(p) as a:\n    a.extractall(out, filter='tar')\n"
+  ]
+}

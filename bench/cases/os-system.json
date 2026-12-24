@@ -1,0 +1,16 @@
+{
+  "id": "os-system",
+  "cwe": "CWE-78",
+  "title": "os.system with dynamic input",
+  "reference": "OS command injection class",
+  "pre": "import os\n\ndef thumb(f):\n    os.system('convert ' + f + ' t.png')\n",
+  "post": "import subprocess\n\ndef thumb(f):\n    subprocess.run(['convert', f, 't.png'], check=True)\n",
+  "variants_pos": [
+    "import os\nos.system(f'rm -rf {d}')\n",
+    "from os import system\nsystem(cmd)\n"
+  ],
+  "variants_neg": [
+    "import subprocess\nsubprocess.run(['ls'])\n",
+    "import os\nos.path.join(a, b)\n"
+  ]
+}

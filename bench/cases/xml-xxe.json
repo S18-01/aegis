@@ -1,0 +1,16 @@
+{
+  "id": "xml-xxe",
+  "cwe": "CWE-611",
+  "title": "Parsing untrusted XML with the standard library",
+  "reference": "XXE / entity expansion class",
+  "pre": "import xml.etree.ElementTree as ET\n\ndef parse(doc):\n    return ET.fromstring(doc)\n",
+  "post": "import defusedxml.ElementTree as ET\n\ndef parse(doc):\n    return ET.fromstring(doc)\n",
+  "variants_pos": [
+    "from xml.etree.ElementTree import fromstring\nroot = fromstring(body)\n",
+    "import xml.etree.ElementTree\nxml.etree.ElementTree.fromstring(body)\n"
+  ],
+  "variants_neg": [
+    "import defusedxml.ElementTree as ET\nET.fromstring(body)\n",
+    "from defusedxml.ElementTree import fromstring\nfromstring(body)\n"
+  ]
+}

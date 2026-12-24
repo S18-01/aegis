@@ -1,0 +1,16 @@
+{
+  "id": "flask-debug",
+  "cwe": "CWE-489",
+  "title": "Flask debug server enabled",
+  "reference": "Debug code in production class",
+  "pre": "from flask import Flask\napp = Flask(__name__)\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', debug=True)\n",
+  "post": "from flask import Flask\napp = Flask(__name__)\nif __name__ == '__main__':\n    app.run(host='127.0.0.1')\n",
+  "variants_pos": [
+    "import flask\nserver = flask.Flask('x')\nserver.run(debug=True)\n",
+    "app.run(port=80, debug=True)\n"
+  ],
+  "variants_neg": [
+    "app.run(debug=False)\n",
+    "app.run(host='127.0.0.1')\n"
+  ]
+}

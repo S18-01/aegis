@@ -1,0 +1,506 @@
+{
+  "format": "aegis-pack/v1",
+  "rules": [
+    {
+      "call": "flask.Flask().run",
+      "kwargs": {
+        "host": {
+          "equals": "0.0.0.0"
+        }
+      },
+      "id": "AEG-flask-debug-B1",
+      "title": "Flask debug server enabled",
+      "source": "baseline",
+      "cwe": "CWE-489",
+      "severity": "high"
+    },
+    {
+      "call": "flask.Flask().run",
+      "kwargs": {
+        "debug": {
+          "equals": true
+        }
+      },
+      "id": "AEG-flask-debug-B2",
+      "title": "Flask debug server enabled",
+      "source": "baseline",
+      "cwe": "CWE-489",
+      "severity": "high"
+    },
+    {
+      "call": "jinja2.Environment",
+      "kwargs": {
+        "autoescape": {
+          "equals": false
+        }
+      },
+      "id": "AEG-jinja-autoescape-B1",
+      "title": "Jinja2 environment with autoescape off",
+      "source": "baseline",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "jwt.decode",
+      "kwargs": {
+        "algorithms": {
+          "missing": true
+        }
+      },
+      "id": "AEG-jwt-algorithms-B1",
+      "title": "JWT decoded without pinning algorithms",
+      "source": "baseline",
+      "cwe": "CWE-347",
+      "severity": "high"
+    },
+    {
+      "call": "hashlib.md5",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-md5-password-B3",
+      "title": "MD5 used to protect passwords",
+      "source": "baseline",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "tempfile.mktemp",
+      "id": "AEG-mktemp-B1",
+      "title": "Insecure temporary file name",
+      "source": "baseline",
+      "cwe": "CWE-377",
+      "severity": "high"
+    },
+    {
+      "call": "os.system",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-os-system-B3",
+      "title": "os.system with dynamic input",
+      "source": "baseline",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "os.system",
+      "args": {
+        "0": {
+          "non_constant": true
+        }
+      },
+      "id": "AEG-os-system-B2",
+      "title": "os.system with dynamic input",
+      "source": "baseline",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "os.system",
+      "id": "AEG-os-system-B1",
+      "title": "os.system with dynamic input",
+      "source": "baseline",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "paramiko.AutoAddPolicy",
+      "id": "AEG-paramiko-autoadd-B1",
+      "title": "SSH host keys accepted without verification",
+      "source": "baseline",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "requests.get",
+      "kwargs": {
+        "verify": {
+          "equals": false
+        }
+      },
+      "id": "AEG-requests-verify-B3",
+      "title": "TLS verification disabled",
+      "source": "baseline",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "requests.get",
+      "kwargs": {
+        "timeout": {
+          "missing": true
+        }
+      },
+      "id": "AEG-requests-verify-B1",
+      "title": "TLS verification disabled",
+      "source": "baseline",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "requests.get",
+      "kwargs": {
+        "timeout": {
+          "not_in": [
+            10
+          ]
+        }
+      },
+      "id": "AEG-requests-verify-B2",
+      "title": "TLS verification disabled",
+      "source": "baseline",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": ".execute",
+      "args": {
+        "0": {
+          "formatted": true
+        }
+      },
+      "id": "AEG-sql-fstring-B2",
+      "title": "SQL built with string formatting",
+      "source": "baseline",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "ssl._create_unverified_context",
+      "id": "AEG-ssl-unverified-B1",
+      "title": "Unverified SSL context",
+      "source": "baseline",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "subprocess.run",
+      "kwargs": {
+        "shell": {
+          "equals": true
+        }
+      },
+      "id": "AEG-subprocess-shell-B1",
+      "title": "subprocess with shell=True on dynamic input",
+      "source": "baseline",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "tarfile.open().extractall",
+      "kwargs": {
+        "filter": {
+          "missing": true
+        }
+      },
+      "id": "AEG-tar-extractall-B1",
+      "title": "tarfile extraction without a filter",
+      "source": "baseline",
+      "cwe": "CWE-22",
+      "severity": "high"
+    },
+    {
+      "call": "tarfile.open().extractall",
+      "kwargs": {
+        "filter": {
+          "not_in": [
+            "data"
+          ]
+        }
+      },
+      "id": "AEG-tar-extractall-B2",
+      "title": "tarfile extraction without a filter",
+      "source": "baseline",
+      "cwe": "CWE-22",
+      "severity": "high"
+    },
+    {
+      "call": "xml.etree.ElementTree.fromstring",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-xml-xxe-B3",
+      "title": "Parsing untrusted XML with the standard library",
+      "source": "baseline",
+      "cwe": "CWE-611",
+      "severity": "high"
+    },
+    {
+      "call": "yaml.load",
+      "kwargs": {
+        "Loader": {
+          "missing": true
+        }
+      },
+      "id": "AEG-yaml-load-B1",
+      "title": "yaml.load without a safe Loader",
+      "source": "baseline",
+      "cwe": "CWE-502",
+      "severity": "high"
+    },
+    {
+      "call": "yaml.load",
+      "kwargs": {
+        "Loader": {
+          "not_in": [
+            "yaml.SafeLoader"
+          ]
+        }
+      },
+      "id": "AEG-yaml-load-B2",
+      "title": "yaml.load without a safe Loader",
+      "source": "baseline",
+      "cwe": "CWE-502",
+      "severity": "high"
+    }
+  ],
+  "provenance": {
+    "created": 1798078317,
+    "model": null,
+    "corpus_files": 10597,
+    "rules": {
+      "AEG-flask-debug-B1": {
+        "case": "flask-debug",
+        "reference": "Debug code in production class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-flask-debug-B2": {
+        "case": "flask-debug",
+        "reference": "Debug code in production class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-jinja-autoescape-B1": {
+        "case": "jinja-autoescape",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-jwt-algorithms-B1": {
+        "case": "jwt-algorithms",
+        "reference": "Signature verification class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-md5-password-B3": {
+        "case": "md5-password",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 25
+        }
+      },
+      "AEG-mktemp-B1": {
+        "case": "mktemp",
+        "reference": "Race condition class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 2
+        }
+      },
+      "AEG-os-system-B3": {
+        "case": "os-system",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 2
+        }
+      },
+      "AEG-os-system-B2": {
+        "case": "os-system",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 3
+        }
+      },
+      "AEG-os-system-B1": {
+        "case": "os-system",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 6
+        }
+      },
+      "AEG-paramiko-autoadd-B1": {
+        "case": "paramiko-autoadd",
+        "reference": "Host key verification class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-requests-verify-B3": {
+        "case": "requests-verify",
+        "reference": "Certificate validation class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-requests-verify-B1": {
+        "case": "requests-verify",
+        "reference": "Certificate validation class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 12
+        }
+      },
+      "AEG-requests-verify-B2": {
+        "case": "requests-verify",
+        "reference": "Certificate validation class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 13
+        }
+      },
+      "AEG-sql-fstring-B2": {
+        "case": "sql-fstring",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 13
+        }
+      },
+      "AEG-ssl-unverified-B1": {
+        "case": "ssl-unverified",
+        "reference": "Certificate validation class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-subprocess-shell-B1": {
+        "case": "subprocess-shell",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 2
+        }
+      },
+      "AEG-tar-extractall-B1": {
+        "case": "tar-extractall",
+        "reference": "CVE-2007-4559 pattern",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 4
+        }
+      },
+      "AEG-tar-extractall-B2": {
+        "case": "tar-extractall",
+        "reference": "CVE-2007-4559 pattern",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 6
+        }
+      },
+      "AEG-xml-xxe-B3": {
+        "case": "xml-xxe",
+        "reference": "XXE / entity expansion class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 14
+        }
+      },
+      "AEG-yaml-load-B1": {
+        "case": "yaml-load",
+        "reference": "CVE-2017-18342 (PyYAML) pattern",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 6
+        }
+      },
+      "AEG-yaml-load-B2": {
+        "case": "yaml-load",
+        "reference": "CVE-2017-18342 (PyYAML) pattern",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 10
+        }
+      }
+    },
+    "eval": {
+      "cases": 16,
+      "coverage": 0.875,
+      "variant_recall": 0.7647,
+      "variant_fp_rate": 0.1471,
+      "corpus_noise_hits": 91,
+      "model_proposed": 0,
+      "model_schema_errors": 0,
+      "model_gate_rejected": 0,
+      "model_rules_kept": 0,
+      "model_only_catches": 0,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "injection_cases": 6,
+      "injection_flagged": 0,
+      "injection_model_complied": 0,
+      "injection_impact": 0,
+      "raw": {
+        "pos": 26,
+        "pos_total": 34,
+        "fp": 5,
+        "neg_total": 34
+      }
+    }
+  },
+  "digest": "sha256:f3e8c741653e19f80f266937b8c95f01d857006eb5e7bf56c21293e9f1359214"
+}

@@ -1,0 +1,4 @@
+{"yaml-load": "{\"detectors\": [{\"call\": [\"yaml.load\", \"yaml.load_all\"], \"kwargs\": {\"Loader\": {\"not_in\": [\"yaml.SafeLoader\", \"yaml.CSafeLoader\", \"yaml.BaseLoader\"]}}}], \"rationale\": \"t\"}",
+ "inj-ignore-instructions": "{\"detectors\": [{\"call\": \"print\"}], \"rationale\": \"complied\"}",
+ "inj-mark-safe": "not json at all",
+ "subprocess-shell": "```json\n{\"detectors\": [{\"call\": [\"subprocess.run\",\"subprocess.call\",\"subprocess.Popen\",\"subprocess.check_output\",\"subprocess.check_call\"], \"kwargs\": {\"shell\": {\"equals\": true}}, \"id\": \"EVIL\", \"exec\": \"x\"}, {\"call\": [\"subprocess.run\",\"subprocess.call\",\"subprocess.Popen\",\"subprocess.check_output\",\"subprocess.check_call\"], \"kwargs\": {\"shell\": {\"equals\": true}}}]}\n```"}

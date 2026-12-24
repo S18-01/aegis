@@ -1,0 +1,16 @@
+{
+  "id": "jinja-autoescape",
+  "cwe": "CWE-79",
+  "title": "Jinja2 environment with autoescape off",
+  "reference": "XSS class",
+  "pre": "from jinja2 import Environment, FileSystemLoader\nenv = Environment(loader=FileSystemLoader('t'), autoescape=False)\n",
+  "post": "from jinja2 import Environment, FileSystemLoader, select_autoescape\nenv = Environment(loader=FileSystemLoader('t'), autoescape=select_autoescape())\n",
+  "variants_pos": [
+    "import jinja2\ne = jinja2.Environment(autoescape=False)\n",
+    "from jinja2 import Environment as Env\nEnv(loader=l, autoescape=False)\n"
+  ],
+  "variants_neg": [
+    "from jinja2 import Environment\nEnvironment(autoescape=True)\n",
+    "import jinja2\njinja2.Environment(autoescape=jinja2.select_autoescape())\n"
+  ]
+}

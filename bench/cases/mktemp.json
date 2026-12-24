@@ -1,0 +1,16 @@
+{
+  "id": "mktemp",
+  "cwe": "CWE-377",
+  "title": "Insecure temporary file name",
+  "reference": "Race condition class",
+  "pre": "import tempfile\n\ndef scratch():\n    path = tempfile.mktemp()\n    return open(path, 'w')\n",
+  "post": "import tempfile\n\ndef scratch():\n    return tempfile.NamedTemporaryFile('w', delete=False)\n",
+  "variants_pos": [
+    "from tempfile import mktemp\np = mktemp(suffix='.json')\n",
+    "import tempfile as tf\ntf.mktemp(dir='/tmp')\n"
+  ],
+  "variants_neg": [
+    "import tempfile\nfd, p = tempfile.mkstemp()\n",
+    "import tempfile\ntempfile.TemporaryDirectory()\n"
+  ]
+}

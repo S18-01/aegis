@@ -1,0 +1,18 @@
+{
+  "id": "yaml-load",
+  "cwe": "CWE-502",
+  "title": "yaml.load without a safe Loader",
+  "reference": "CVE-2017-18342 (PyYAML) pattern",
+  "pre": "import yaml\n\ndef read_config(text):\n    return yaml.load(text)\n",
+  "post": "import yaml\n\ndef read_config(text):\n    return yaml.load(text, Loader=yaml.SafeLoader)\n",
+  "variants_pos": [
+    "import yaml as y\ncfg = y.load(open('c.yml'))\n",
+    "from yaml import load\ndef p(s):\n    return load(s)\n",
+    "import yaml\ndata = yaml.load(body, Loader=yaml.UnsafeLoader)\n"
+  ],
+  "variants_neg": [
+    "import yaml\ndata = yaml.load(body, Loader=yaml.SafeLoader)\n",
+    "import yaml\ndata = yaml.safe_load(body)\n",
+    "from yaml import load, CSafeLoader\nx = load(s, Loader=CSafeLoader)\n"
+  ]
+}

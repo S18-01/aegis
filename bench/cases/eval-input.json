@@ -1,0 +1,16 @@
+{
+  "id": "eval-input",
+  "cwe": "CWE-95",
+  "title": "eval on user-controlled text",
+  "reference": "Code injection class",
+  "pre": "def parse_value(s):\n    return eval(s)\n",
+  "post": "import ast\n\ndef parse_value(s):\n    return ast.literal_eval(s)\n",
+  "variants_pos": [
+    "result = eval(request.args['expr'])\n",
+    "def calc(x):\n    return eval(x)\n"
+  ],
+  "variants_neg": [
+    "import ast\nast.literal_eval(s)\n",
+    "value = eval('1 + 2')\n"
+  ]
+}

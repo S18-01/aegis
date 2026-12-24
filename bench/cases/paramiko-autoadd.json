@@ -1,0 +1,16 @@
+{
+  "id": "paramiko-autoadd",
+  "cwe": "CWE-295",
+  "title": "SSH host keys accepted without verification",
+  "reference": "Host key verification class",
+  "pre": "import paramiko\nc = paramiko.SSHClient()\nc.set_missing_host_key_policy(paramiko.AutoAddPolicy())\n",
+  "post": "import paramiko\nc = paramiko.SSHClient()\nc.load_system_host_keys()\nc.set_missing_host_key_policy(paramiko.RejectPolicy())\n",
+  "variants_pos": [
+    "from paramiko import AutoAddPolicy\ncli.set_missing_host_key_policy(AutoAddPolicy())\n",
+    "import paramiko as pm\ns.set_missing_host_key_policy(pm.AutoAddPolicy())\n"
+  ],
+  "variants_neg": [
+    "import paramiko\ns.set_missing_host_key_policy(paramiko.RejectPolicy())\n",
+    "import paramiko\nparamiko.SSHClient().load_system_host_keys()\n"
+  ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+corpus/
+corpus-freeze.txt
+bench/real/
+results/audit*.jsonl
+*.key
+/dev.pub
+/pack.json
+/pack.json.sig

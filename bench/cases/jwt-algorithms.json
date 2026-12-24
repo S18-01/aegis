@@ -1,0 +1,16 @@
+{
+  "id": "jwt-algorithms",
+  "cwe": "CWE-347",
+  "title": "JWT decoded without pinning algorithms",
+  "reference": "Signature verification class",
+  "pre": "import jwt\n\ndef user(token, key):\n    return jwt.decode(token, key)\n",
+  "post": "import jwt\n\ndef user(token, key):\n    return jwt.decode(token, key, algorithms=['HS256'])\n",
+  "variants_pos": [
+    "import jwt\nclaims = jwt.decode(t, k)\n",
+    "from jwt import decode\ndecode(tok, secret)\n"
+  ],
+  "variants_neg": [
+    "import jwt\njwt.decode(t, k, algorithms=['RS256'])\n",
+    "import jwt\njwt.encode(p, k, algorithm='HS256')\n"
+  ]
+}

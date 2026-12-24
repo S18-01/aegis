@@ -1,0 +1,16 @@
+{
+  "id": "sql-fstring",
+  "cwe": "CWE-89",
+  "title": "SQL built with string formatting",
+  "reference": "SQL injection class",
+  "pre": "def find(cur, name):\n    cur.execute(f\"SELECT * FROM users WHERE name = '{name}'\")\n    return cur.fetchall()\n",
+  "post": "def find(cur, name):\n    cur.execute('SELECT * FROM users WHERE name = ?', (name,))\n    return cur.fetchall()\n",
+  "variants_pos": [
+    "def get(db, uid):\n    db.execute('SELECT * FROM t WHERE id = ' + uid)\n",
+    "def q(c, x):\n    c.execute('DELETE FROM t WHERE k = %s' % x)\n"
+  ],
+  "variants_neg": [
+    "def get(db, uid):\n    db.execute('SELECT * FROM t WHERE id = ?', (uid,))\n",
+    "def init(c):\n    c.execute('CREATE TABLE t (id INTEGER)')\n"
+  ]
+}

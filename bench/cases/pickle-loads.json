@@ -1,0 +1,16 @@
+{
+  "id": "pickle-loads",
+  "cwe": "CWE-502",
+  "title": "pickle.loads on untrusted bytes",
+  "reference": "Deserialization class",
+  "pre": "import pickle\n\ndef from_cache(blob):\n    return pickle.loads(blob)\n",
+  "post": "import json\n\ndef from_cache(blob):\n    return json.loads(blob)\n",
+  "variants_pos": [
+    "import pickle as pk\nobj = pk.loads(request.data)\n",
+    "from pickle import loads\nstate = loads(msg)\n"
+  ],
+  "variants_neg": [
+    "import json\nobj = json.loads(request.data)\n",
+    "import pickle\npickle.dumps(obj)\n"
+  ]
+}
