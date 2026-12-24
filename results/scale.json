@@ -1,0 +1,92 @@
+{
+  "repos": 244,
+  "files": 11884,
+  "lines": 4959156,
+  "languages": {
+    "python": 8286,
+    "go": 3598
+  },
+  "rules": 62,
+  "raw_matches": 183,
+  "issues": 126,
+  "deduped": 57,
+  "closed_with_evidence": 11,
+  "open": 115,
+  "repos_with_issues": 36,
+  "top_rules": [
+    [
+      "AEG-md5-password-B3",
+      24
+    ],
+    [
+      "AEG-xml-xxe-B3",
+      14
+    ],
+    [
+      "AEG-go-text-template-html-B4",
+      13
+    ],
+    [
+      "AEG-requests-verify-B2",
+      11
+    ],
+    [
+      "AEG-os-system-B1",
+      10
+    ],
+    [
+      "AEG-requests-verify-B1",
+      10
+    ],
+    [
+      "AEG-yaml-load-B2",
+      10
+    ],
+    [
+      "AEG-sql-fstring-B2",
+      9
+    ]
+  ],
+  "top_repos": [
+    [
+      "src/cmd",
+      16
+    ],
+    [
+      "src/crypto",
+      12
+    ],
+    [
+      "dist-packages/tifffile",
+      10
+    ],
+    [
+      "dist-packages/material",
+      9
+    ],
+    [
+      "dist-packages/reportlab",
+      9
+    ],
+    [
+      "site-packages/conan",
+      8
+    ],
+    [
+      "dist-packages/pdfminer",
+      6
+    ],
+    [
+      "dist-packages/onnxruntime",
+      5
+    ]
+  ],
+  "workers": 2,
+  "cold_seconds": 81.2,
+  "files_per_second": 146.4,
+  "lines_per_second": 61100,
+  "warm_seconds": 0.9,
+  "warm_cached": 11884,
+  "incremental_changed_files": 118,
+  "incremental_seconds": 1.5
+}

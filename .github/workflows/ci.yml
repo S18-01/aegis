@@ -231,6 +231,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: service, path: results/origin-online.json }
 
+  scale-oss:
+    # The scale benchmark on large real repositories (shallow clones).
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Clone large repositories
+        run: |
+          mkdir -p /tmp/oss
+          grep -v '^#' bench/scale-repos.txt | while read -r u; do [ -n "$u" ] && git clone -q --depth 1 "$u" "/tmp/oss/$(basename $u)" || true; done
+          du -sh /tmp/oss/*
+      - name: Build the pack (no corpus needed for the benchmark)
+        run: python -m aegis release --corpus --go-corpus --java-corpus --out pack.json
+      - name: Scan at scale (cold, warm, incremental)
+        run: python -m aegis.scale --pack pack.json --roots /tmp/oss --out results/scale-oss.json
+      - uses: actions/upload-artifact@v4
+        with: { name: scale-oss, path: results/scale-oss.json }
+
   real-fixes:
     needs: [test, corpus]
     runs-on: ubuntu-latest

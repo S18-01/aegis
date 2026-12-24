@@ -1,0 +1,9 @@
+# Large open-source repositories for the scale benchmark (shallow clones in CI)
+https://github.com/kubernetes/kubernetes
+https://github.com/django/django
+https://github.com/spring-projects/spring-framework
+https://github.com/moby/moby
+https://github.com/apache/airflow
+https://github.com/hashicorp/terraform
+https://github.com/elastic/elasticsearch
+https://github.com/home-assistant/core

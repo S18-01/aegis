@@ -37,7 +37,7 @@ for row in base["cases"]:
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -88,6 +88,8 @@ data["attest"] = {s_: {"findings": v["statement"]["predicate"]["findings"], "sum
                        "sbom": v["statement"]["predicate"].get("sbom"), "verified": v.get("verified")}
                   for s_, v in store.att.items() if "statement" in v}
 data["check"] = j(R / "check-run.json")["output"]
+data["scale"] = j(R / "scale.json")
+data["scale_oss"] = j(R / "scale-oss.json") if (R / "scale-oss.json").exists() else None
 
 src = (ROOT / "site" / "index.src.html").read_text().replace("/*GLX*/", (ROOT / "site" / "glx.js").read_text())
 out = src.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))

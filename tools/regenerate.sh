@@ -32,4 +32,6 @@ python tools/remediation_demo.py > /dev/null
 python -m aegis.github sarif results/ingest.json --out results/aegis-triaged.sarif > /dev/null
 python -m aegis.github check results/ingest.json --out results/check-run.json > /dev/null
 python -m aegis.github review results/ingest.json --out results/pr-review.json > /dev/null
+echo "== scale benchmark"
+PYTHONPATH=. python3 -m aegis.scale --pack results/pack.json --roots "${SCALE_ROOTS:-/usr/local/lib/python3.13 /usr/local/go/src}" --out results/scale.json
 python tools/build_site.py

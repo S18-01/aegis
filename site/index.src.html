@@ -166,11 +166,46 @@ footer p{max-width:900px;margin-top:10px}
 @media(max-width:860px){.hero{padding:104px 0 64px;min-height:auto}.scroll{display:none}#hero3d{width:100%;right:0;opacity:.42}.console,.ask,.sdetail,.grid2{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.stats{gap:24px}.list{max-height:300px}.iss>button{grid-template-columns:1fr;gap:8px}.iss .meta{justify-content:flex-start}}
 @media(max-width:560px){.wrap{padding:0 20px}.locks,.tri,.stat4{grid-template-columns:1fr}.fleet{grid-template-columns:1fr 1fr}.svc{padding:14px}.svc .nm{font-size:14px}.funnel{grid-template-columns:1fr 1fr}.glabels{font-size:8px;padding:10px 8px 0}.stats strong{font-size:30px}section{padding:84px 0}.stbody{padding:16px}}
 @media(prefers-reduced-motion:reduce){.marq div,.kicker b{animation:none}}
+.arch{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:stretch}
+.archscroll{border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 50% 40%,rgba(155,123,255,.08),transparent 70%),linear-gradient(180deg,rgba(22,18,44,.6),rgba(11,9,23,.6));overflow-x:auto;padding:10px}
+#archsvg{display:block;width:100%;height:auto}@media(max-width:900px){#archsvg{min-width:880px}}
+#archsvg text{font-family:var(--m)}
+#archsvg .nd{cursor:pointer}
+#archsvg .nd rect{transition:stroke .2s,fill .2s}
+#archsvg .nd:hover rect,#archsvg .nd.on rect{stroke:var(--au);fill:rgba(255,200,87,.08)}
+#archsvg .flow{stroke-dasharray:4 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.archinfo{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(22,18,44,.78),rgba(11,9,23,.78));display:flex;flex-direction:column;gap:10px}
+.ai-n{font:600 12px var(--m);color:var(--au);letter-spacing:.1em;text-transform:uppercase}
+.ai-h{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.ai-t{color:var(--mut);font-size:14.5px}
+.ai-g{font:600 12.5px var(--m);color:var(--gr);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.ai-f{font:12px var(--m);color:#cfc6f2}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:30px}
+.tabs button{font:600 12px var(--m);padding:9px 14px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}
+.tabs button[aria-selected=true]{border-color:var(--vi);color:var(--txt);background:rgba(155,123,255,.12)}
+.tabp{margin-top:12px}
+.tabp>div{display:none}.tabp>div.on{display:block}
+.more-btn{margin-top:12px;font:600 12px var(--m);color:var(--vi);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.panel{position:relative}
+.panel::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(155,123,255,.55),rgba(255,200,87,.25) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+section{padding:96px 0}
+@media(max-width:1020px){.arch{grid-template-columns:1fr}}
+.scalegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.sg{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(22,18,44,.7),rgba(11,9,23,.7))}
+.sg b{display:block;font:700 40px/1 var(--d);letter-spacing:-.03em;background:linear-gradient(90deg,var(--txt),#cfc6f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sg b.g{background:linear-gradient(90deg,var(--au),#ffe2a8);-webkit-background-clip:text;background-clip:text}
+.sg span{display:block;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.sbar{display:grid;grid-template-columns:200px 1fr 40px;gap:10px;align-items:center;font:12.5px var(--m)}
+.sbar .t{height:8px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden}.sbar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--vi),var(--au))}
+.design{list-style:none;padding:6px 16px 14px}.design li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}.design li:last-child{border-bottom:0}.design b{color:var(--txt);font-weight:600}
+@media(max-width:1020px){.scalegrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sbar{grid-template-columns:120px 1fr 30px}.sg b{font-size:30px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#"><i></i>Aegis</a>
-<div class="links"><a href="#console">Fix → rule</a><a href="#triage">Triage</a><a href="#fleet">Fleet</a><a href="#ask">Ask</a><a href="#pipeline">Pipeline</a><a href="#proof">Proof</a><a class="gh" href="https://github.com/S18-01/aegis">GitHub ↗</a></div></div></nav>
+<div class="links"><a href="#system">System</a><a href="#scale">Scale</a><a href="#console">Fix → rule</a><a href="#triage">Triage</a><a href="#fleet">Fleet</a><a href="#ask">Ask</a><a href="#proof">Proof</a><a class="gh" href="https://github.com/S18-01/aegis">GitHub ↗</a></div></div></nav>
 
 <header class="hero">
 <canvas id="hero3d" aria-hidden="true"></canvas>
@@ -185,6 +220,27 @@ footer p{max-width:900px;margin-top:10px}
 </header>
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="system"><div class="wrap">
+<div class="eyebrow reveal">00 · The system</div>
+<h2 class="reveal">One loop from <em>"a fix landed"</em> to <em>"it can't ship anywhere."</em></h2>
+<p class="sub reveal">Hover any stage. Gold edges are deterministic, violet edges are model-assisted (proposals only), and every output carries evidence.</p>
+<div class="arch reveal"><div class="archscroll"><svg id="archsvg" viewBox="0 0 1180 560" role="img" aria-label="Aegis architecture: inputs, core stages, outputs"></svg></div>
+<div class="archinfo" id="archinfo"><div class="ai-n">Hover a stage</div><div class="ai-t">Each box is a module in the repo, with the guarantee it enforces.</div></div></div>
+</div></section>
+
+
+<section id="scale" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<div class="eyebrow reveal">01 · Built for thousands of repositories</div>
+<h2 class="reveal">Real code, at fleet scale. <em>Seconds per push.</em></h2>
+<p class="sub reveal">Measured on this machine (2 cores) over every real codebase on it: third-party Python packages, the Python standard library and the Go standard library, each top-level package counted as a repository. Results are keyed by file content and pack digest, so a push only re-scans what changed. Models run once per fix, never on the scan path.</p>
+<div class="scalegrid reveal" id="scalegrid"></div>
+<div class="grid2 reveal" style="margin-top:16px">
+  <div class="panel"><div class="box" style="border:0;background:none"><h5>Where the issues are <span>top repositories by issues</span></h5><div id="scalebars" style="padding:14px 16px;display:grid;gap:8px"></div></div></div>
+  <div class="panel"><div class="box" style="border:0;background:none"><h5>Deployment at org scale <span>docs/ARCHITECTURE.md</span></h5><ul class="design" id="design"></ul></div></div>
+</div>
+<p class="note reveal" id="scalenote"></p>
+</div></section>
 
 <section id="console"><div class="wrap">
 <div class="eyebrow reveal">01 · Patch-to-detector</div>
@@ -211,7 +267,7 @@ footer p{max-width:900px;margin-top:10px}
 <p class="sub reveal">SARIF from CodeQL, Semgrep and Grype, plus Aegis's own access-control analysis. Findings are merged across tools, then backed with evidence: call paths from real entry points, tainted arguments, route types, SBOM imports. Each one is routed to its CODEOWNER, with a verified fix attached where one exists.</p>
 <div class="funnel reveal" id="funnel"></div>
 <p class="note reveal" id="trnote"></p>
-<div class="queue reveal" id="queue"></div>
+<div class="queue reveal" id="queue"></div><button class="more-btn" id="qmore"></button>
 </div></section>
 
 <section id="fleet"><div class="wrap">
@@ -230,24 +286,17 @@ footer p{max-width:900px;margin-top:10px}
   <div class="panel ans"><div class="route" id="aroute"></div><div class="bubble" id="atext"></div><div class="box"><h5>Evidence <span id="aep"></span></h5><pre class="json" id="aev"></pre></div></div></div>
 </div></section>
 
-<section id="pipeline"><div class="wrap">
-<div class="eyebrow reveal">05 · How it works</div>
-<h2 class="reveal">Models propose. <em>Deterministic checks decide.</em></h2>
-<div class="locks reveal" id="locks"></div>
-</div></section>
-
 <section id="proof" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">06 · Proof · inputs, targets and models change</div>
 <h2 class="reveal">Reliable when the code, the language <em>or the model changes.</em></h2>
 <div class="stat4 reveal" id="proofstats"></div>
-<div class="tri reveal">
-  <div class="panel"><div class="box" style="border:0;background:none"><h5>Metamorphic stability <span id="mms"></span></h5><div class="tw"><table class="tbl" id="mmt"></table></div></div></div>
-  <div class="panel"><div class="box" style="border:0;background:none"><h5>Prompt-injection suite <span id="injs"></span></h5><div class="tw"><table class="tbl" id="injt"></table></div></div></div>
-  <div class="panel"><div class="box" style="border:0;background:none"><h5>Eval harness · baseline <span>models run in CI</span></h5><div class="tw"><table class="tbl" id="evt"></table></div></div></div>
-</div>
-<div class="grid2 reveal" style="margin-top:16px">
-  <div class="panel term"><div class="bar"><i></i><i></i><i></i><span>agent triage · scripted turns exercise the validator</span></div><pre id="agent"></pre></div>
-  <div class="panel term"><div class="bar"><i></i><i></i><i></i><span>fix-forward · verified by re-scan</span></div><pre id="fixes"></pre></div>
+<div class="tabs reveal" role="tablist" id="ptabs"><button role="tab" aria-selected="true" data-t="mm">Metamorphic</button><button role="tab" data-t="inj">Prompt injection</button><button role="tab" data-t="ev">Eval harness</button><button role="tab" data-t="ag">Agent validator</button><button role="tab" data-t="fx">Fix-forward</button></div>
+<div class="tabp reveal" id="ptab">
+  <div data-t="mm" class="on"><div class="panel"><div class="box" style="border:0;background:none"><h5>Meaning-preserving rewrites <span id="mms"></span></h5><div class="tw"><table class="tbl" id="mmt"></table></div></div></div></div>
+  <div data-t="inj"><div class="panel"><div class="box" style="border:0;background:none"><h5>Hostile text planted in fixes <span id="injs"></span></h5><div class="tw"><table class="tbl" id="injt"></table></div></div></div></div>
+  <div data-t="ev"><div class="panel"><div class="box" style="border:0;background:none"><h5>Baseline, held-out variants <span>model rows added by CI</span></h5><div class="tw"><table class="tbl" id="evt"></table></div></div></div></div>
+  <div data-t="ag"><div class="panel term"><div class="bar"><i></i><i></i><i></i><span>agent triage · scripted turns exercise the validator</span></div><pre id="agent"></pre></div></div>
+  <div data-t="fx"><div class="panel term"><div class="bar"><i></i><i></i><i></i><span>fix-forward · verified by re-scan</span></div><pre id="fixes"></pre></div></div>
 </div>
 <p class="note reveal" id="proofnote"></p>
 </div></section>
@@ -275,11 +324,29 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const IM=D.ingest.metrics,B=D.baseline;
 
-$("#kpis").innerHTML=[[pct(IM.human_triage_reduction),"of scanner findings need no human triage"],[IM.wrong_closures,"real vulnerabilities closed by mistake"],
- [D.explorer.filter(e=>e.rules.length).length+"/"+D.explorer.length,"fixes turned into proven rules"],[pct(D.metamorphic.stability),"stable under meaning-preserving rewrites"]]
+$("#kpis").innerHTML=[[(D.scale.lines/1e6).toFixed(1)+"M",`lines across ${D.scale.repos} real repos in ${Math.round(D.scale.cold_seconds)}s`],[D.scale.incremental_seconds+"s","re-scan per push (content-addressed)"],
+ [pct(IM.human_triage_reduction),"of scanner findings need no human"],[IM.wrong_closures,"real vulnerabilities closed by mistake"]]
  .map(([b,s])=>`<div><strong>${b}</strong><span>${s}</span></div>`).join("");
 const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-toto","DSSE","OpenVEX","CycloneDX","Kyverno","Rego","gRPC","Ollama","CODEOWNERS","Python · Go · Java","metamorphic testing","prompt-injection suite"];
 $("#marq").innerHTML=mq.concat(mq).map(x=>`<span>${x}</span>`).join("");
+
+/* scale */
+{const S2=D.scale,fmt=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n);
+$("#scalegrid").innerHTML=[[S2.repos,"real repositories scanned",""],[fmt(S2.lines),`lines of code · ${fmt(S2.files)} files · Python + Go`,""],
+ [S2.cold_seconds+"s",`cold scan on ${S2.workers} cores · ${fmt(S2.lines_per_second)} lines/s`,"g"],[S2.incremental_seconds+"s",`re-scan after ${S2.incremental_changed_files} files change (1%)`,"g"],
+ [S2.warm_seconds+"s","full re-scan, everything cached",""],[S2.rules,"signed rules, Python + Go + Java",""],
+ [S2.issues,`issues in ${S2.repos_with_issues} repos (${S2.deduped} duplicate matches merged)`,""],[0,"model calls on the scan path",""]]
+ .map(([b,s,c])=>`<div class="sg"><b class="${c}">${b}</b><span>${s}</span></div>`).join("");
+const mx=Math.max(...S2.top_repos.map(r=>r[1]));
+$("#scalebars").innerHTML=S2.top_repos.map(([r,n])=>`<div class="sbar"><span>${esc(r.split("/").pop())}</span><span class="t"><i style="width:${n/mx*100}%"></i></span><span style="text-align:right">${n}</span></div>`).join("");
+$("#design").innerHTML=[["Content-addressed results","key = sha256(file) + pack digest; vendored copies and branches share entries"],
+ ["Change planner","a push re-scans only changed files; a new pack invalidates only that pack's results"],
+ ["Stateless sharded workers","embarrassingly parallel per file, autoscaled on Kubernetes, linear in cores"],
+ ["Rule factory off the hot path","LLMs run once per fix to propose rules; every scan is deterministic"],
+ ["Attestations as OCI referrers","per-artifact in-toto signal stored next to the image, checked by Kyverno at deploy"],
+ ["One API for every team","REST + gRPC answers: builds, dependencies, owners, admission"]].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("");
+$("#scalenote").innerHTML=D.scale_oss?`Large open-source repositories (CI, 4 cores): ${D.scale_oss.repos} repos, ${fmt(D.scale_oss.lines)} lines in ${D.scale_oss.cold_seconds}s.`:
+ `CI runs the same benchmark on large open-source repositories (Kubernetes, Django, Spring Framework, Moby, Airflow, Terraform, Elasticsearch, Home Assistant) on a 4-core runner; those numbers appear here after the first run.`;}
 
 /* console */
 let LANG="all",CUR=null;
@@ -327,6 +394,7 @@ $("#queue").innerHTML=D.ingest.issues.map((i,k)=>{const[t,l]=VT[i.verdict];
  ${chainHTML(i.path,i.kind==="code"?i.file.split("/").pop()+":"+i.line:i.package)}
  <div class="chain"><span class="nd">owner</span>${i.owners.map(o=>`<span class="nd vio">${esc(o)}</span>`).join("")}${i.label?`<span class="nd">ground truth: ${esc(i.label.replace("_"," "))} · ${esc(i.label_why)}</span>`:""}</div>
  ${i.fix?diffHTML(i.fix.diff):""}</div></div>`}).join("");
+{let all=false;const Q=[...document.querySelectorAll("#queue .iss")],upd=()=>{Q.forEach((q,i)=>q.style.display=all||i<7?"":"none");$("#qmore").textContent=all?"Show fewer":`Show all ${Q.length} issues (${Q.length-7} more: closed with evidence)`};$("#qmore").onclick=()=>{all=!all;upd()};upd()}
 document.querySelectorAll(".iss>button").forEach(b=>b.onclick=()=>{const p=b.parentElement;p.classList.toggle("open");b.setAttribute("aria-expanded",p.classList.contains("open"))});
 
 /* fleet */
@@ -366,17 +434,6 @@ function showAsk(k){const a=D.ask[k];document.querySelectorAll("#qs button").for
  $("#aep").textContent=a.routed_to.service?`GET /v1/services/${a.routed_to.service}${ep}`:"GET "+ep;$("#aev").textContent=JSON.stringify(a.evidence,null,2).slice(0,4000)}
 document.querySelectorAll("#qs button").forEach(b=>b.onclick=()=>showAsk(+b.dataset.k));showAsk(0);
 
-/* locks */
-const LK=[["01","Synthesize","Diff the fix at call level: removed calls, added keywords, typed receivers, a hardening call the fix added.",["Python ast","go/ast","javac trees"],"rgba(255,200,87,.16)"],
- ["02","Propose","An LLM generalizes to API families and every unsafe value. Untrusted, additive only, nonce-fenced, strict JSON.",["Ollama","OpenAI-compatible","repair loop"],"rgba(155,123,255,.22)"],
- ["03","Gate","Hits pre-fix, clean post-fix, quiet on thousands of real files. Held-out variants score afterwards, never during.",["noise budget","no test tuning"],"rgba(61,255,168,.14)"],
- ["04","Sign + compile","Rule packs with provenance, signed keyless with Sigstore. Every rule also compiles to CodeQL, and CI compares the two engines.",["cosign","CodeQL","diff check"],"rgba(94,231,255,.16)"],
- ["05","Triage","SARIF from any tool, merged across tools, backed by evidence. An agent may investigate; its verdict must cite tools and agree with the call graph.",["CodeQL","Semgrep","Grype","agent"],"rgba(255,77,109,.14)"],
- ["06","Reach","Call graphs from real entry points in all three languages: routes, handlers, main, @PostMapping. Reflection means 'unknown', never 'safe'.",["Flask","net/http","Spring"],"rgba(155,123,255,.18)"],
- ["07","Fix forward","Replay the original fix everywhere. A patch is kept only if it parses, the rule stops matching, and nothing new fires.",["suggestion blocks","PRs"],"rgba(61,255,168,.14)"],
- ["08","Attest + admit","SBOM, findings and verdicts go into in-toto, signed keyless. Kyverno and Rego admit only clean, fresh, verified signals, or an owned exception.",["in-toto","Kyverno","Rego"],"rgba(255,200,87,.16)"]];
-$("#locks").innerHTML=LK.map(([n,h,p,c,col])=>`<div class="panel lock" style="--c:${col}"><div class="n">${n}</div><h3>${h}</h3><p>${p}</p><div class="chips">${c.map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>`).join("");
-
 /* proof */
 $("#proofstats").innerHTML=[[pct(B.variant_recall),"held-out vulnerable variants caught, no model"],[D.authz.tp+"/"+(D.authz.tp+D.authz.fn),`IDOR / missing-auth caught, ${D.authz.fp} false positives (${D.authz.cases} cases)`],
  [B.injection_impact+"/"+B.injection_cases,"injection attacks that changed a shipped rule"],[D.ledger.time_to_fix_days_median!=null?D.ledger.time_to_fix_days_median+"d":"–","median time-to-fix with fix-forward (simulated run)"]]
@@ -393,6 +450,59 @@ $("#agent").innerHTML=D.triage_demo.map(r=>`<span class="y">finding</span> ${esc
  (r.rejected_because?`\n  <span class="r">REJECTED → needs review: ${esc(r.rejected_because)}</span>`:`\n  <span class="g">ACCEPTED: the sanitizer is real code in a cited function</span>`)).join("\n\n");
 $("#fixes").innerHTML=D.autofix.patches.filter(p=>p.diff).slice(0,4).map(p=>`<span class="y">${esc(p.file)}:${p.line}</span> <span class="c">${p.label}</span>\n`+p.diff.split("\n").filter(l=>l&&!/^(---|\+\+\+|@@)/.test(l)&&l[0]!==" ").map(l=>`<span class="${l[0]==="-"?"r":"g"}">${esc(l)}</span>`).join("\n")).join("\n\n");
 $("#proofnote").innerHTML=`CodeQL: <b>${D.codeql.python.length+D.codeql.go.length+D.codeql.java.length} queries</b> generated from proven rules (${D.codeql.python.length} Python, ${D.codeql.go.length} Go, ${D.codeql.java.length} Java); CI compiles them, runs CodeQL and lists every disagreement with Aegis. The harness found two real robustness gaps (literals hoisted into variables: 90.9%; literals behind helper functions: 71.0%). Both are fixed, and CI now enforces them. Models (qwen2.5-coder 1.5b/3b, llama3.2 3b) run in CI against this baseline; a model that lowers recall, adds false positives, or lets an injection change a rule fails the build.`;
+
+document.querySelectorAll("#ptabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#ptabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("#ptab>div").forEach(d=>d.classList.toggle("on",d.dataset.t===b.dataset.t))});
+/* architecture diagram */
+{
+const NS="http://www.w3.org/2000/svg",svg=$("#archsvg");
+const W=184,Hh=62,CX={16:16,262:252,508:488,754:724,1000:974};
+const N={
+ fix:{x:16,y:40,t:"Security fixes",s:"GHSA commits · curated",col:"in",n:"input",h:"Security fixes",f:"tools/fetch_real_fixes.py · bench/cases",d:"Every fix shows what vulnerable and safe code look like. Real fix commits are mined from the GitHub Advisory Database in CI; 32 curated fixes in 3 languages ship with held-out variants.",g:`${D.explorer.length} fixes · Python, Go, Java`},
+ sar:{x:16,y:248,t:"Scanner output",s:"CodeQL · Semgrep · Grype",col:"in",n:"input",h:"Scanner SARIF",f:"aegis/ingest.py",d:"SARIF from any tool, including GHAS code scanning. Aegis doesn't replace the scanners teams already run; it triages them.",g:`${IM.raw_findings} findings from ${IM.tools.length} tools`},
+ src:{x:16,y:456,t:"Source + manifests",s:"py · go · java · SBOM",col:"in",n:"input",h:"Source and manifests",f:"aegis/sbom.py · frontends/",d:"Service code plus requirements.txt, go.mod and pom.xml. Aegis generates CycloneDX with import evidence: which dependencies are actually used.",g:`${D.services.length} services · SBOM bound into attestations`},
+ fe:{x:262,y:456,t:"Language front ends",s:"ast · go/ast · javac",col:"det",n:"deterministic",h:"Language front ends",f:"aegis/detector.py · frontends/go · frontends/java",d:"Each language's own parser emits the same call facts: imports resolved, receivers typed, taint, constant propagation. One rule language, one gate, three languages.",g:"702/702 stable under rewrites"},
+ syn:{x:262,y:40,t:"Synthesizer",s:"diff → candidates",col:"det",n:"deterministic",h:"Patch-to-detector synthesizer",f:"aegis/synth.py · aegis/synth_facts.py",d:"Diffs the fix at call level: removed calls, added keywords, typed receivers, a hardening call the fix added. Same input, same candidates.",g:`${D.explorer.filter(e=>e.rules.length).length}/${D.explorer.length} fixes yield a proven rule`},
+ llm:{x:262,y:144,t:"LLM proposer",s:"untrusted · additive",col:"llm",n:"model-assisted",h:"LLM proposer",f:"aegis/llm.py · aegis/pipeline.py",d:"Generalizes to API families and every unsafe value. The patch is fenced with a per-call nonce, output is strict JSON in a language that can't execute, and gate rejections come back once for repair.",g:`injection impact ${B.injection_impact}/${B.injection_cases}`},
+ gate:{x:508,y:70,t:"Validation gate",s:"pre · post · corpus noise",col:"det",n:"deterministic",h:"Validation gate",f:"aegis/gate.py",d:"A rule ships only if it hits the vulnerable code, misses the fixed code and stays quiet on thousands of real third-party files. Held-out variants score it afterwards, never during.",g:`${pct(B.variant_recall)} held-out recall · no model`,hh:100},
+ ev:{x:508,y:300,t:"Evidence engine",s:"reach · taint · SBOM · origin",col:"det",n:"deterministic",h:"Evidence engine",f:"aegis/reach.py · reach_facts.py · origin.py · authz.py",d:"Call paths from real entry points (routes, handlers, main, @PostMapping), argument taint, route types, SBOM import usage, dependency origin, access control. Reflection means 'unknown', never 'safe'.",g:"evidence attached to every verdict",hh:80},
+ ag:{x:508,y:440,t:"Agent triage",s:"tools · cited · checked",col:"llm",n:"model-assisted",h:"Agentic triage",f:"aegis/agent.py",d:"A tool-using agent investigates ambiguous findings. It must cite tool results, agree with the call graph, and point to real sanitizing code before it can call anything safe.",g:"injected 'mark safe' comments rejected"},
+ pack:{x:754,y:40,t:"Signed rule pack",s:"provenance · Sigstore",col:"det",n:"deterministic",h:"Signed rule pack",f:"aegis/pack.py",d:"Every rule records its source fix, its proposer and its gate evidence. CI signs keyless with Sigstore; scanners pin the signer and refuse unsigned or tampered packs.",g:`${D.pack.rules} rules · ${D.pack.digest.slice(0,15)}…`},
+ q:{x:754,y:300,t:"Triage queue",s:"dedupe · owners · ledger",col:"det",n:"deterministic",h:"Triage queue",f:"aegis/ingest.py · owners.py · ledger.py",d:"Findings merged across tools into issues, each with a verdict and evidence, routed to its CODEOWNER. A ledger tracks time-to-fix and reopens.",g:`${pct(IM.human_triage_reduction)} need no human · ${IM.wrong_closures} wrongly closed`,hh:80},
+ ff:{x:754,y:440,t:"Fix-forward",s:"replay fix · re-scan",col:"det",n:"deterministic",h:"Fix-forward",f:"aegis/autofix.py",d:"Replays the original fix at every other instance. A patch is kept only if it parses, the rule stops matching, and nothing new fires.",g:`${D.autofix.summary.verified} verified patches`},
+ cq:{x:1000,y:20,t:"CodeQL queries",s:"diffed vs Aegis in CI",col:"out",n:"output",h:"CodeQL queries",f:"aegis/codeql.py",d:"Every proven rule compiles to a .ql query for code scanning. CI runs CodeQL on the same files and lists every disagreement between the two engines.",g:`${D.codeql.python.length+D.codeql.go.length+D.codeql.java.length} queries`},
+ gh:{x:1000,y:150,t:"GitHub",s:"PR · checks · GHAS",col:"out",n:"output",h:"Developer workflow",f:"aegis/github.py",d:"PR reviews with suggestion blocks taken from verified patches, check runs, and triaged SARIF uploaded to code scanning with justified suppressions.",g:"closed findings carry their evidence"},
+ at:{x:1000,y:290,t:"Attestation → admit",s:"in-toto · Kyverno · Rego",col:"out",n:"output",h:"Assurance signal → admission",f:"aegis/attest.py · policy/",d:"An in-toto attestation per service (SBOM, pack, findings, paths, verdicts, origin), signed keyless. Admission requires a fresh, verified, clean signal or an owned, expiring exception.",g:`${D.admission.decisions.filter(d=>!d.allow).length}/${D.admission.decisions.length} services blocked`,hh:80},
+ ask:{x:1000,y:440,t:"Ask API",s:"REST · gRPC",col:"out",n:"output",h:"Ask any service",f:"aegis/service.py · proto/aegis.proto",d:"What went into a build, where a dependency came from, who owns the fix, can it deploy. Answers are rendered from evidence; a model may only route the question.",g:"answers by construction"}};
+const E=[["fix","syn","d"],["fix","llm","m"],["src","fe","d"],["fe","syn","d"],["fe","ev","d"],["syn","gate","d"],["llm","gate","m"],["gate","pack","d"],["pack","cq","d"],["pack","ev","d"],["sar","ev","d"],["ev","q","d"],["ev","ag","m"],["ag","q","m"],["q","ff","d"],["q","gh","d"],["ff","gh","d"],["q","at","d"],["at","ask","d"],["q","ask","d"]];
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+for(const n of Object.values(N))n.x=CX[n.x];
+const hh=k=>N[k].hh||Hh;
+const defs=mk("defs",{});const gr=mk("linearGradient",{id:"gg",x1:0,x2:1},defs);mk("stop",{offset:0,"stop-color":"#ffc857","stop-opacity":.2},gr);mk("stop",{offset:1,"stop-color":"#ffc857","stop-opacity":.85},gr);
+const gv=mk("linearGradient",{id:"gv",x1:0,x2:1},defs);mk("stop",{offset:0,"stop-color":"#9b7bff","stop-opacity":.2},gv);mk("stop",{offset:1,"stop-color":"#9b7bff","stop-opacity":.9},gv);
+// column labels
+[["INPUTS",16],["UNDERSTAND",252],["DECIDE",488],["ACT",724],["SHIP",974]].forEach(([t,x])=>{const e=mk("text",{x:x+2,y:12,fill:"#6e6790","font-size":10.5,"letter-spacing":2});e.textContent=t});
+const paths={};
+E.forEach(([a,b,k],i)=>{const A=N[a],Bn=N[b];let x1=A.x+W,y1=A.y+hh(a)/2,x2=Bn.x,y2=Bn.y+hh(b)/2;
+  if(A.x===Bn.x){x1=A.x+W/2;x2=Bn.x+W/2;y1=A.y+(Bn.y>A.y?hh(a):0);y2=Bn.y+(Bn.y>A.y?0:hh(b));}
+  const d=A.x===Bn.x?`M${x1},${y1} L${x2},${y2}`:`M${x1},${y1} C${x1+60},${y1} ${x2-60},${y2} ${x2},${y2}`;
+  const col=k==="m"?"#9b7bff":"#ffc857";
+  mk("path",{d,stroke:col,"stroke-opacity":.22,"stroke-width":1.6,fill:"none"});
+  const fp=mk("path",{d,stroke:`url(#${k==="m"?"gv":"gg"})`,"stroke-width":1.6,fill:"none",class:"flow","data-a":a,"data-b":b});paths[i]=fp;
+  const c=mk("circle",{r:3.2,fill:col});const am=mk("animateMotion",{dur:(2.4+((i*37)%10)/10)+"s",repeatCount:"indefinite",path:d,begin:(i*.23%2)+"s"},c)});
+Object.entries(N).forEach(([k,n])=>{const g=mk("g",{class:"nd","data-k":k,tabindex:0});
+  const stroke=n.col==="llm"?"rgba(155,123,255,.7)":n.col==="out"?"rgba(94,231,255,.5)":n.col==="in"?"rgba(170,150,255,.3)":"rgba(255,200,87,.5)";
+  mk("rect",{x:n.x,y:n.y,width:W,height:hh(k),rx:12,fill:"rgba(11,9,23,.92)",stroke,"stroke-width":1.4},g);
+  const dot=n.col==="llm"?"#9b7bff":n.col==="out"?"#5ee7ff":n.col==="in"?"#9a93b8":"#ffc857";
+  mk("circle",{cx:n.x+16,cy:n.y+20,r:4,fill:dot},g);
+  const t=mk("text",{x:n.x+28,y:n.y+24,fill:"#efeaff","font-size":13.5,"font-weight":600},g);t.textContent=n.t;
+  const s2=mk("text",{x:n.x+16,y:n.y+44,fill:"#9a93b8","font-size":11},g);s2.textContent=n.s;
+  if(n.hh){const s3=mk("text",{x:n.x+16,y:n.y+hh(k)-14,fill:"#3dffa8","font-size":10.5},g);s3.textContent=n.g.length>30?n.g.slice(0,30)+"…":n.g}
+  const show=()=>{document.querySelectorAll("#archsvg .nd").forEach(x=>x.classList.toggle("on",x===g));
+    Object.values(paths).forEach(p=>p.setAttribute("stroke-opacity",(p.dataset.a===k||p.dataset.b===k)?1:.25));
+    $("#archinfo").innerHTML=`<div class="ai-n">${n.n}</div><div class="ai-h">${esc(n.h)}</div><div class="ai-f">${esc(n.f)}</div><div class="ai-t">${esc(n.d)}</div><div class="ai-g">${esc(n.g)}</div>`};
+  g.addEventListener("mouseenter",show);g.addEventListener("focus",show);g.addEventListener("click",show)});
+const first=document.querySelector('#archsvg .nd[data-k="gate"]');first&&first.dispatchEvent(new Event("mouseenter"));
+}
 
 /* run */
 $("#cmds").innerHTML=`<span class="c"># fix → proven rules, in three languages</span>

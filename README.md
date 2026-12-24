@@ -42,6 +42,22 @@ Live results: `site/index.html`. Every number on it is built from `results/` by 
 | Keep unsafe code out, and fix what's already in | **Fix-forward.** The edit from the original fix (the added keyword, the removed field, the changed constant, the added hardening call) is applied at every other finding. A patch is accepted only if the file still parses, the rule stops matching, and no rule matches more often than before. |
 | Artifact signing and verification, attestation, policy-based admission | **Signing:** rule packs are signed keyless with Sigstore, and scanners pin the signer. **Attestation:** each service gets an in-toto assurance attestation (findings + reachability + triage), signed keyless in CI. **Admission:** Kyverno `verifyImages` and Rego admit only a fresh, verified, clean attestation, or one covered by an owned, expiring exception. |
 
+## At scale
+
+Measured on a 2-core machine over every real codebase on it: third-party Python packages, the Python standard library and the Go standard library, with each top-level package counted as one repository (`python -m aegis.scale`, `results/scale.json`):
+
+| | |
+|---|---|
+| Repositories | **244** |
+| Code | **4.96M lines**, 11,884 files (Python + Go) |
+| Cold scan, all 62 rules | **81.2 s** (61,100 lines/s, 146.4 files/s) |
+| Re-scan after 1% of files change | **1.5 s** (118 files) |
+| Full re-scan, nothing changed | **0.9 s** (content-addressed cache) |
+| Issues | 126 in 36 repos after merging 57 duplicate matches; 11 closed with evidence |
+| Model calls on the scan path | **0** (models run once per fix, in the rule factory) |
+
+Results are keyed by `sha256(file) + pack digest`, so a push re-scans only what changed and a new pack only invalidates its own results. Workers are stateless and parallel per file. CI's `scale-oss` job runs the same benchmark on Kubernetes, Django, Spring Framework, Moby, Airflow, Terraform, Elasticsearch and Home Assistant. The org-scale deployment design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## What it adds on top of a scanner
 
 | Need from the team's listing | Aegis |
