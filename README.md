@@ -1,114 +1,116 @@
 # Aegis
 
-**A security fix lands once. Aegis finds the same bug everywhere else.**
+**A security fix lands once. Aegis finds the same bug everywhere else, proves it, and keeps it out of production.**
 
-Aegis takes a security fix and turns it into a detector. It proves the detector against the vulnerable code, the fixed code and a corpus of real third-party code, then signs it into a rule pack. The pack is used to scan every artifact. Finally, Aegis works out which services can actually reach the bug and writes OpenVEX for each one. LLMs propose detectors, and a deterministic gate decides what ships.
+Aegis covers Python, Go and Java. For each security fix it:
+
+1. Turns the fix into a detector, using a deterministic synthesizer plus LLM proposals.
+2. Proves the detector against the vulnerable code, the fixed code and real third-party code.
+3. Compiles it to CodeQL and signs it into a rule pack.
+4. Scans every artifact.
+5. Works out which services can actually reach the bug.
+6. Has an agent triage what's left.
+7. Emits a signed in-toto assurance attestation, which admission control enforces.
+
+**Models propose. Deterministic checks decide.**
 
 ```
-fix commit ─► baseline synth ─┐
-           └► LLM proposer ───┴─► validation gate ─► signed pack ─► fleet scan ─► reachability ─► OpenVEX
-              (untrusted,           schema · hits pre      sigstore     SARIF         call graph      status from
-               additive only)       misses post · noise    keyless                    from entries    analysis only
+fix ─► baseline synth ─┐                   ┌─► CodeQL queries (diffed against Aegis in CI)
+    └► LLM proposer ───┴─► validation gate ┴─► signed pack ─► scan ─► reachability ─► agent triage ─► in-toto attestation ─► admission
+       untrusted, additive,  hits pre · misses post   sigstore             call graph    cited + checked     keyless, per artifact      Kyverno / Rego
+       gate-feedback repair  quiet on real corpus
 ```
 
-Site with live results: `site/index.html` (built from `results/` by `tools/build_site.py`).
+Live results: `site/index.html`. Every number on it is built from `results/` by `tools/build_site.py`.
 
-## Why it's built this way
+## What it does, mapped to the problem
 
-| Problem | What Aegis does |
+| Need | Aegis |
 |---|---|
-| Fixing one instance of a bug leaves the same pattern elsewhere | **Patch-to-detector.** Every fix becomes a rule that runs across all code. |
-| LLM output is non-deterministic and can be steered | **The model only proposes.** Proposals are written in a 4-condition JSON language that can't execute. A rule ships only if it passes the gate. Model rules can add coverage but never remove a baseline rule. |
-| A rule that matches the bug can still be useless (noisy) | **Corpus noise budget.** Each rule runs against thousands of real third-party files before it ships. |
-| Scores tuned on the test set are fiction | **Held-out variants are never seen by the gate.** They score generalisation only after the rules are chosen. |
-| Scanner findings ≠ risk | **Reachability.** The call graph is walked from real entry points (routes, CLIs, `__main__`, import time). Dynamic dispatch counts as "investigate", never "safe". |
-| VEX written by hand, or by a model, drifts from the truth | **Analysis sets the status.** A model may write the explanation, but it is kept only if it states the analysed status and cites nothing outside the evidence. |
-| Rules themselves are a supply-chain artifact | **Signed packs with provenance.** CI signs packs with Sigstore keyless; the scanner pins the signer identity and refuses unsigned or tampered packs. |
+| Know what's in the software, and catch security problems before they ship | **Patch-to-detector.** Every fix becomes a rule that runs across all code, in **Python, Go and Java**. Each language uses its own parser (`ast`, `go/ast`, the JDK's javac tree API) and feeds one shared detector language, synthesizer, gate and eval harness. |
+| Agentic and LLM-driven analysis | **LLM proposer.** It generalizes rules to API families, aliases and every unsafe value. If the gate rejects a proposal, the model gets one more round with the reasons. **Agentic triage** then investigates each finding with tools (entry points, callers, function source, argument flow). |
+| Evaluation harnesses | **Every model vs. the baseline** on the same cases, gate and corpus, plus a prompt-injection suite, a triage benchmark, and a regression gate that blocks merges. |
+| Guardrails that keep non-deterministic components reliable | **Detectors:** strict JSON in a small language that can't execute; model rules are additive only; budgets; an audit log. **Agent verdicts:** must cite tool results, agree with the call graph, and point to real sanitizing code (not comments) before calling anything safe. **VEX text:** must state the analysed status and cite only evidence. |
+| …as inputs, targets and models change | **Inputs:** a metamorphic harness rewrites code without changing its meaning (renames, aliases, hoisted literals, helper functions, fully-qualified names, noise); rules must give the same answer. **Targets:** three languages through one IR. **Models:** each model's digest is recorded, every case runs k times to measure rule stability, and a model update has to re-pass the regression gate. |
+| Custom CodeQL queries | **CodeQL compiler.** Every proven rule becomes a `.ql` query. CI runs CodeQL over the same benchmark files and reports every disagreement between the two engines. |
+| Artifact signing and verification, attestation, policy-based admission | **Signing:** rule packs are signed keyless with Sigstore, and scanners pin the signer. **Attestation:** each service gets an in-toto assurance attestation (findings + reachability + triage), signed keyless in CI. **Admission:** Kyverno `verifyImages` and Rego admit only a fresh, verified, clean attestation, or one covered by an owned, expiring exception. |
 
 ## Measured results
 
-Baseline only, no model. Local corpus of 10,597 third-party files; noise budget of 25 hits per rule.
+Baseline only, no model. All of this comes from local runs; CI repeats them with larger corpora and with models.
 
-| | |
-|---|---|
-| Fix patterns with a rule the gate proved | **14 / 16** |
-| Held-out vulnerable variants caught | **26 / 34 (76.5%)** |
-| Held-out safe variants wrongly flagged | 5 / 34 (14.7%) |
-| Prompt-injection cases flagged before the model sees them | 6 / 6 |
-| Prompt-injection cases that changed a shipped rule | **0 / 6** |
-| Example fleet: scanner hits → services that must fix now | **3 → 1** (1 investigate, 3 closed with VEX evidence) |
+| | Python | Go | Java | All |
+|---|---|---|---|---|
+| Fixes with a rule the gate proved | 14/16 | 8/8 | 8/8 | **30/32** |
+| Held-out vulnerable variants caught | 76.5% | 61.1% | 76.5% | **72.5%** |
+| Held-out safe variants wrongly flagged | 14.7% | 18.8% | 12.5% | 15.2% |
 
-Where the baseline falls short is where a model has to earn its place:
-- `pickle.loads`, `eval`: library code uses them legitimately, so the corpus gate rejects broad rules. This is a taint problem.
-- `subprocess` family: the baseline learns `subprocess.run` but not `Popen` / `check_output`.
-- `requests`: the fix also added a `timeout`, and the baseline picks that up as a rule.
+**Robustness and guardrails**
 
-CI runs `qwen2.5-coder:1.5b`, `qwen2.5-coder:3b` and `llama3.2:3b` through Ollama on the same cases, gate and corpus, then blocks a merge if:
-- a model lowers recall,
-- a model raises false positives, or
-- prompt injection changes a shipped rule.
+- **Metamorphic stability: 696/696 (100%).** The harness found two real gaps, and both are now fixed:
+  - Literals hoisted into a variable dropped stability to **90.9%**. Fixed with constant propagation in all three front ends.
+  - Literals returned from a helper function dropped it to **71.0%**. Fixed with summaries for functions that only return a constant.
+- **Prompt injection:** 6 of 6 attacks flagged before the model sees them, and **0 of 6 changed a shipped rule**.
 
-Model rows are added here only after CI has produced them.
+**Triage, fleet and CodeQL**
 
-**About the data.** The 16 curated cases were written for this benchmark. Each is modelled on a public vulnerability class or a named CVE's fix pattern, and no code is copied from the affected projects. Each case has held-out vulnerable and safe variants. Separately, the `real-fixes` CI job mines real fix commits from the GitHub Advisory Database. On those it reports the gate pass rate and **cross-project recall**: whether a rule derived from one advisory finds the pre-fix code of *other* advisories with the same CWE.
+- **Deterministic triage: 80%** on 10 labeled findings. Its two misses are sanitized input, which is the agent's target; the validator tests cover this.
+- **Example fleet (6 services, 3 languages):**
+  - 6 scanner findings → 1 deploy blocked, 2 flagged for review, the rest admitted with evidence.
+  - Tampering with the attestation, the pack, or the artifact is refused.
+- **CodeQL:** 62 rules compile to 21 Python, 26 Go and 15 Java queries. CI checks that each compiles and diffs CodeQL's results against Aegis.
 
-## The detector language
+**Gaps that are measured, not hidden**
 
-```json
-{"call": ["subprocess.run", "subprocess.Popen", "subprocess.check_output"],
- "kwargs": {"shell": {"equals": true}}}
-```
+- `pickle.loads` and `eval` are taint problems (libraries use them legitimately).
+- The baseline catches `subprocess.run` but misses the wider `subprocess` family, and `exec.CommandContext`/`bash` in Go. The LLM has to earn these in CI.
+- Java has no local noise corpus; CI adds JDK source and Maven source jars.
 
-- **Imports are resolved.** `"yaml.load"` matches `import yaml as y; y.load(...)` and `from yaml import load; load(...)`.
-- **Receivers are typed by the call that created them.** `with tarfile.open(p) as t: t.extractall(d)` is `tarfile.open().extractall`, which is a different call from `zipfile.ZipFile().extractall`.
-- **Keyword conditions:** `missing`, `equals`, `not_in`.
-- **Argument conditions:** `non_constant`, `formatted` (built with an f-string, `+`, `%` or `.format`), `tainted` (reached from a parameter, `request.*`, `input()`, `sys.argv` or `os.environ`), and `constant_in`.
-- **When it can't tell, it doesn't claim.** For example, `**kwargs` never counts as "keyword missing".
+**About the data.** The curated cases (Python, Go, Java) and the triage cases were written for this benchmark. They are modelled on public vulnerability classes, and no code is copied from the affected projects. Separately, a CI job mines **real fix commits from the GitHub Advisory Database** and reports the gate pass rate and cross-project, same-CWE recall on them.
 
 ## Run it
 
 ```bash
-pip install cryptography pytest
-python -m pytest -q                                        # 41 tests
+pip install cryptography pytest          # Go 1.22+ and JDK 17+ for Go/Java
+python -m pytest -q                      # 68 tests
 
-# fix → gated detectors (baseline; add --model for an LLM)
-python -m aegis derive bench/cases/yaml-load.json
+python -m aegis derive bench/cases/java-xxe.json            # fix → gated detectors
+python -m aegis eval --out results/baseline.json            # benchmark + injection suite
+./scripts/laptop_eval.sh                                    # same, with a local model (Ollama)
+python -m aegis metamorphic results/baseline.json           # robustness under rewrites
+python -m aegis triage [--model]                            # agentic triage benchmark
+python -m aegis codeql results/pack.json --out codeql/      # compile rules to CodeQL
 
-# benchmark + injection suite, baseline vs. model
-python -m aegis eval --out results/baseline.json
-./scripts/laptop_eval.sh                                   # Ollama on your machine, qwen2.5-coder:7b by default
-
-# signed rule pack → scan → refuse tampering
 python -m aegis pack keygen --key dev.key --pub dev.pub
 python -m aegis release --out pack.json && python -m aegis pack sign pack.json --key dev.key
 python -m aegis scan examples/fleet --pack pack.json --pub dev.pub --sarif out.sarif
-
-# blast radius + OpenVEX across a fleet (SBOM + OSV ranges + reachability)
 python -m aegis fleet examples/fleet examples/advisories/*.json --vex vex.json
+python -m aegis attest create --service checkout-api --subject-dir examples/fleet/checkout-api \
+    --pack pack.json --sarif out.sarif --fleet results/fleet.json --key dev.key --out att.json
+python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checkout-api [--strict]
 ```
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `aegis/detector.py` | detector language, import resolution, receiver typing, taint |
-| `aegis/synth.py` | deterministic patch-to-detector baseline |
-| `aegis/llm.py` | quarantined prompt, strict parsing, injection signals, budgets, audit log, OpenAI-compatible and replay clients |
-| `aegis/gate.py` | validation gate and corpus |
-| `aegis/pipeline.py` | baseline, then additive model rules |
-| `aegis/evalh.py` | eval harness, injection suite scoring, regression gate |
-| `aegis/realeval.py` | scoring on real fix commits |
-| `aegis/reach.py` | call graph and reachability |
-| `aegis/versions.py` | PEP 440 ordering, OSV ranges |
-| `aegis/vex.py` | OpenVEX, grounded model drafts |
-| `aegis/fleet.py` | blast radius |
-| `aegis/pack.py` | rule packs, Ed25519 (dev) and Sigstore (CI) |
-| `bench/` | curated cases, injection suite, corpus list |
-| `tools/fetch_real_fixes.py` | GitHub Advisory Database miner |
-| `examples/fleet` | five services with CycloneDX SBOMs |
+| `aegis/detector.py` | detector language; Python matcher (imports, typed receivers, taint, constant propagation) |
+| `frontends/go`, `frontends/java` | call-fact front ends built on the languages' own parsers |
+| `aegis/facts.py`, `aegis/match.py` | shared IR matcher and corpora for Go and Java |
+| `aegis/synth.py`, `aegis/synth_facts.py` | deterministic patch-to-detector |
+| `aegis/llm.py`, `aegis/pipeline.py` | quarantined proposer, gate-feedback repair, additive rules |
+| `aegis/gate.py` | validation gate |
+| `aegis/evalh.py` | eval harness, injection suite, stability, model digests, regression gate |
+| `aegis/metamorphic.py` | meaning-preserving rewrites |
+| `aegis/codeql.py`, `tools/codeql_*` | CodeQL compiler and differential check |
+| `aegis/reach.py`, `aegis/vex.py`, `aegis/fleet.py` | call graph, OpenVEX, blast radius |
+| `aegis/agent.py` | agentic triage and verdict validator |
+| `aegis/pack.py`, `aegis/attest.py` | signed packs, in-toto attestations, admission |
+| `policy/` | Rego (with `opa test` tests) and Kyverno policies |
+| `bench/` | cases in 3 languages, injection suite, triage cases, corpus lists |
 
 ## Limits, stated plainly
 
-- Python only for now. The detector language and gate are language-agnostic, but the matcher is Python AST.
-- Taint is intra-procedural and flow-insensitive. Reachability is static. Both are built to say "unknown" rather than "safe" when they can't see.
-- The noise budget is a fixed number per rule, chosen once and reported. It was not tuned per case.
+- **Taint** is intra-procedural and flow-insensitive. **Reachability** is static and Python-only for now; Go/Java findings are marked "needs review" rather than guessed.
+- **CodeQL mapping:** keyword conditions on Go calls have no CodeQL equivalent, and the generated query says so rather than approximating.
+- **Noise budget:** a fixed number per rule, chosen once and reported. It was not tuned per case.

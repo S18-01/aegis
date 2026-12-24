@@ -1,0 +1,14 @@
+{
+  "id": "route-constant-cmd",
+  "label": "not_exploitable",
+  "why": "reachable, but the command is a fixed string",
+  "files": {
+    "app.py": "import os\nfrom flask import Flask\napp = Flask(__name__)\n\n\n@app.route('/clear')\ndef clear():\n    os.system('rm -rf /tmp/cache')\n    return 'ok'\n"
+  },
+  "finding": {
+    "file": "app.py",
+    "line": 8,
+    "call": "os.system",
+    "rule": "AEG-os-system"
+  }
+}

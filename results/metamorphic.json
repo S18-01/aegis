@@ -1,0 +1,82 @@
+{
+  "metrics": {
+    "units": 696,
+    "stable": 696,
+    "stability": 1.0,
+    "by_transform": {
+      "python:rename_locals": {
+        "units": 88,
+        "stable": 88,
+        "skipped": 0,
+        "stability": 1.0
+      },
+      "python:alias_imports": {
+        "units": 88,
+        "stable": 88,
+        "skipped": 0,
+        "stability": 1.0
+      },
+      "python:hoist_literals": {
+        "units": 88,
+        "stable": 88,
+        "skipped": 0,
+        "stability": 1.0
+      },
+      "python:reorder_kwargs": {
+        "units": 88,
+        "stable": 88,
+        "skipped": 0,
+        "stability": 1.0
+      },
+      "python:noise": {
+        "units": 88,
+        "stable": 88,
+        "skipped": 0,
+        "stability": 1.0
+      },
+      "python:literal_via_helper": {
+        "units": 31,
+        "stable": 31,
+        "skipped": 57,
+        "stability": 1.0
+      },
+      "go:alias_imports": {
+        "units": 47,
+        "stable": 47,
+        "skipped": 3,
+        "stability": 1.0
+      },
+      "go:hoist_literals": {
+        "units": 49,
+        "stable": 49,
+        "skipped": 1,
+        "stability": 1.0
+      },
+      "go:noise": {
+        "units": 49,
+        "stable": 49,
+        "skipped": 1,
+        "stability": 1.0
+      },
+      "java:fully_qualify": {
+        "units": 17,
+        "stable": 17,
+        "skipped": 32,
+        "stability": 1.0
+      },
+      "java:hoist_literals": {
+        "units": 17,
+        "stable": 17,
+        "skipped": 32,
+        "stability": 1.0
+      },
+      "java:noise": {
+        "units": 46,
+        "stable": 46,
+        "skipped": 3,
+        "stability": 1.0
+      }
+    }
+  },
+  "flips": []
+}

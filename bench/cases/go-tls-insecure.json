@@ -1,0 +1,17 @@
+{
+  "id": "go-tls-insecure",
+  "lang": "go",
+  "cwe": "CWE-295",
+  "title": "TLS certificate verification disabled",
+  "reference": "crypto/tls InsecureSkipVerify class",
+  "pre": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"net/http\"\n)\n\nfunc client() *http.Client {\n\ttr := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}\n\treturn &http.Client{Transport: tr}\n}\n",
+  "post": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"net/http\"\n)\n\nfunc client() *http.Client {\n\ttr := &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12}}\n\treturn &http.Client{Transport: tr}\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc dial(addr string) {\n\tcfg := tls.Config{InsecureSkipVerify: true}\n\ttls.Dial(\"tcp\", addr, &cfg)\n}\n",
+    "package main\n\nimport (\n\tt \"crypto/tls\"\n)\n\nfunc c() *t.Config {\n\treturn &t.Config{ServerName: \"x\", InsecureSkipVerify: true}\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc c() *tls.Config {\n\treturn &tls.Config{InsecureSkipVerify: false}\n}\n",
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc c() *tls.Config {\n\treturn &tls.Config{MinVersion: tls.VersionTLS13}\n}\n"
+  ]
+}

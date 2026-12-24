@@ -1,0 +1,17 @@
+{
+  "id": "go-text-template-html",
+  "lang": "go",
+  "cwe": "CWE-79",
+  "title": "HTML rendered with text/template",
+  "reference": "XSS class",
+  "pre": "package main\n\nimport (\n\t\"net/http\"\n\t\"text/template\"\n)\n\nfunc page(w http.ResponseWriter, name string) {\n\tt := template.Must(template.New(\"p\").Parse(\"<h1>{{.}}</h1>\"))\n\tt.Execute(w, name)\n}\n",
+  "post": "package main\n\nimport (\n\t\"html/template\"\n\t\"net/http\"\n)\n\nfunc page(w http.ResponseWriter, name string) {\n\tt := template.Must(template.New(\"p\").Parse(\"<h1>{{.}}</h1>\"))\n\tt.Execute(w, name)\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"net/http\"\n\ttt \"text/template\"\n)\n\nfunc r(w http.ResponseWriter) {\n\ttt.Must(tt.ParseFiles(\"a.html\")).Execute(w, nil)\n}\n",
+    "package main\n\nimport (\n\t\"text/template\"\n)\n\nfunc r() {\n\ttemplate.New(\"x\")\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"html/template\"\n)\n\nfunc r() {\n\ttemplate.New(\"x\")\n}\n",
+    "package main\n\nimport (\n\t\"html/template\"\n\t\"net/http\"\n)\n\nfunc r(w http.ResponseWriter) {\n\ttemplate.Must(template.ParseFiles(\"a.html\")).Execute(w, nil)\n}\n"
+  ]
+}

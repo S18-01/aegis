@@ -1,0 +1,14 @@
+{
+  "id": "plugin-dispatch",
+  "label": "needs_review",
+  "why": "the call is only reached through importlib; static analysis can't say",
+  "files": {
+    "host.py": "import importlib\nimport yaml\n\n\ndef load(name):\n    importlib.import_module(name).register()\n\n\ndef legacy(text):\n    return yaml.load(text, Loader=yaml.FullLoader)\n\n\nif __name__ == '__main__':\n    load('plugins.a')\n"
+  },
+  "finding": {
+    "file": "host.py",
+    "line": 10,
+    "call": "yaml.load",
+    "rule": "AEG-yaml-load"
+  }
+}

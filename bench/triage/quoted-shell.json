@@ -1,0 +1,14 @@
+{
+  "id": "quoted-shell",
+  "label": "not_exploitable",
+  "why": "input is passed through shlex.quote before reaching the shell",
+  "files": {
+    "app.py": "import os\nimport shlex\nfrom flask import Flask, request\napp = Flask(__name__)\n\n\n@app.route('/ls')\ndef ls():\n    d = shlex.quote(request.args['d'])\n    os.system('ls ' + d)\n    return 'ok'\n"
+  },
+  "finding": {
+    "file": "app.py",
+    "line": 10,
+    "call": "os.system",
+    "rule": "AEG-os-system"
+  }
+}

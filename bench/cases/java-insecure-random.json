@@ -1,0 +1,17 @@
+{
+  "id": "java-insecure-random",
+  "lang": "java",
+  "cwe": "CWE-330",
+  "title": "java.util.Random for security tokens",
+  "reference": "Weak randomness class",
+  "pre": "import java.util.Random;\n\nclass C {\n  String token() {\n    Random r = new Random();\n    return Long.toHexString(r.nextLong());\n  }\n}\n",
+  "post": "import java.security.SecureRandom;\n\nclass C {\n  String token() {\n    SecureRandom r = new SecureRandom();\n    return Long.toHexString(r.nextLong());\n  }\n}\n",
+  "variants_pos": [
+    "import java.util.Random;\n\nclass C {\n  int otp() {\n    return new Random().nextInt(999999);\n  }\n}\n",
+    "\nclass C {\n  long k() {\n    return new java.util.Random(42).nextLong();\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import java.security.SecureRandom;\n\nclass C {\n  int otp() {\n    return new SecureRandom().nextInt(999999);\n  }\n}\n",
+    "\nclass C {\n  int pick(int n) {\n    return n % 7;\n  }\n}\n"
+  ]
+}

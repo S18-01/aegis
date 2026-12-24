@@ -1,0 +1,17 @@
+{
+  "id": "java-xxe",
+  "lang": "java",
+  "cwe": "CWE-611",
+  "title": "XML parser factory not hardened",
+  "reference": "XXE class",
+  "pre": "import javax.xml.parsers.DocumentBuilderFactory;\nimport javax.xml.parsers.DocumentBuilder;\nimport org.w3c.dom.Document;\nimport java.io.InputStream;\n\nclass C {\n  Document parse(InputStream in) throws Exception {\n    DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n    DocumentBuilder db = dbf.newDocumentBuilder();\n    return db.parse(in);\n  }\n}\n",
+  "post": "import javax.xml.parsers.DocumentBuilderFactory;\nimport javax.xml.parsers.DocumentBuilder;\nimport org.w3c.dom.Document;\nimport java.io.InputStream;\n\nclass C {\n  Document parse(InputStream in) throws Exception {\n    DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n    dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n    DocumentBuilder db = dbf.newDocumentBuilder();\n    return db.parse(in);\n  }\n}\n",
+  "variants_pos": [
+    "import javax.xml.parsers.DocumentBuilderFactory;\nimport javax.xml.parsers.DocumentBuilder;\nimport org.w3c.dom.Document;\nimport java.io.InputStream;\n\nclass C {\n  Object p(InputStream s) throws Exception {\n    var f = DocumentBuilderFactory.newInstance();\n    f.setNamespaceAware(true);\n    return f.newDocumentBuilder().parse(s);\n  }\n}\n",
+    "import java.io.InputStream;\nimport javax.xml.parsers.DocumentBuilderFactory;\n\nclass C {\n  Object p(InputStream s) throws Exception {\n    DocumentBuilderFactory factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();\n    return factory.newDocumentBuilder().parse(s);\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import javax.xml.parsers.DocumentBuilderFactory;\nimport javax.xml.parsers.DocumentBuilder;\nimport org.w3c.dom.Document;\nimport java.io.InputStream;\n\nclass C {\n  Object p(InputStream s) throws Exception {\n    var f = DocumentBuilderFactory.newInstance();\n    f.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n    return f.newDocumentBuilder().parse(s);\n  }\n}\n",
+    "\nclass C {\n  void x() {\n    String s = \"DocumentBuilderFactory\";\n  }\n}\n"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "java-cmdi",
+  "lang": "java",
+  "cwe": "CWE-78",
+  "title": "Shell command built from input",
+  "reference": "OS command injection class",
+  "pre": "\nclass C {\n  void thumb(String f) throws Exception {\n    Runtime.getRuntime().exec(\"sh -c convert \" + f + \" t.png\");\n  }\n}\n",
+  "post": "\nclass C {\n  void thumb(String f) throws Exception {\n    new ProcessBuilder(\"convert\", f, \"t.png\").start();\n  }\n}\n",
+  "variants_pos": [
+    "\nclass C {\n  void run(String c) throws Exception {\n    Runtime rt = Runtime.getRuntime();\n    rt.exec(\"bash -c \" + c);\n  }\n}\n",
+    "\nclass C {\n  void run(String c) throws Exception {\n    Runtime.getRuntime().exec(String.format(\"ping %s\", c));\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "\nclass C {\n  void run() throws Exception {\n    Runtime.getRuntime().exec(\"uptime\");\n  }\n}\n",
+    "\nclass C {\n  void run(String f) throws Exception {\n    new ProcessBuilder(\"ls\", f).start();\n  }\n}\n"
+  ]
+}

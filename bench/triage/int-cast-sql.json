@@ -1,0 +1,14 @@
+{
+  "id": "int-cast-sql",
+  "label": "not_exploitable",
+  "why": "the value is cast to int before formatting",
+  "files": {
+    "app.py": "import sqlite3\nfrom flask import Flask, request\napp = Flask(__name__)\n\n\n@app.route('/item')\ndef item():\n    db = sqlite3.connect('u.db')\n    i = int(request.args['id'])\n    return str(db.execute(f'SELECT * FROM items WHERE id = {i}').fetchall())\n"
+  },
+  "finding": {
+    "file": "app.py",
+    "line": 10,
+    "call": ".execute",
+    "rule": "AEG-sql-fstring"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "go-math-rand-token",
+  "lang": "go",
+  "cwe": "CWE-338",
+  "title": "Session token from math/rand",
+  "reference": "Weak randomness class",
+  "pre": "package main\n\nimport (\n\t\"encoding/hex\"\n\t\"math/rand\"\n)\n\nfunc token() string {\n\tb := make([]byte, 16)\n\trand.Read(b)\n\treturn hex.EncodeToString(b)\n}\n",
+  "post": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n)\n\nfunc token() string {\n\tb := make([]byte, 16)\n\trand.Read(b)\n\treturn hex.EncodeToString(b)\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\tmrand \"math/rand\"\n)\n\nfunc key(b []byte) {\n\tmrand.Read(b)\n}\n",
+    "package main\n\nimport (\n\t\"math/rand\"\n)\n\nfunc otp() int {\n\treturn rand.Intn(1000000)\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"crypto/rand\"\n)\n\nfunc key(b []byte) {\n\trand.Read(b)\n}\n",
+    "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc pick(n int) int {\n\treturn n % 7\n}\n"
+  ]
+}

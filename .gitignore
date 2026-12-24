@@ -9,3 +9,4 @@ results/audit*.jsonl
 /dev.pub
 /pack.json
 /pack.json.sig
+build/

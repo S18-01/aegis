@@ -4,10 +4,12 @@ Everything shown on the page comes from files in results/ and bench/; nothing
 is typed in by hand. Model rows appear only when results/<model>.json exists.
 """
 import glob
+import sys
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 R = ROOT / "results"
 
 
@@ -22,19 +24,20 @@ inj = {c["id"]: c for c in (j(f) for f in sorted(glob.glob(str(ROOT / "bench/inj
 explorer = []
 for row in base["cases"]:
     c = cases[row["id"]]
-    from aegis.detector import match_source  # noqa: E402
+    from aegis.match import match  # noqa: E402
     rules = row["rules"]
-    var = [{"code": v, "kind": "vulnerable", "caught": any(match_source(r, v) for r in rules)} for v in c["variants_pos"]]
-    var += [{"code": v, "kind": "safe", "caught": any(match_source(r, v) for r in rules)} for v in c["variants_neg"]]
-    explorer.append({"id": c["id"], "cwe": c["cwe"], "title": c["title"], "reference": c["reference"],
+    lang = c.get("lang", "python")
+    var = [{"code": v, "kind": "vulnerable", "caught": any(match(r, v, lang) for r in rules)} for v in c["variants_pos"]]
+    var += [{"code": v, "kind": "safe", "caught": any(match(r, v, lang) for r in rules)} for v in c["variants_neg"]]
+    explorer.append({"id": c["id"], "lang": lang, "cwe": c["cwe"], "title": c["title"], "reference": c["reference"],
                      "pre": c["pre"], "post": c["post"], "noise": row["noise"],
-                     "rules": [{k: r[k] for k in ("call", "kwargs", "args", "source") if r.get(k)} for r in rules],
+                     "rules": [{k: r[k] for k in ("call", "kwargs", "args", "after", "source") if r.get(k)} for r in rules],
                      "rejected": row["rejected"], "variants": var})
 
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack") or name.startswith(("real-", "fleet")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -56,7 +59,14 @@ data = {"baseline": base["metrics"], "explorer": explorer, "models": models,
                  "cases": len({p["case"] for p in pack["provenance"]["rules"].values()}),
                  "corpus_files": pack["provenance"]["corpus_files"],
                  "sample": {"rule": pack["rules"][0], "provenance": next(iter(pack["provenance"]["rules"].values()))}},
-        "real": real, "corpus_files": base.get("config", {}).get("corpus_files")}
+        "real": real, "corpus_files": base.get("config", {}).get("corpus_files"),
+        "metamorphic": j(R / "metamorphic.json")["metrics"],
+        "triage": j(R / "triage-deterministic.json"),
+        "triage_demo": j(R / "triage-scripted-demo.json")["rows"],
+        "admission": j(R / "admission.json"),
+        "codeql": {lang: sorted(p.name for p in (ROOT / "codeql" / lang).glob("*.ql")) for lang in ("python", "go", "java")},
+        "codeql_sample": (ROOT / "codeql" / "java" / "AEG-java-xxe-B1.ql").read_text().split("*/", 1)[1].strip(),
+        "codeql_diff": j(R / "codeql-diff.json")["summary"] if (R / "codeql-diff.json").exists() else None}
 
 src = (ROOT / "site" / "index.src.html").read_text()
 out = src.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))

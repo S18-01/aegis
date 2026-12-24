@@ -1,0 +1,17 @@
+{
+  "id": "go-http-no-timeout",
+  "lang": "go",
+  "cwe": "CWE-400",
+  "title": "HTTP server without timeouts",
+  "reference": "Slowloris / resource exhaustion class",
+  "pre": "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.ListenAndServe(\":8080\", nil)\n}\n",
+  "post": "package main\n\nimport (\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc main() {\n\ts := &http.Server{Addr: \":8080\", ReadHeaderTimeout: 5 * time.Second}\n\ts.ListenAndServe()\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc serve(h http.Handler) {\n\thttp.ListenAndServe(\"0.0.0.0:80\", h)\n}\n",
+    "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc serve(h http.Handler) {\n\thttp.ListenAndServeTLS(\":443\", \"c\", \"k\", h)\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc serve(h http.Handler) {\n\ts := &http.Server{Handler: h, ReadTimeout: 10}\n\ts.ListenAndServe()\n}\n",
+    "package main\n\nimport (\n\t\"net/http\"\n)\n\nfunc get(u string) {\n\thttp.Get(u)\n}\n"
+  ]
+}

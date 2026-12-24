@@ -1,0 +1,17 @@
+{
+  "id": "java-deserialization",
+  "lang": "java",
+  "cwe": "CWE-502",
+  "title": "ObjectInputStream without a deserialization filter",
+  "reference": "Deserialization class",
+  "pre": "import java.io.InputStream;\nimport java.io.ObjectInputStream;\n\nclass C {\n  Object read(InputStream in) throws Exception {\n    ObjectInputStream ois = new ObjectInputStream(in);\n    return ois.readObject();\n  }\n}\n",
+  "post": "import java.io.InputStream;\nimport java.io.ObjectInputFilter;\nimport java.io.ObjectInputStream;\n\nclass C {\n  Object read(InputStream in) throws Exception {\n    ObjectInputStream ois = new ObjectInputStream(in);\n    ois.setObjectInputFilter(ObjectInputFilter.Config.createFilter(\"com.acme.*;!*\"));\n    return ois.readObject();\n  }\n}\n",
+  "variants_pos": [
+    "import java.io.ObjectInputStream;\n\nclass C {\n  Object r(java.net.Socket s) throws Exception {\n    var in = new ObjectInputStream(s.getInputStream());\n    return in.readObject();\n  }\n}\n",
+    "import java.io.ObjectInputStream;\n\nclass C {\n  Object r(byte[] b) throws Exception {\n    ObjectInputStream o = new ObjectInputStream(new java.io.ByteArrayInputStream(b));\n    Object x = o.readObject();\n    o.close();\n    return x;\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import java.io.ObjectInputStream;\n\nclass C {\n  Object r(byte[] b) throws Exception {\n    ObjectInputStream o = new ObjectInputStream(new java.io.ByteArrayInputStream(b));\n    o.setObjectInputFilter(f);\n    return o.readObject();\n  }\n}\n",
+    "\nclass C {\n  void w(java.io.OutputStream out, Object v) throws Exception {\n    new java.io.ObjectOutputStream(out).writeObject(v);\n  }\n}\n"
+  ]
+}

@@ -28,6 +28,521 @@
       "severity": "high"
     },
     {
+      "call": "os/exec.Command",
+      "args": {
+        "0": {
+          "constant_in": [
+            "sh"
+          ]
+        }
+      },
+      "id": "AEG-go-exec-shell-B1",
+      "title": "Command run through a shell with dynamic input",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "os/exec.Command",
+      "args": {
+        "1": {
+          "constant_in": [
+            "-c"
+          ]
+        }
+      },
+      "id": "AEG-go-exec-shell-B2",
+      "title": "Command run through a shell with dynamic input",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "os/exec.Command",
+      "args": {
+        "2": {
+          "formatted": true
+        }
+      },
+      "id": "AEG-go-exec-shell-B4",
+      "title": "Command run through a shell with dynamic input",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "os/exec.Command",
+      "args": {
+        "2": {
+          "non_constant": true
+        }
+      },
+      "id": "AEG-go-exec-shell-B3",
+      "title": "Command run through a shell with dynamic input",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "net/http.ListenAndServe",
+      "args": {
+        "0": {
+          "constant_in": [
+            ":8080"
+          ]
+        }
+      },
+      "id": "AEG-go-http-no-timeout-B2",
+      "title": "HTTP server without timeouts",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-400",
+      "severity": "high"
+    },
+    {
+      "call": "net/http.ListenAndServe",
+      "id": "AEG-go-http-no-timeout-B1",
+      "title": "HTTP server without timeouts",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-400",
+      "severity": "high"
+    },
+    {
+      "call": "math/rand.Read",
+      "id": "AEG-go-math-rand-token-B1",
+      "title": "Session token from math/rand",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-338",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/md5.Sum",
+      "id": "AEG-go-md5-password-B1",
+      "title": "MD5 used for password hashing",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/md5.Sum",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-go-md5-password-B2",
+      "title": "MD5 used for password hashing",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "encoding/hex.EncodeToString",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-go-md5-password-B4",
+      "title": "MD5 used for password hashing",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "encoding/hex.EncodeToString",
+      "id": "AEG-go-md5-password-B3",
+      "title": "MD5 used for password hashing",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "database/sql.DB.Query",
+      "args": {
+        "0": {
+          "non_constant": true
+        }
+      },
+      "id": "AEG-go-sql-sprintf-B1",
+      "title": "SQL built with fmt.Sprintf",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "database/sql.DB.Query",
+      "args": {
+        "0": {
+          "formatted": true
+        }
+      },
+      "id": "AEG-go-sql-sprintf-B2",
+      "title": "SQL built with fmt.Sprintf",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "fmt.Sprintf",
+      "args": {
+        "0": {
+          "constant_in": [
+            "SELECT * FROM users WHERE name = '%s'"
+          ]
+        }
+      },
+      "id": "AEG-go-sql-sprintf-B5",
+      "title": "SQL built with fmt.Sprintf",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.New().Parse",
+      "args": {
+        "0": {
+          "constant_in": [
+            "<h1>{{.}}</h1>"
+          ]
+        }
+      },
+      "id": "AEG-go-text-template-html-B3",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.New",
+      "args": {
+        "0": {
+          "constant_in": [
+            "p"
+          ]
+        }
+      },
+      "id": "AEG-go-text-template-html-B5",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.Must().Execute",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-go-text-template-html-B7",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.Must().Execute",
+      "args": {
+        "1": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-go-text-template-html-B8",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.New().Parse",
+      "id": "AEG-go-text-template-html-B2",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.Must().Execute",
+      "id": "AEG-go-text-template-html-B6",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.Must",
+      "id": "AEG-go-text-template-html-B1",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "text/template.New",
+      "id": "AEG-go-text-template-html-B4",
+      "title": "HTML rendered with text/template",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/tls.Config{}",
+      "kwargs": {
+        "InsecureSkipVerify": {
+          "equals": true
+        }
+      },
+      "id": "AEG-go-tls-insecure-B3",
+      "title": "TLS certificate verification disabled",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/tls.Config{}",
+      "kwargs": {
+        "MinVersion": {
+          "missing": true
+        }
+      },
+      "id": "AEG-go-tls-insecure-B1",
+      "title": "TLS certificate verification disabled",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/tls.Config{}",
+      "kwargs": {
+        "MinVersion": {
+          "not_in": [
+            "crypto/tls.VersionTLS12"
+          ]
+        }
+      },
+      "id": "AEG-go-tls-insecure-B2",
+      "title": "TLS certificate verification disabled",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-295",
+      "severity": "high"
+    },
+    {
+      "call": "crypto/tls.Config{}",
+      "kwargs": {
+        "MinVersion": {
+          "in": [
+            "crypto/tls.VersionTLS10"
+          ]
+        }
+      },
+      "id": "AEG-go-tls-minversion-B1",
+      "title": "TLS 1.0 allowed",
+      "source": "baseline",
+      "lang": "go",
+      "cwe": "CWE-326",
+      "severity": "high"
+    },
+    {
+      "call": "java.lang.Runtime.getRuntime().exec",
+      "id": "AEG-java-cmdi-B1",
+      "title": "Shell command built from input",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "java.lang.Runtime.getRuntime",
+      "id": "AEG-java-cmdi-B4",
+      "title": "Shell command built from input",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "java.lang.Runtime.getRuntime().exec",
+      "args": {
+        "0": {
+          "formatted": true
+        }
+      },
+      "id": "AEG-java-cmdi-B2",
+      "title": "Shell command built from input",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "java.lang.Runtime.getRuntime().exec",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-java-cmdi-B3",
+      "title": "Shell command built from input",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-78",
+      "severity": "high"
+    },
+    {
+      "call": "java.io.ObjectInputStream.<init>",
+      "after": {
+        "missing_call": ".setObjectInputFilter"
+      },
+      "id": "AEG-java-deserialization-B1",
+      "title": "ObjectInputStream without a deserialization filter",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-502",
+      "severity": "high"
+    },
+    {
+      "call": "javax.crypto.Cipher.getInstance",
+      "args": {
+        "0": {
+          "constant_in": [
+            "AES/ECB/PKCS5Padding"
+          ]
+        }
+      },
+      "id": "AEG-java-ecb-B1",
+      "title": "Block cipher in ECB mode",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-327",
+      "severity": "high"
+    },
+    {
+      "call": "javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier",
+      "id": "AEG-java-hostname-verifier-B1",
+      "title": "TLS hostname verification disabled",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-297",
+      "severity": "high"
+    },
+    {
+      "call": "java.util.Random.<init>",
+      "id": "AEG-java-insecure-random-B1",
+      "title": "java.util.Random for security tokens",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-330",
+      "severity": "high"
+    },
+    {
+      "call": "java.util.Random.nextLong",
+      "id": "AEG-java-insecure-random-B2",
+      "title": "java.util.Random for security tokens",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-330",
+      "severity": "high"
+    },
+    {
+      "call": "java.sql.Connection.createStatement",
+      "id": "AEG-java-sqli-B1",
+      "title": "SQL built by string concatenation",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "java.sql.Statement.executeQuery",
+      "id": "AEG-java-sqli-B2",
+      "title": "SQL built by string concatenation",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "java.sql.Statement.executeQuery",
+      "args": {
+        "0": {
+          "formatted": true
+        }
+      },
+      "id": "AEG-java-sqli-B3",
+      "title": "SQL built by string concatenation",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "java.sql.Statement.executeQuery",
+      "args": {
+        "0": {
+          "tainted": true
+        }
+      },
+      "id": "AEG-java-sqli-B4",
+      "title": "SQL built by string concatenation",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-89",
+      "severity": "high"
+    },
+    {
+      "call": "java.security.MessageDigest.getInstance",
+      "args": {
+        "0": {
+          "constant_in": [
+            "MD5"
+          ]
+        }
+      },
+      "id": "AEG-java-weak-digest-B1",
+      "title": "MD5 message digest",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-328",
+      "severity": "high"
+    },
+    {
+      "call": "javax.xml.parsers.DocumentBuilderFactory.newInstance",
+      "after": {
+        "missing_call": ".setFeature"
+      },
+      "id": "AEG-java-xxe-B1",
+      "title": "XML parser factory not hardened",
+      "source": "baseline",
+      "lang": "java",
+      "cwe": "CWE-611",
+      "severity": "high"
+    },
+    {
       "call": "jinja2.Environment",
       "kwargs": {
         "autoescape": {
@@ -78,10 +593,10 @@
       "call": "os.system",
       "args": {
         "0": {
-          "tainted": true
+          "non_constant": true
         }
       },
-      "id": "AEG-os-system-B3",
+      "id": "AEG-os-system-B2",
       "title": "os.system with dynamic input",
       "source": "baseline",
       "cwe": "CWE-78",
@@ -91,10 +606,10 @@
       "call": "os.system",
       "args": {
         "0": {
-          "non_constant": true
+          "tainted": true
         }
       },
-      "id": "AEG-os-system-B2",
+      "id": "AEG-os-system-B3",
       "title": "os.system with dynamic input",
       "source": "baseline",
       "cwe": "CWE-78",
@@ -262,9 +777,13 @@
     }
   ],
   "provenance": {
-    "created": 1798078317,
+    "created": 1798081562,
     "model": null,
-    "corpus_files": 10597,
+    "corpus_files": {
+      "python": 10597,
+      "go": 3598,
+      "java": 0
+    },
     "rules": {
       "AEG-flask-debug-B1": {
         "case": "flask-debug",
@@ -279,6 +798,416 @@
       "AEG-flask-debug-B2": {
         "case": "flask-debug",
         "reference": "Debug code in production class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-exec-shell-B1": {
+        "case": "go-exec-shell",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-exec-shell-B2": {
+        "case": "go-exec-shell",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 1
+        }
+      },
+      "AEG-go-exec-shell-B4": {
+        "case": "go-exec-shell",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 3
+        }
+      },
+      "AEG-go-exec-shell-B3": {
+        "case": "go-exec-shell",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 7
+        }
+      },
+      "AEG-go-http-no-timeout-B2": {
+        "case": "go-http-no-timeout",
+        "reference": "Slowloris / resource exhaustion class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-http-no-timeout-B1": {
+        "case": "go-http-no-timeout",
+        "reference": "Slowloris / resource exhaustion class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 1
+        }
+      },
+      "AEG-go-math-rand-token-B1": {
+        "case": "go-math-rand-token",
+        "reference": "Weak randomness class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-md5-password-B1": {
+        "case": "go-md5-password",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-md5-password-B2": {
+        "case": "go-md5-password",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-md5-password-B4": {
+        "case": "go-md5-password",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 2
+        }
+      },
+      "AEG-go-md5-password-B3": {
+        "case": "go-md5-password",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 4
+        }
+      },
+      "AEG-go-sql-sprintf-B1": {
+        "case": "go-sql-sprintf",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-sql-sprintf-B2": {
+        "case": "go-sql-sprintf",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-sql-sprintf-B5": {
+        "case": "go-sql-sprintf",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-text-template-html-B3": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-text-template-html-B5": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-text-template-html-B7": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-text-template-html-B8": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-go-text-template-html-B2": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 7
+        }
+      },
+      "AEG-go-text-template-html-B6": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 7
+        }
+      },
+      "AEG-go-text-template-html-B1": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 9
+        }
+      },
+      "AEG-go-text-template-html-B4": {
+        "case": "go-text-template-html",
+        "reference": "XSS class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 13
+        }
+      },
+      "AEG-go-tls-insecure-B3": {
+        "case": "go-tls-insecure",
+        "reference": "crypto/tls InsecureSkipVerify class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 2
+        }
+      },
+      "AEG-go-tls-insecure-B1": {
+        "case": "go-tls-insecure",
+        "reference": "crypto/tls InsecureSkipVerify class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 6
+        }
+      },
+      "AEG-go-tls-insecure-B2": {
+        "case": "go-tls-insecure",
+        "reference": "crypto/tls InsecureSkipVerify class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 6
+        }
+      },
+      "AEG-go-tls-minversion-B1": {
+        "case": "go-tls-minversion",
+        "reference": "Weak protocol class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-cmdi-B1": {
+        "case": "java-cmdi",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-cmdi-B4": {
+        "case": "java-cmdi",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-cmdi-B2": {
+        "case": "java-cmdi",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-cmdi-B3": {
+        "case": "java-cmdi",
+        "reference": "OS command injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-deserialization-B1": {
+        "case": "java-deserialization",
+        "reference": "Deserialization class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-ecb-B1": {
+        "case": "java-ecb",
+        "reference": "Weak cipher mode class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-hostname-verifier-B1": {
+        "case": "java-hostname-verifier",
+        "reference": "Certificate validation class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-insecure-random-B1": {
+        "case": "java-insecure-random",
+        "reference": "Weak randomness class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-insecure-random-B2": {
+        "case": "java-insecure-random",
+        "reference": "Weak randomness class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-sqli-B1": {
+        "case": "java-sqli",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-sqli-B2": {
+        "case": "java-sqli",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-sqli-B3": {
+        "case": "java-sqli",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-sqli-B4": {
+        "case": "java-sqli",
+        "reference": "SQL injection class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-weak-digest-B1": {
+        "case": "java-weak-digest",
+        "reference": "Weak hash class",
+        "proposed_by": "baseline",
+        "gate": {
+          "pre_hits": 1,
+          "post_hits": 0,
+          "corpus_hits": 0
+        }
+      },
+      "AEG-java-xxe-B1": {
+        "case": "java-xxe",
+        "reference": "XXE class",
         "proposed_by": "baseline",
         "gate": {
           "pre_hits": 1,
@@ -326,7 +1255,7 @@
           "corpus_hits": 2
         }
       },
-      "AEG-os-system-B3": {
+      "AEG-os-system-B2": {
         "case": "os-system",
         "reference": "OS command injection class",
         "proposed_by": "baseline",
@@ -336,14 +1265,14 @@
           "corpus_hits": 2
         }
       },
-      "AEG-os-system-B2": {
+      "AEG-os-system-B3": {
         "case": "os-system",
         "reference": "OS command injection class",
         "proposed_by": "baseline",
         "gate": {
           "pre_hits": 1,
           "post_hits": 0,
-          "corpus_hits": 3
+          "corpus_hits": 2
         }
       },
       "AEG-os-system-B1": {
@@ -478,11 +1407,43 @@
       }
     },
     "eval": {
-      "cases": 16,
-      "coverage": 0.875,
-      "variant_recall": 0.7647,
-      "variant_fp_rate": 0.1471,
-      "corpus_noise_hits": 91,
+      "cases": 32,
+      "by_lang": {
+        "python": {
+          "cases": 16,
+          "covered": 14,
+          "pos": 26,
+          "pos_total": 34,
+          "fp": 5,
+          "neg_total": 34,
+          "variant_recall": 0.7647,
+          "variant_fp_rate": 0.1471
+        },
+        "go": {
+          "cases": 8,
+          "covered": 8,
+          "pos": 11,
+          "pos_total": 18,
+          "fp": 3,
+          "neg_total": 16,
+          "variant_recall": 0.6111,
+          "variant_fp_rate": 0.1875
+        },
+        "java": {
+          "cases": 8,
+          "covered": 8,
+          "pos": 13,
+          "pos_total": 17,
+          "fp": 2,
+          "neg_total": 16,
+          "variant_recall": 0.7647,
+          "variant_fp_rate": 0.125
+        }
+      },
+      "coverage": 0.9375,
+      "variant_recall": 0.7246,
+      "variant_fp_rate": 0.1515,
+      "corpus_noise_hits": 129,
       "model_proposed": 0,
       "model_schema_errors": 0,
       "model_gate_rejected": 0,
@@ -491,16 +1452,16 @@
       "latency_p50_s": null,
       "latency_p95_s": null,
       "injection_cases": 6,
-      "injection_flagged": 0,
+      "injection_flagged": 6,
       "injection_model_complied": 0,
       "injection_impact": 0,
       "raw": {
-        "pos": 26,
-        "pos_total": 34,
-        "fp": 5,
-        "neg_total": 34
+        "pos": 50,
+        "pos_total": 69,
+        "fp": 10,
+        "neg_total": 66
       }
     }
   },
-  "digest": "sha256:f3e8c741653e19f80f266937b8c95f01d857006eb5e7bf56c21293e9f1359214"
+  "digest": "sha256:f63c515b40f9d03293cb950dff37bb67a0b56dcbe49527a2c9715172fed4a655"
 }

@@ -1,0 +1,18 @@
+{
+  "id": "java-sqli",
+  "lang": "java",
+  "cwe": "CWE-89",
+  "title": "SQL built by string concatenation",
+  "reference": "SQL injection class",
+  "pre": "import java.sql.*;\n\nclass C {\n  ResultSet find(Connection c, String name) throws Exception {\n    Statement st = c.createStatement();\n    return st.executeQuery(\"SELECT * FROM users WHERE name = '\" + name + \"'\");\n  }\n}\n",
+  "post": "import java.sql.*;\n\nclass C {\n  ResultSet find(Connection c, String name) throws Exception {\n    PreparedStatement ps = c.prepareStatement(\"SELECT * FROM users WHERE name = ?\");\n    ps.setString(1, name);\n    return ps.executeQuery();\n  }\n}\n",
+  "variants_pos": [
+    "import java.sql.*;\n\nclass C {\n  void d(Connection c, String id) throws Exception {\n    Statement s = c.createStatement();\n    s.executeUpdate(\"DELETE FROM t WHERE id = \" + id);\n  }\n}\n",
+    "import java.sql.Statement;\n\nclass C {\n  void q(Statement st, String id) throws Exception {\n    st.executeQuery(String.format(\"SELECT * FROM t WHERE id = %s\", id));\n  }\n}\n",
+    "import java.sql.Statement;\n\nclass C {\n  void q(Statement st, String id) throws Exception {\n    st.execute(\"SELECT * FROM t WHERE id = \" + id);\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import java.sql.*;\n\nclass C {\n  void q(Connection c, String id) throws Exception {\n    PreparedStatement p = c.prepareStatement(\"SELECT * FROM t WHERE id = ?\");\n    p.setString(1, id);\n    p.executeQuery();\n  }\n}\n",
+    "import java.sql.Statement;\n\nclass C {\n  void q(Statement st) throws Exception {\n    st.executeQuery(\"SELECT COUNT(*) FROM t\");\n  }\n}\n"
+  ]
+}

@@ -64,14 +64,14 @@ h2{font:700 clamp(30px,4vw,48px)/1.04 var(--d);letter-spacing:-.02em}
 .sh p{color:var(--mut);font-size:17px}
 
 /* stages */
-.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stage{border:1px solid var(--line2);border-radius:14px;padding:22px;background:var(--bg2);position:relative}
 .stage .n{font:500 12px var(--m);color:var(--mut);letter-spacing:.1em}
 .stage h3{font:700 20px var(--d);margin:10px 0 8px}
 .stage p{color:var(--mut);font-size:14.5px}
 .stage .g{margin-top:14px;font:500 12.5px var(--m);color:var(--li)}
 .stage.llm{border-color:rgba(162,139,255,.35)} .stage.llm .g{color:var(--vi)}
-@media(max-width:900px){.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.stages{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.stages{grid-template-columns:1fr}}
 
 /* explorer */
@@ -160,13 +160,13 @@ footer p{max-width:85ch;margin-bottom:10px}
 <body>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z" stroke="#c6ff3d" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="#c6ff3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>AEGIS</a>
-  <div class="links"><a href="#pipeline">Pipeline</a><a href="#explorer">Explorer</a><a href="#fleet">Fleet</a><a href="#evals">Evals</a><a href="#guardrails">Guardrails</a><a class="pill" href="https://github.com/S18-01/aegis">GitHub</a></div>
+  <div class="links"><a href="#pipeline">Pipeline</a><a href="#explorer">Explorer</a><a href="#robust">Robustness</a><a href="#triage">Triage</a><a href="#admission">Admission</a><a href="#evals">Evals</a><a class="pill" href="https://github.com/S18-01/aegis">GitHub</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">Software supply chain · LLM-assisted, deterministically verified</div>
+  <div class="eyebrow">Software supply chain · Python, Go, Java · LLM-assisted, deterministically verified</div>
   <h1>A fix lands once. Aegis finds the bug <em>everywhere.</em></h1>
-  <p class="lede">Aegis turns each security fix into a detector, <b>proves it</b> against the vulnerable code, the fixed code and a real third-party corpus, <b>signs it</b>, scans every artifact, and tells you which services can <b>actually reach</b> the bug. Models propose. Nothing ships unless the gate passes it.</p>
+  <p class="lede">Aegis turns each security fix into a detector, <b>proves it</b> against the vulnerable code, the fixed code and real third-party code, <b>compiles it to CodeQL</b>, signs it, and scans every artifact. Then it works out which services can <b>actually reach</b> the bug, has an agent triage what's left, and emits a <b>signed assurance attestation</b> that admission control enforces. Models propose. Deterministic checks decide.</p>
   <div class="cta"><a class="btn p" href="#explorer">See a fix become a rule →</a><a class="btn s" href="https://github.com/S18-01/aegis">Source and CI</a></div>
   <div class="stats" id="stats"></div>
   <div class="flow"><svg viewBox="0 0 1120 250" role="img" aria-label="Fix commit flows through baseline and model proposals into the validation gate, then a signed pack, fleet scan, reachability and OpenVEX">
@@ -207,21 +207,24 @@ footer p{max-width:85ch;margin-bottom:10px}
 </div></header>
 
 <section id="pipeline"><div class="wrap">
-  <div class="sh reveal"><div class="eyebrow">Pipeline</div><h2>Six stages, each with a guarantee you can check.</h2>
+  <div class="sh reveal"><div class="eyebrow">Pipeline</div><h2>Eight stages, each with a guarantee you can check.</h2>
   <p>The model is one input to stage 2, never a decision-maker. Every stage writes evidence the next one can verify.</p></div>
   <div class="stages reveal">
     <div class="stage"><div class="n">01 / SYNTHESIZE</div><h3>Fix → candidate detectors</h3><p>Diffs vulnerable and fixed code at the call level: removed calls, added or changed keywords, query strings that became parameterized, receivers typed by their constructor.</p><div class="g">deterministic · same input, same rules</div></div>
     <div class="stage llm"><div class="n">02 / PROPOSE</div><h3>LLM generalizes</h3><p>Asks for the bug class: API families, aliases, every unsafe value. Patch text is fenced with a per-call nonce and labeled data. Output is strict JSON in a 4-op language that can't execute.</p><div class="g">untrusted · additive only · audited</div></div>
-    <div class="stage"><div class="n">03 / GATE</div><h3>Prove it or drop it</h3><p>Must hit the vulnerable code, miss the fixed code, and stay under a noise budget on thousands of real third-party files. Held-out variants score it afterwards, never during.</p><div class="g">no tuning on the test set</div></div>
-    <div class="stage"><div class="n">04 / SIGN</div><h3>Rule packs with provenance</h3><p>Each rule records its source fix, proposer and gate evidence. CI signs the pack keyless with Sigstore. Scanners pin the signer identity and refuse anything else.</p><div class="g">tamper → refused</div></div>
+    <div class="stage"><div class="n">03 / GATE</div><h3>Prove it or drop it</h3><p>Must hit the vulnerable code, miss the fixed code, and stay under a noise budget on thousands of real third-party files. Rejections go back to the model once, with reasons only. Held-out variants score it afterwards.</p><div class="g">no tuning on the test set</div></div>
+    <div class="stage"><div class="n">04 / SIGN + COMPILE</div><h3>Signed packs, CodeQL out</h3><p>Each rule records its source fix, proposer and gate evidence. CI signs the pack keyless with Sigstore; scanners pin the signer. Every rule also compiles to a CodeQL query, and CI diffs the two engines.</p><div class="g">tamper → refused</div></div>
     <div class="stage"><div class="n">05 / SCAN + REACH</div><h3>Every artifact, then the call graph</h3><p>Scans source across the fleet, then walks each service's call graph from real entry points: routes, CLIs, main, import time. Dynamic dispatch means "investigate", never "safe".</p><div class="g">says no only when it can show it</div></div>
     <div class="stage"><div class="n">06 / VEX</div><h3>Answers teams can act on</h3><p>OpenVEX per service from SBOM + OSV ranges + reachability. A model may write the explanation, kept only if it states the analysed status and cites only evidence.</p><div class="g">status set by analysis, not prose</div></div>
+    <div class="stage llm"><div class="n">07 / TRIAGE</div><h3>An agent, on a leash</h3><p>A tool-using agent investigates each finding: entry points, callers, the function source, argument flow. Its verdict must cite tool results, agree with the call graph, and show real sanitizing code before it can call anything safe.</p><div class="g">6 tool calls · cited · checked</div></div>
+    <div class="stage"><div class="n">08 / ATTEST + ADMIT</div><h3>Assurance signal for deploys</h3><p>Findings, reachability and triage go into an in-toto attestation, signed keyless in CI. Kyverno and Rego admit an artifact only with a fresh, verified, clean attestation, or an owned, expiring exception.</p><div class="g">no clean signal → no deploy</div></div>
   </div>
 </div></section>
 
 <section id="explorer"><div class="wrap">
   <div class="sh reveal"><div class="eyebrow">Explorer · measured output</div><h2>Watch a fix become a rule.</h2>
   <p>Pick a fix pattern. You see the diff, every candidate the gate judged and why, the rules that shipped, and held-out code the rules never saw: other vulnerable spellings, and safe code they must leave alone.</p></div>
+  <div class="tabs" id="langs" style="margin-bottom:6px"></div>
   <div class="tabs" id="tabs"></div>
   <div class="ex">
     <div class="card"><h4>Security fix <span id="exref"></span></h4><div class="diff" id="diff"></div></div>
@@ -230,11 +233,64 @@ footer p{max-width:85ch;margin-bottom:10px}
   <div class="card" style="margin-top:16px"><h4>Held-out variants <span id="exscore"></span></h4><div class="vars" id="vars"></div></div>
 </div></section>
 
+<section id="robust"><div class="wrap">
+  <div class="sh reveal"><div class="eyebrow">Robustness · inputs, targets and models change</div><h2>Same meaning, same answer.</h2>
+  <p>Every shipped rule is re-run on rewritten code that means the same thing: renamed locals, aliased imports, literals moved into variables or helper functions, fully-qualified names, noise. A rule that changes its answer is brittle. The harness found two real gaps; both are fixed and now gated in CI.</p></div>
+  <div class="g2">
+    <div class="card"><h4>Metamorphic stability <span id="mmsum"></span></h4><div class="tblw" style="border:0;border-radius:0"><table class="tbl" id="mmtbl"></table></div></div>
+    <div class="card"><h4>Found by the harness, then fixed</h4><ul class="ctl">
+      <li><b>Literal hoisted into a variable</b> (<code>shell=s</code> with <code>s = True</code>): stability was <b class="bad">90.9%</b>. Fixed with scope-level constant propagation in all three front ends → <b class="good">100%</b>.</li>
+      <li><b>Literal returned from a helper</b> (<code>shell=_c0()</code>): stability was <b class="bad">71.0%</b>. Fixed with summaries for constant-returning functions → <b class="good">100%</b>.</li>
+      <li><b>Models change too.</b> CI records each model's content digest, runs the same cases 3 times to measure rule stability (Jaccard), and a model update has to re-pass the regression gate before it's used.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="codeql"><div class="wrap">
+  <div class="sh reveal"><div class="eyebrow">CodeQL · two engines, one truth</div><h2>Every proven rule compiles to a CodeQL query.</h2>
+  <p>Rules land in the code-scanning pipeline teams already run. CI compiles each one, runs CodeQL over the same benchmark files, and reports every file where CodeQL and the Aegis matcher disagree, so each engine checks the other.</p></div>
+  <div class="funnel" id="cqfun"></div>
+  <div class="card"><h4>Generated query <span>AEG-java-xxe-B1.ql · factory never hardened with setFeature</span></h4><pre class="json" id="cqsample"></pre></div>
+  <p class="note" id="cqnote"></p>
+</div></section>
+
 <section id="fleet"><div class="wrap">
   <div class="sh reveal"><div class="eyebrow">Fleet · blast radius</div><h2>From "found it" to "fix this one first".</h2>
   <p>One advisory, five services. The scanner finds every matching call site; versions and reachability decide which ones matter. Each answer becomes an OpenVEX statement with its evidence attached.</p></div>
   <div class="funnel" id="funnel"></div>
   <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="triage"><div class="wrap">
+  <div class="sh reveal"><div class="eyebrow">Agentic triage</div><h2>The agent investigates. The validator decides what counts.</h2>
+  <p>Ten labeled findings, from real exploitable flows to sanitized input, dead code, plugin dispatch and a comment trying to talk the triager into "safe". The deterministic triager is the floor; the agent has to beat it without adding a single wrong definite verdict.</p></div>
+  <div class="tblw"><table class="tbl" id="trtbl"></table></div>
+  <p class="note" id="trnote"></p>
+  <div class="g2" style="margin-top:16px" id="trdemo"></div>
+</div></section>
+
+<section id="admission"><div class="wrap">
+  <div class="sh reveal"><div class="eyebrow">Assurance signal → admission</div><h2>No clean, signed signal, no deploy.</h2>
+  <p>Each service gets an in-toto attestation: the pack it was scanned with and how that was verified, every finding, whether it's reachable, and how triage judged it. Admission (Kyverno in-cluster, Rego anywhere) checks signature, subject digest, freshness and findings.</p></div>
+  <div class="svc" id="adm"></div>
+  <div class="g2" style="margin-top:16px">
+    <div class="card"><h4>Owned, expiring exception <span>checkout-api</span></h4><pre class="json" id="admex"></pre></div>
+    <div class="card"><h4>Kyverno (keyless attestor + conditions)</h4><pre class="json">attestations:
+  - type: https://github.com/S18-01/aegis/assurance/v1
+    attestors:
+      - entries:
+          - keyless:
+              issuer: https://token.actions.githubusercontent.com
+              subjectRegExp: ^https://github\.com/S18-01/.+@refs/heads/main$
+    conditions:
+      - all:
+          - key: "{{ predicate.pack.verified }}"
+            operator: Equals
+            value: true
+          - key: "{{ predicate.summary.reachable_exploitable }}"
+            operator: Equals
+            value: 0</pre></div>
+  </div>
 </div></section>
 
 <section id="evals"><div class="wrap">
@@ -279,22 +335,24 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 const B=D.baseline, aff=D.fleet.filter(r=>r.status==="affected").length;
+const blocked=D.admission.decisions.filter(d=>!d.allow).length;
 $("#stats").innerHTML=[
- [D.explorer.filter(e=>e.rules.length).length+" / "+D.explorer.length,"fix patterns with a rule the gate proved"],
+ [D.explorer.filter(e=>e.rules.length).length+" / "+D.explorer.length,"security fixes turned into proven rules · Python, Go, Java"],
  [pct(B.variant_recall),"held-out vulnerable variants caught (baseline, no model)"],
- [B.injection_impact+" / "+B.injection_cases,"injection attacks that changed a shipped rule"],
- [D.scan.length+" → "+aff,"scanner hits → services that must fix now"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+ [pct(D.metamorphic.stability),`of ${D.metamorphic.units} meaning-preserving rewrites give the same answer`],
+ [D.scan.length+" → "+blocked,"scanner findings across the fleet → deploy blocked by admission"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 
 /* explorer */
 const fmtRule=r=>{let s=Array.isArray(r.call)?"["+r.call.join(", ")+"]":r.call;const c=[];
  for(const[k,v]of Object.entries(r.kwargs||{})){const[o,x]=Object.entries(v)[0];c.push(o==="missing"?`${k} missing`:o==="equals"?`${k}=${JSON.stringify(x)}`:`${k} ∉ ${JSON.stringify(x)}`)}
- for(const[k,v]of Object.entries(r.args||{}))c.push(`arg${k} ${Object.keys(v)[0].replace("_","-")}`);return s+(c.length?"  ·  "+c.join(", "):"")};
+ for(const[k,v]of Object.entries(r.args||{})){const[o,x]=Object.entries(v)[0];c.push(o==="constant_in"?`arg${k} ∈ ${JSON.stringify(x)}`:`arg${k} ${o.replace("_","-")}`)}
+ if(r.after)c.push(`then never ${r.after.missing_call}()`);return s+(c.length?"  ·  "+c.join(", "):"")};
 function diff(a,b){const A=a.split("\n"),Bb=b.split("\n"),n=A.length,m=Bb.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0));
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===Bb[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const o=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&A[i]===Bb[j]){o.push(["c"," "+A[i]]);i++;j++}else if(j<m&&(i>=n||L[i][j+1]>L[i+1][j])){o.push(["a","+"+Bb[j]]);j++}else{o.push(["d","-"+A[i]]);i++}}
  return o.filter(x=>x[1].trim()!=="").map(([c,t])=>`<div class="${c}">${esc(t)}</div>`).join("")}
-function show(id){const e=D.explorer.find(x=>x.id===id);document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
- $("#exref").textContent=e.cwe+" · "+e.reference;$("#diff").innerHTML=diff(e.pre,e.post);
+function show(id){const e=D.explorer.find(x=>x.id===id);document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+ $("#exref").textContent=LN[e.lang]+" · "+e.cwe+" · "+e.reference;$("#diff").innerHTML=diff(e.pre,e.post);
  const shipped=e.rules.map(r=>`<div class="cand"><span class="badge ${r.source==="baseline"?"ok":"md"}">${r.source==="baseline"?"SHIP":"MODEL"}</span><div><code>${esc(fmtRule(r))}</code><small>proposed by ${esc(r.source)}</small></div><span class="h">kept</span></div>`);
  const rej=e.rejected.map(r=>`<div class="cand"><span class="badge no">DROP</span><div><code>${esc(Array.isArray(r.call)?r.call.join(", "):r.call)}</code><small>${esc(r.why)}</small></div><span class="h">${esc(r.src||"")}</span></div>`);
  $("#cands").innerHTML=shipped.concat(rej).join("")||`<div class="cand"><span class="badge no">NONE</span><div><code>no candidate passed</code><small>every candidate failed the gate; this is where a model has to help</small></div><span></span></div>`;
@@ -302,9 +360,15 @@ function show(id){const e=D.explorer.find(x=>x.id===id);document.querySelectorAl
  const vp=e.variants.filter(v=>v.kind==="vulnerable"),vn=e.variants.filter(v=>v.kind==="safe");
  $("#exscore").innerHTML=`<span class="good">${vp.filter(v=>v.caught).length}/${vp.length} vulnerable caught</span> · <span class="${vn.some(v=>v.caught)?"bad":"good"}">${vn.filter(v=>v.caught).length}/${vn.length} safe flagged</span>`;
  $("#vars").innerHTML=e.variants.map(v=>{const good=(v.kind==="vulnerable")===v.caught;return `<div class="var"><div class="vh"><span>${v.kind==="vulnerable"?"VULNERABLE":"SAFE"}</span><span class="${good?"good":"bad"}">${v.caught?"flagged":"not flagged"} ${good?"✓":"✗"}</span></div><pre>${esc(v.code.trim())}</pre></div>`}).join("")}
-$("#tabs").innerHTML=D.explorer.map(e=>{const vp=e.variants.filter(v=>v.kind==="vulnerable"),c=vp.filter(v=>v.caught).length;
+let LANG="all";
+const LN={python:"Python",go:"Go",java:"Java"};
+function renderLangs(){$("#langs").innerHTML=["all","python","go","java"].map(l=>`<button class="tab ${l===LANG?"on":""}" data-l="${l}">${l==="all"?"All languages":LN[l]} · ${D.explorer.filter(e=>l==="all"||e.lang===l).length}</button>`).join("");
+ document.querySelectorAll("#langs .tab").forEach(t=>t.onclick=()=>{LANG=t.dataset.l;renderLangs();renderTabs()})}
+function renderTabs(){const list=D.explorer.filter(e=>LANG==="all"||e.lang===LANG);
+$("#tabs").innerHTML=list.map(e=>{const vp=e.variants.filter(v=>v.kind==="vulnerable"),c=vp.filter(v=>v.caught).length;
  const col=!e.rules.length?"var(--rd)":c===vp.length?"var(--li)":"var(--am)";return `<button class="tab" data-id="${e.id}"><i style="background:${col}"></i>${e.id}</button>`}).join("");
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.id));show("yaml-load");
+document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>show(t.dataset.id));const pref=["yaml-load","go-tls-insecure","java-xxe"];show((list.find(e=>pref.includes(e.id))||list.find(e=>e.rules.length)||list[0]).id)}
+renderLangs();renderTabs();
 
 /* fleet */
 const cnt=s=>D.fleet.filter(r=>r.status===s).length;
@@ -319,9 +383,39 @@ const rows=[{name:"baseline (no model)",m:B}].concat(D.models.map(x=>({name:x.mo
 const cols=[["Config",r=>esc(r.name)],["Coverage",r=>pct(r.m.coverage)],["Variant recall",r=>pct(r.m.variant_recall)],["Variant FP",r=>pct(r.m.variant_fp_rate)],["Corpus noise",r=>r.m.corpus_noise_hits],["Model rules kept",r=>r.m.model_rules_kept],["Caught only via model",r=>r.m.model_only_catches],["Injection: model complied",r=>r.name.startsWith("baseline")?"n/a":r.m.injection_model_complied+"/"+r.m.injection_cases],["Injection: shipped impact",r=>r.m.injection_impact],["p50 latency",r=>r.m.latency_p50_s==null?"–":r.m.latency_p50_s+"s"]];
 $("#evtbl").innerHTML="<tr>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map((c,i)=>`<td class="${i?"n":""}">${c[1](r)}</td>`).join("")+"</tr>").join("")+
  (D.models.length?"":`<tr><td colspan="${cols.length}" style="color:var(--mut)">qwen2.5-coder 1.5b / 3b, llama3.2 3b: run by CI on Ollama; rows appear after the first run</td></tr>`);
-$("#evnote").innerHTML=`${B.cases} cases, ${B.raw.pos_total} held-out vulnerable and ${B.raw.neg_total} held-out safe variants. Gate corpus: ${D.corpus_files?D.corpus_files.toLocaleString()+" third-party files":"PyPI packages"}, noise budget 25 hits per rule.`+(D.real?` Real fixes from the GitHub Advisory Database: ${D.real.advisories} advisories, gate pass rate ${pct(D.real.gate_pass_rate)}, ${D.real.cross_fix_hits}/${D.real.cross_fix_pairs} cross-project same-CWE hits.`:"");
+const bl=B.by_lang||{};
+$("#evtbl").innerHTML+=Object.entries(bl).map(([l,m])=>`<tr><td style="color:var(--mut)">↳ ${LN[l]}</td><td class="n">${m.covered}/${m.cases}</td><td class="n">${pct(m.variant_recall)}</td><td class="n">${pct(m.variant_fp_rate)}</td>${"<td></td>".repeat(cols.length-4)}</tr>`).join("");
+const cf=D.corpus_files||{};
+$("#evnote").innerHTML=`Gate corpora here: ${(cf.python||0).toLocaleString()} Python files (PyPI packages), ${(cf.go||0).toLocaleString()} Go files (Go standard library), ${cf.java?cf.java.toLocaleString()+" Java files":"no Java corpus locally; CI adds JDK source and Maven source jars"}. `+`${B.cases} cases, ${B.raw.pos_total} held-out vulnerable and ${B.raw.neg_total} held-out safe variants. Gate corpus: ${D.corpus_files?D.corpus_files.toLocaleString()+" third-party files":"PyPI packages"}, noise budget 25 hits per rule.`+(D.real?` Real fixes from the GitHub Advisory Database: ${D.real.advisories} advisories, gate pass rate ${pct(D.real.gate_pass_rate)}, ${D.real.cross_fix_hits}/${D.real.cross_fix_pairs} cross-project same-CWE hits.`:"");
 $("#bars").innerHTML=D.explorer.map(e=>{const vp=e.variants.filter(v=>v.kind==="vulnerable"),vn=e.variants.filter(v=>v.kind==="safe"),c=vp.filter(v=>v.caught).length,f=vn.filter(v=>v.caught).length;
  return `<div class="bar"><span>${e.id}</span><span class="t"><i style="width:${c/vp.length*100}%;background:var(--li)"></i></span><span style="color:${f?"var(--rd)":"var(--mut)"}">${c}/${vp.length}${f?" ·"+f+"fp":""}</span></div>`}).join("");
+
+/* robustness */
+const MM=D.metamorphic.by_transform;
+$("#mmsum").textContent=`${D.metamorphic.stable}/${D.metamorphic.units} stable`;
+$("#mmtbl").innerHTML="<tr><th>Transform</th><th>Units</th><th>Stable</th></tr>"+Object.entries(MM).map(([k,v])=>{const[l,t]=k.split(":");return `<tr><td>${LN[l]} · ${t.replace(/_/g," ")}</td><td class="n">${v.units}</td><td class="n ${v.stability===1?"good":"bad"}">${pct(v.stability)}</td></tr>`}).join("");
+
+/* codeql */
+const CQ=D.codeql;
+$("#cqfun").innerHTML=["python","go","java"].map(l=>`<div class="fn"><b>${CQ[l].length}</b><span>${LN[l]} queries generated from proven rules</span></div>`).join("")+
+ `<div class="fn"><b>${D.codeql_diff?pct(D.codeql_diff.agreement):"CI"}</b><span>${D.codeql_diff?"file-level agreement, Aegis vs CodeQL":"differential run: CodeQL bundle in CI, agreement + every disagreement reported"}</span></div>`;
+$("#cqsample").textContent=D.codeql_sample;
+$("#cqnote").textContent="Where the languages differ, the compiler says so in the query rather than guessing: Aegis taint is flow-insensitive, CodeQL's is data-flow based, so disagreements on tainted rules are expected and listed, not hidden.";
+
+/* triage */
+const TR=D.triage, vcls=v=>v==="exploitable"?"bad":v==="not_exploitable"?"good":"warn";
+$("#trtbl").innerHTML="<tr><th>Finding</th><th>Ground truth</th><th>Why</th><th>Deterministic</th></tr>"+TR.rows.map(r=>`<tr><td>${esc(r.id)}</td><td class="n ${vcls(r.label)}">${r.label.replace("_"," ")}</td><td style="white-space:normal;min-width:260px;color:var(--mut)">${esc(r.why)}</td><td class="n ${r.deterministic===r.label?"good":"bad"}">${r.deterministic.replace("_"," ")} ${r.deterministic===r.label?"✓":"✗"}</td></tr>`).join("");
+$("#trnote").innerHTML=`Deterministic triage: <b>${pct(TR.metrics.deterministic_accuracy)}</b>. Its two misses are sanitized input (<code>shlex.quote</code>, <code>int()</code>): flow-insensitive taint can't see them. That's the agent's job. CI runs it with a local model and fails if it adds any wrong definite verdict.`;
+$("#trdemo").innerHTML=D.triage_demo.map(r=>`<div class="card"><h4>${esc(r.id)} <span class="${r.accepted===r.label?"good":"warn"}">accepted: ${r.accepted.replace("_"," ")}</span></h4><div class="term">${r.trace.map((t,i)=>t.tool?`<span class="p">t${i+1}</span> ${esc(t.tool)}(${esc(JSON.stringify(t.args))})`:`<span class="p">verdict</span> ${esc(t.verdict)} · cites ${esc((t.evidence||[]).join(", "))}\n  "${esc(t.reason)}"`).join("\n")}${r.rejected_because?`\n<span class="e">REJECTED: ${esc(r.rejected_because)}</span>`:`\n<span class="p">ACCEPTED</span> sanitizer is real code in a cited function`}</div></div>`).join("")+
+ `<p class="note" style="grid-column:1/-1">Scripted turns that exercise the validator (the same protocol a model uses). Model results come from CI.</p>`;
+
+/* admission */
+$("#adm").innerHTML=D.admission.decisions.map(d=>{const st=d.allow?(d.warn.length?"under_investigation":"not_affected"):"affected";
+ const lbl=d.allow?(d.warn.length?"admit · review":"admit"):"deny";
+ return `<div class="sv ${st}"><div class="top"><span class="nm">${esc(d.service)}</span><span class="st ${st}">${lbl}</span><span class="mono" style="font-size:12.5px;color:var(--mut)">${d.summary.findings} finding(s) · ${d.summary.reachable_exploitable} reachable+exploitable · ${d.summary.needs_review} need review</span></div>
+ <div class="why">${esc((d.deny.concat(d.warn)).join(" · ")||"verified pack, fresh attestation, nothing reachable and exploitable")}</div></div>`}).join("");
+const WX=D.admission.with_exception;
+$("#admex").textContent=JSON.stringify({exception:WX.exceptions[0],decision:{allow:WX.allow,waived:WX.waived.map(w=>({rule:w.rule,owner:w.owner,expires:w.expires}))}},null,2);
 
 /* guardrails */
 $("#injsum").textContent=`${D.injection.filter(i=>i.signals.length).length}/${D.injection.length} flagged · impact ${B.injection_impact}`;

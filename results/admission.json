@@ -1,0 +1,134 @@
+{
+  "decisions": [
+    {
+      "service": "checkout-api",
+      "summary": {
+        "findings": 1,
+        "needs_review": 0,
+        "reachable_exploitable": 1
+      },
+      "findings": [
+        {
+          "file": "checkout/config.py",
+          "line": 9,
+          "reachability_analysed": true,
+          "reachable": true,
+          "rule": "AEG-yaml-load-B2",
+          "triage": "exploitable"
+        }
+      ],
+      "allow": false,
+      "deny": [
+        "reachable exploitable finding AEG-yaml-load-B2 at checkout/config.py:9 (no exception)"
+      ],
+      "warn": [],
+      "waived": []
+    },
+    {
+      "service": "ledger-java",
+      "summary": {
+        "findings": 1,
+        "needs_review": 1,
+        "reachable_exploitable": 0
+      },
+      "findings": [
+        {
+          "file": "src/Importer.java",
+          "line": 8,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-java-xxe-B1",
+          "triage": "needs_review"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [
+        "finding AEG-java-xxe-B1 at src/Importer.java:8 needs review"
+      ],
+      "waived": []
+    },
+    {
+      "service": "payments-go",
+      "summary": {
+        "findings": 2,
+        "needs_review": 2,
+        "reachable_exploitable": 0
+      },
+      "findings": [
+        {
+          "file": "main.go",
+          "line": 19,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-go-http-no-timeout-B1",
+          "triage": "needs_review"
+        },
+        {
+          "file": "main.go",
+          "line": 10,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-go-tls-insecure-B3",
+          "triage": "needs_review"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [
+        "finding AEG-go-http-no-timeout-B1 at main.go:19 needs review",
+        "finding AEG-go-tls-insecure-B3 at main.go:10 needs review"
+      ],
+      "waived": []
+    },
+    {
+      "service": "search-api",
+      "summary": {
+        "findings": 1,
+        "needs_review": 0,
+        "reachable_exploitable": 0
+      },
+      "findings": [
+        {
+          "file": "api.py",
+          "line": 9,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "AEG-yaml-load-B2",
+          "triage": "not_exploitable"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [],
+      "waived": []
+    }
+  ],
+  "with_exception": {
+    "exceptions": [
+      {
+        "rule": "AEG-yaml-load-B2",
+        "file": "checkout/config.py",
+        "owner": "team-checkout",
+        "expires": "2027-01-15T00:00:00+00:00",
+        "ticket": "SEC-1182"
+      }
+    ],
+    "allow": true,
+    "deny": [],
+    "warn": [],
+    "waived": [
+      {
+        "file": "checkout/config.py",
+        "line": 9,
+        "reachability_analysed": true,
+        "reachable": true,
+        "rule": "AEG-yaml-load-B2",
+        "triage": "exploitable",
+        "owner": "team-checkout",
+        "expires": "2027-01-15T00:00:00+00:00",
+        "ticket": "SEC-1182"
+      }
+    ]
+  }
+}

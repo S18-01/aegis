@@ -15,8 +15,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
       - run: pip install pytest cryptography
       - run: python -m pytest -q
+      - name: Admission policy tests (OPA)
+        run: |
+          curl -sSfL -o /usr/local/bin/opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static
+          chmod +x /usr/local/bin/opa
+          opa test policy/ -v
+      - name: Metamorphic robustness (rules must not change answer on meaning-preserving rewrites)
+        run: |
+          python -m aegis eval --corpus --go-corpus --java-corpus --out results/baseline-nocorpus.json > /dev/null
+          python -m aegis metamorphic results/baseline-nocorpus.json --out results/metamorphic.json
+          python -c "import json,sys; m=json.load(open('results/metamorphic.json'))['metrics']; print(m['stability']); sys.exit(m['stability'] < 0.98)"
 
   corpus:
     runs-on: ubuntu-latest
@@ -29,18 +43,26 @@ jobs:
           pip install --quiet --no-compile --target corpus -r bench/corpus-requirements.txt
           pip freeze --path corpus > corpus-freeze.txt
           find corpus -name '*.py' | wc -l
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: Go and Java corpora (Go modules from bench/corpus-go.txt, JDK source + Maven source jars)
+        run: |
+          ./tools/fetch_jvm_go_corpus.sh corpus-go corpus-java
+          echo "go files: $(find corpus-go -name '*.go' | wc -l)  java files: $(find corpus-java -name '*.java' | wc -l)"
       - uses: actions/upload-artifact@v4
         with:
           name: corpus
           path: |
             corpus
+            corpus-go
+            corpus-java
             corpus-freeze.txt
           retention-days: 3
 
   eval:
     needs: [test, corpus]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -55,6 +77,10 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
         with: { name: corpus }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
       - name: Start Ollama and pull ${{ matrix.config.model }}
         if: matrix.config.model != ''
         run: |
@@ -68,13 +94,45 @@ jobs:
           AEGIS_LLM_MODEL: ${{ matrix.config.model }}
         run: |
           MODEL_FLAG=""; [ -n "${{ matrix.config.model }}" ] && MODEL_FLAG="--model"
-          python -m aegis eval $MODEL_FLAG --corpus corpus --audit results/audit-${{ matrix.config.name }}.jsonl \
+          [ "${{ matrix.config.name }}" = "qwen2.5-coder-3b" ] && MODEL_FLAG="$MODEL_FLAG --stability 3"
+          python -m aegis eval $MODEL_FLAG --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --audit results/audit-${{ matrix.config.name }}.jsonl \
             --out results/${{ matrix.config.name }}.json
           cp corpus-freeze.txt results/corpus-freeze.txt
       - uses: actions/upload-artifact@v4
         with:
           name: eval-${{ matrix.config.name }}
           path: results/
+
+  triage-agent:
+    # Agentic exploit triage on the labeled benchmark: deterministic vs. model-in-the-loop.
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags && break; sleep 2; done
+          ollama pull qwen2.5-coder:3b
+      - name: Triage
+        env: { AEGIS_LLM_URL: "http://localhost:11434/v1", AEGIS_LLM_MODEL: "qwen2.5-coder:3b" }
+        run: |
+          python -m aegis triage --out results/triage-deterministic.json
+          python -m aegis triage --model --out results/triage-qwen2.5-coder-3b.json
+          python - <<'PY'
+          import json
+          d = json.load(open("results/triage-deterministic.json"))["metrics"]
+          m = json.load(open("results/triage-qwen2.5-coder-3b.json"))["metrics"]
+          print("deterministic", d); print("with agent", m)
+          # the agent may abstain more, but must never add wrong definite verdicts
+          assert m["accepted_wrong_definite"] <= d["deterministic_wrong_definite"], "agent made triage worse"
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: triage, path: results/ }
 
   real-fixes:
     needs: [test, corpus]
@@ -134,6 +192,42 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: report, path: results/ }
 
+  codeql-differential:
+    # Compile proven rules to CodeQL, run both engines on the same files, report disagreements.
+    needs: [test, corpus]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/download-artifact@v4
+        with: { name: corpus }
+      - name: Install CodeQL bundle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download -R github/codeql-action --pattern 'codeql-bundle-linux64.tar.gz' -D /tmp
+          tar -xzf /tmp/codeql-bundle-linux64.tar.gz -C /opt
+          echo /opt/codeql >> "$GITHUB_PATH"
+      - name: Build the rule pack
+        run: python -m aegis release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
+      - name: Compile, run, diff
+        run: ./tools/codeql_ci.sh
+      - run: cat results/codeql-diff.json | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codeql-differential
+          path: |
+            results/codeql-diff.json
+            build/ql/
+            build/codeql-*.sarif
+            build/codeql-compiled.json
+
   release-pack:
     # Signed rule pack, keyless (Sigstore) with this workflow's identity.
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
@@ -148,9 +242,13 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
         with: { name: corpus }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
       - uses: sigstore/cosign-installer@v3
-      - name: Derive, gate and build the pack
-        run: python -m aegis release --corpus corpus --out pack.json
+      - name: Derive, gate and build the pack (Python, Go, Java)
+        run: python -m aegis release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
       - name: Sign (keyless)
         run: cosign sign-blob --yes --bundle pack.sigstore.json pack.json
       - name: Verify as a consumer would, pinning the signer
@@ -161,6 +259,27 @@ jobs:
           echo "--- a tampered pack must be refused"
           sed 's/"equals": true/"equals": false/' pack.json > tampered.json
           if python -m aegis pack verify tampered.json --bundle pack.sigstore.json --identity "$ID"; then exit 1; fi
+      - name: Assurance attestation per service (keyless in-toto), then admission
+        run: |
+          python -m aegis fleet examples/fleet examples/advisories/*.json --out fleet.json > /dev/null
+          for s in checkout-api search-api payments-go ledger-java; do
+            python -m aegis attest create --service $s --subject-dir examples/fleet/$s --pack pack.json \
+              --pack-verification "sigstore:$ID" --sarif aegis.sarif --fleet fleet.json --out pred-$s.json
+            python -c "import json;json.dump(json.load(open('pred-$s.json'))['predicate'],open('p-$s.json','w'))"
+            tar -C examples/fleet -cf $s.tar $s
+            cosign attest-blob --yes --type https://github.com/S18-01/aegis/assurance/v1 \
+              --predicate p-$s.json --bundle att-$s.sigstore.json $s.tar
+            cosign verify-blob-attestation --bundle att-$s.sigstore.json --type https://github.com/S18-01/aegis/assurance/v1 \
+              --certificate-identity "$ID" --certificate-oidc-issuer https://token.actions.githubusercontent.com $s.tar
+          done
+          # admission decision from the same predicate (Rego)
+          curl -sSfL -o opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static && chmod +x opa
+          for s in checkout-api search-api; do
+            python -c "import json,time;st=json.load(open('pred-$s.json'));print(json.dumps({'statement':st,'exceptions':[],'now_ns':time.time_ns()}))" > in-$s.json
+            echo "$s: $(./opa eval -d policy/aegis.rego -i in-$s.json 'data.aegis.admission' -f raw | head -c 400)"
+          done
+        env:
+          ID: https://github.com/${{ github.workflow_ref }}
       - uses: actions/upload-artifact@v4
         with:
           name: signed-pack
@@ -168,3 +287,5 @@ jobs:
             pack.json
             pack.sigstore.json
             aegis.sarif
+            att-*.sigstore.json
+            pred-*.json

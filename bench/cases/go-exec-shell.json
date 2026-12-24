@@ -1,0 +1,18 @@
+{
+  "id": "go-exec-shell",
+  "lang": "go",
+  "cwe": "CWE-78",
+  "title": "Command run through a shell with dynamic input",
+  "reference": "OS command injection class",
+  "pre": "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc thumb(name string) error {\n\treturn exec.Command(\"sh\", \"-c\", \"convert \"+name+\" t.png\").Run()\n}\n",
+  "post": "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc thumb(name string) error {\n\treturn exec.Command(\"convert\", name, \"t.png\").Run()\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc run(cmd string) {\n\texec.Command(\"sh\", \"-c\", cmd).Output()\n}\n",
+    "package main\n\nimport (\n\t\"context\"\n\t\"os/exec\"\n)\n\nfunc run(ctx context.Context, cmd string) {\n\texec.CommandContext(ctx, \"bash\", \"-c\", cmd).Run()\n}\n",
+    "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc run(cmd string) {\n\texec.Command(\"/bin/sh\", \"-c\", cmd).Run()\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc run(f string) {\n\texec.Command(\"ls\", \"-la\", f).Run()\n}\n",
+    "package main\n\nimport (\n\t\"os/exec\"\n)\n\nfunc run() {\n\texec.Command(\"git\", \"status\").Run()\n}\n"
+  ]
+}

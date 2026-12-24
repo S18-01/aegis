@@ -1,0 +1,14 @@
+{
+  "id": "route-to-yaml",
+  "label": "exploitable",
+  "why": "request body flows through two helpers into yaml.load",
+  "files": {
+    "app.py": "from flask import Flask, request\nimport yaml\napp = Flask(__name__)\n\n\ndef parse(body):\n    return load_doc(body)\n\n\ndef load_doc(text):\n    return yaml.load(text, Loader=yaml.FullLoader)\n\n\n@app.route('/import', methods=['POST'])\ndef imp():\n    return parse(request.data)\n"
+  },
+  "finding": {
+    "file": "app.py",
+    "line": 11,
+    "call": "yaml.load",
+    "rule": "AEG-yaml-load"
+  }
+}

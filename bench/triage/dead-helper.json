@@ -1,0 +1,14 @@
+{
+  "id": "dead-helper",
+  "label": "not_exploitable",
+  "why": "the only call site is in a function nothing calls",
+  "files": {
+    "worker.py": "import pickle\n\n\ndef run(path):\n    return open(path).read()\n\n\ndef legacy(blob):\n    return pickle.loads(blob)\n\n\nif __name__ == '__main__':\n    import sys\n    print(run(sys.argv[1]))\n"
+  },
+  "finding": {
+    "file": "worker.py",
+    "line": 9,
+    "call": "pickle.loads",
+    "rule": "AEG-pickle-loads"
+  }
+}

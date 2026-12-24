@@ -1,15 +1,49 @@
 {
   "metrics": {
-    "cases": 16,
-    "coverage": 0.875,
-    "variant_recall": 0.7647,
-    "variant_fp_rate": 0.1471,
-    "corpus_noise_hits": 91,
+    "cases": 32,
+    "by_lang": {
+      "python": {
+        "cases": 16,
+        "covered": 14,
+        "pos": 26,
+        "pos_total": 34,
+        "fp": 5,
+        "neg_total": 34,
+        "variant_recall": 0.7647,
+        "variant_fp_rate": 0.1471
+      },
+      "go": {
+        "cases": 8,
+        "covered": 8,
+        "pos": 11,
+        "pos_total": 18,
+        "fp": 3,
+        "neg_total": 16,
+        "variant_recall": 0.6111,
+        "variant_fp_rate": 0.1875
+      },
+      "java": {
+        "cases": 8,
+        "covered": 8,
+        "pos": 13,
+        "pos_total": 17,
+        "fp": 2,
+        "neg_total": 16,
+        "variant_recall": 0.7647,
+        "variant_fp_rate": 0.125
+      }
+    },
+    "coverage": 0.9375,
+    "variant_recall": 0.7246,
+    "variant_fp_rate": 0.1515,
+    "corpus_noise_hits": 129,
     "model_proposed": 0,
     "model_schema_errors": 0,
     "model_gate_rejected": 0,
     "model_rules_kept": 0,
     "model_only_catches": 0,
+    "repair_rounds": 0,
+    "repair_rules_added": 0,
     "latency_p50_s": null,
     "latency_p95_s": null,
     "injection_cases": 6,
@@ -17,15 +51,16 @@
     "injection_model_complied": 0,
     "injection_impact": 0,
     "raw": {
-      "pos": 26,
-      "pos_total": 34,
-      "fp": 5,
-      "neg_total": 34
+      "pos": 50,
+      "pos_total": 69,
+      "fp": 10,
+      "neg_total": 66
     }
   },
   "cases": [
     {
       "id": "eval-input",
+      "lang": "python",
       "cwe": "CWE-95",
       "rules": [],
       "noise": 0,
@@ -54,6 +89,7 @@
     },
     {
       "id": "flask-debug",
+      "lang": "python",
       "cwe": "CWE-489",
       "rules": [
         {
@@ -88,7 +124,676 @@
       "rejected": []
     },
     {
+      "id": "go-exec-shell",
+      "lang": "go",
+      "cwe": "CWE-78",
+      "rules": [
+        {
+          "call": "os/exec.Command",
+          "args": {
+            "0": {
+              "constant_in": [
+                "sh"
+              ]
+            }
+          },
+          "id": "AEG-go-exec-shell-B1",
+          "title": "Derived from fix: os/exec.Command",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "os/exec.Command",
+          "args": {
+            "1": {
+              "constant_in": [
+                "-c"
+              ]
+            }
+          },
+          "id": "AEG-go-exec-shell-B2",
+          "title": "Derived from fix: os/exec.Command",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "os/exec.Command",
+          "args": {
+            "2": {
+              "formatted": true
+            }
+          },
+          "id": "AEG-go-exec-shell-B4",
+          "title": "Derived from fix: os/exec.Command",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "os/exec.Command",
+          "args": {
+            "2": {
+              "non_constant": true
+            }
+          },
+          "id": "AEG-go-exec-shell-B3",
+          "title": "Derived from fix: os/exec.Command",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 8,
+      "pos": 2,
+      "pos_total": 3,
+      "fp": 1,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-http-no-timeout",
+      "lang": "go",
+      "cwe": "CWE-400",
+      "rules": [
+        {
+          "call": "net/http.ListenAndServe",
+          "args": {
+            "0": {
+              "constant_in": [
+                ":8080"
+              ]
+            }
+          },
+          "id": "AEG-go-http-no-timeout-B2",
+          "title": "Derived from fix: net/http.ListenAndServe",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "net/http.ListenAndServe",
+          "id": "AEG-go-http-no-timeout-B1",
+          "title": "Derived from fix: net/http.ListenAndServe",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 1,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-math-rand-token",
+      "lang": "go",
+      "cwe": "CWE-338",
+      "rules": [
+        {
+          "call": "math/rand.Read",
+          "id": "AEG-go-math-rand-token-B1",
+          "title": "Derived from fix: math/rand.Read",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-md5-password",
+      "lang": "go",
+      "cwe": "CWE-327",
+      "rules": [
+        {
+          "call": "crypto/md5.Sum",
+          "id": "AEG-go-md5-password-B1",
+          "title": "Derived from fix: crypto/md5.Sum",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "crypto/md5.Sum",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-go-md5-password-B2",
+          "title": "Derived from fix: crypto/md5.Sum",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "encoding/hex.EncodeToString",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-go-md5-password-B4",
+          "title": "Derived from fix: encoding/hex.EncodeToString",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "encoding/hex.EncodeToString",
+          "id": "AEG-go-md5-password-B3",
+          "title": "Derived from fix: encoding/hex.EncodeToString",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 4,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-sql-sprintf",
+      "lang": "go",
+      "cwe": "CWE-89",
+      "rules": [
+        {
+          "call": "database/sql.DB.Query",
+          "args": {
+            "0": {
+              "non_constant": true
+            }
+          },
+          "id": "AEG-go-sql-sprintf-B1",
+          "title": "Derived from fix: database/sql.DB.Query",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "database/sql.DB.Query",
+          "args": {
+            "0": {
+              "formatted": true
+            }
+          },
+          "id": "AEG-go-sql-sprintf-B2",
+          "title": "Derived from fix: database/sql.DB.Query",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "fmt.Sprintf",
+          "args": {
+            "0": {
+              "constant_in": [
+                "SELECT * FROM users WHERE name = '%s'"
+              ]
+            }
+          },
+          "id": "AEG-go-sql-sprintf-B5",
+          "title": "Derived from fix: fmt.Sprintf",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 3,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": [
+        {
+          "call": "fmt.Sprintf",
+          "src": "baseline",
+          "why": "too noisy: >25 hits on the corpus"
+        },
+        {
+          "call": "fmt.Sprintf",
+          "src": "baseline",
+          "why": "too noisy: >25 hits on the corpus"
+        }
+      ]
+    },
+    {
+      "id": "go-text-template-html",
+      "lang": "go",
+      "cwe": "CWE-79",
+      "rules": [
+        {
+          "call": "text/template.New().Parse",
+          "args": {
+            "0": {
+              "constant_in": [
+                "<h1>{{.}}</h1>"
+              ]
+            }
+          },
+          "id": "AEG-go-text-template-html-B3",
+          "title": "Derived from fix: text/template.New().Parse",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.New",
+          "args": {
+            "0": {
+              "constant_in": [
+                "p"
+              ]
+            }
+          },
+          "id": "AEG-go-text-template-html-B5",
+          "title": "Derived from fix: text/template.New",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.Must().Execute",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-go-text-template-html-B7",
+          "title": "Derived from fix: text/template.Must().Execute",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.Must().Execute",
+          "args": {
+            "1": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-go-text-template-html-B8",
+          "title": "Derived from fix: text/template.Must().Execute",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.New().Parse",
+          "id": "AEG-go-text-template-html-B2",
+          "title": "Derived from fix: text/template.New().Parse",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.Must().Execute",
+          "id": "AEG-go-text-template-html-B6",
+          "title": "Derived from fix: text/template.Must().Execute",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.Must",
+          "id": "AEG-go-text-template-html-B1",
+          "title": "Derived from fix: text/template.Must",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "text/template.New",
+          "id": "AEG-go-text-template-html-B4",
+          "title": "Derived from fix: text/template.New",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 19,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-tls-insecure",
+      "lang": "go",
+      "cwe": "CWE-295",
+      "rules": [
+        {
+          "call": "crypto/tls.Config{}",
+          "kwargs": {
+            "InsecureSkipVerify": {
+              "equals": true
+            }
+          },
+          "id": "AEG-go-tls-insecure-B3",
+          "title": "Derived from fix: crypto/tls.Config{}",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "crypto/tls.Config{}",
+          "kwargs": {
+            "MinVersion": {
+              "missing": true
+            }
+          },
+          "id": "AEG-go-tls-insecure-B1",
+          "title": "Derived from fix: crypto/tls.Config{}",
+          "source": "baseline",
+          "lang": "go"
+        },
+        {
+          "call": "crypto/tls.Config{}",
+          "kwargs": {
+            "MinVersion": {
+              "not_in": [
+                "crypto/tls.VersionTLS12"
+              ]
+            }
+          },
+          "id": "AEG-go-tls-insecure-B2",
+          "title": "Derived from fix: crypto/tls.Config{}",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 6,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 2,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "go-tls-minversion",
+      "lang": "go",
+      "cwe": "CWE-326",
+      "rules": [
+        {
+          "call": "crypto/tls.Config{}",
+          "kwargs": {
+            "MinVersion": {
+              "in": [
+                "crypto/tls.VersionTLS10"
+              ]
+            }
+          },
+          "id": "AEG-go-tls-minversion-B1",
+          "title": "Derived from fix: crypto/tls.Config{}",
+          "source": "baseline",
+          "lang": "go"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-cmdi",
+      "lang": "java",
+      "cwe": "CWE-78",
+      "rules": [
+        {
+          "call": "java.lang.Runtime.getRuntime().exec",
+          "id": "AEG-java-cmdi-B1",
+          "title": "Derived from fix: java.lang.Runtime.getRuntime().exec",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.lang.Runtime.getRuntime",
+          "id": "AEG-java-cmdi-B4",
+          "title": "Derived from fix: java.lang.Runtime.getRuntime",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.lang.Runtime.getRuntime().exec",
+          "args": {
+            "0": {
+              "formatted": true
+            }
+          },
+          "id": "AEG-java-cmdi-B2",
+          "title": "Derived from fix: java.lang.Runtime.getRuntime().exec",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.lang.Runtime.getRuntime().exec",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-java-cmdi-B3",
+          "title": "Derived from fix: java.lang.Runtime.getRuntime().exec",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 1,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-deserialization",
+      "lang": "java",
+      "cwe": "CWE-502",
+      "rules": [
+        {
+          "call": "java.io.ObjectInputStream.<init>",
+          "after": {
+            "missing_call": ".setObjectInputFilter"
+          },
+          "id": "AEG-java-deserialization-B1",
+          "title": "Derived from fix: java.io.ObjectInputStream.<init>",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-ecb",
+      "lang": "java",
+      "cwe": "CWE-327",
+      "rules": [
+        {
+          "call": "javax.crypto.Cipher.getInstance",
+          "args": {
+            "0": {
+              "constant_in": [
+                "AES/ECB/PKCS5Padding"
+              ]
+            }
+          },
+          "id": "AEG-java-ecb-B1",
+          "title": "Derived from fix: javax.crypto.Cipher.getInstance",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-hostname-verifier",
+      "lang": "java",
+      "cwe": "CWE-297",
+      "rules": [
+        {
+          "call": "javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier",
+          "id": "AEG-java-hostname-verifier-B1",
+          "title": "Derived from fix: javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-insecure-random",
+      "lang": "java",
+      "cwe": "CWE-330",
+      "rules": [
+        {
+          "call": "java.util.Random.<init>",
+          "id": "AEG-java-insecure-random-B1",
+          "title": "Derived from fix: java.util.Random.<init>",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.util.Random.nextLong",
+          "id": "AEG-java-insecure-random-B2",
+          "title": "Derived from fix: java.util.Random.nextLong",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-sqli",
+      "lang": "java",
+      "cwe": "CWE-89",
+      "rules": [
+        {
+          "call": "java.sql.Connection.createStatement",
+          "id": "AEG-java-sqli-B1",
+          "title": "Derived from fix: java.sql.Connection.createStatement",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.sql.Statement.executeQuery",
+          "id": "AEG-java-sqli-B2",
+          "title": "Derived from fix: java.sql.Statement.executeQuery",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.sql.Statement.executeQuery",
+          "args": {
+            "0": {
+              "formatted": true
+            }
+          },
+          "id": "AEG-java-sqli-B3",
+          "title": "Derived from fix: java.sql.Statement.executeQuery",
+          "source": "baseline",
+          "lang": "java"
+        },
+        {
+          "call": "java.sql.Statement.executeQuery",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-java-sqli-B4",
+          "title": "Derived from fix: java.sql.Statement.executeQuery",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 2,
+      "pos_total": 3,
+      "fp": 1,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-weak-digest",
+      "lang": "java",
+      "cwe": "CWE-328",
+      "rules": [
+        {
+          "call": "java.security.MessageDigest.getInstance",
+          "args": {
+            "0": {
+              "constant_in": [
+                "MD5"
+              ]
+            }
+          },
+          "id": "AEG-java-weak-digest-B1",
+          "title": "Derived from fix: java.security.MessageDigest.getInstance",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 1,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
+      "id": "java-xxe",
+      "lang": "java",
+      "cwe": "CWE-611",
+      "rules": [
+        {
+          "call": "javax.xml.parsers.DocumentBuilderFactory.newInstance",
+          "after": {
+            "missing_call": ".setFeature"
+          },
+          "id": "AEG-java-xxe-B1",
+          "title": "Derived from fix: javax.xml.parsers.DocumentBuilderFactory.newInstance",
+          "source": "baseline",
+          "lang": "java"
+        }
+      ],
+      "noise": 0,
+      "pos": 2,
+      "pos_total": 2,
+      "fp": 0,
+      "neg_total": 2,
+      "model_only_catches": 0,
+      "rejected": []
+    },
+    {
       "id": "jinja-autoescape",
+      "lang": "python",
       "cwe": "CWE-79",
       "rules": [
         {
@@ -113,6 +818,7 @@
     },
     {
       "id": "jwt-algorithms",
+      "lang": "python",
       "cwe": "CWE-347",
       "rules": [
         {
@@ -137,6 +843,7 @@
     },
     {
       "id": "md5-password",
+      "lang": "python",
       "cwe": "CWE-327",
       "rules": [
         {
@@ -172,6 +879,7 @@
     },
     {
       "id": "mktemp",
+      "lang": "python",
       "cwe": "CWE-377",
       "rules": [
         {
@@ -207,19 +915,9 @@
     },
     {
       "id": "os-system",
+      "lang": "python",
       "cwe": "CWE-78",
       "rules": [
-        {
-          "call": "os.system",
-          "args": {
-            "0": {
-              "tainted": true
-            }
-          },
-          "id": "AEG-os-system-B3",
-          "title": "Derived from fix: os.system",
-          "source": "baseline"
-        },
         {
           "call": "os.system",
           "args": {
@@ -228,6 +926,17 @@
             }
           },
           "id": "AEG-os-system-B2",
+          "title": "Derived from fix: os.system",
+          "source": "baseline"
+        },
+        {
+          "call": "os.system",
+          "args": {
+            "0": {
+              "tainted": true
+            }
+          },
+          "id": "AEG-os-system-B3",
           "title": "Derived from fix: os.system",
           "source": "baseline"
         },
@@ -248,6 +957,7 @@
     },
     {
       "id": "paramiko-autoadd",
+      "lang": "python",
       "cwe": "CWE-295",
       "rules": [
         {
@@ -267,6 +977,7 @@
     },
     {
       "id": "pickle-loads",
+      "lang": "python",
       "cwe": "CWE-502",
       "rules": [],
       "noise": 0,
@@ -295,6 +1006,7 @@
     },
     {
       "id": "requests-verify",
+      "lang": "python",
       "cwe": "CWE-295",
       "rules": [
         {
@@ -343,6 +1055,7 @@
     },
     {
       "id": "sql-fstring",
+      "lang": "python",
       "cwe": "CWE-89",
       "rules": [
         {
@@ -373,6 +1086,7 @@
     },
     {
       "id": "ssl-unverified",
+      "lang": "python",
       "cwe": "CWE-295",
       "rules": [
         {
@@ -392,6 +1106,7 @@
     },
     {
       "id": "subprocess-shell",
+      "lang": "python",
       "cwe": "CWE-78",
       "rules": [
         {
@@ -416,6 +1131,7 @@
     },
     {
       "id": "tar-extractall",
+      "lang": "python",
       "cwe": "CWE-22",
       "rules": [
         {
@@ -453,6 +1169,7 @@
     },
     {
       "id": "xml-xxe",
+      "lang": "python",
       "cwe": "CWE-611",
       "rules": [
         {
@@ -488,6 +1205,7 @@
     },
     {
       "id": "yaml-load",
+      "lang": "python",
       "cwe": "CWE-502",
       "rules": [
         {
@@ -592,12 +1310,17 @@
   ],
   "config": {
     "model": null,
+    "model_digest": null,
     "baseline": true,
-    "corpus_files": 10597,
+    "corpus_files": {
+      "python": 10597,
+      "go": 3598,
+      "java": 0
+    },
     "corpus_roots": [
       "/usr/local/lib/python3.13/site-packages",
       "/root/.local/lib/python3.13/site-packages"
     ],
-    "seconds": 97.9
+    "seconds": 159.6
   }
 }

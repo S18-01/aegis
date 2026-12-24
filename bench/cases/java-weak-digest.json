@@ -1,0 +1,17 @@
+{
+  "id": "java-weak-digest",
+  "lang": "java",
+  "cwe": "CWE-328",
+  "title": "MD5 message digest",
+  "reference": "Weak hash class",
+  "pre": "import java.security.MessageDigest;\n\nclass C {\n  byte[] h(byte[] pw) throws Exception {\n    return MessageDigest.getInstance(\"MD5\").digest(pw);\n  }\n}\n",
+  "post": "import java.security.MessageDigest;\n\nclass C {\n  byte[] h(byte[] pw) throws Exception {\n    return MessageDigest.getInstance(\"SHA-256\").digest(pw);\n  }\n}\n",
+  "variants_pos": [
+    "import java.security.MessageDigest;\n\nclass C {\n  void h() throws Exception {\n    MessageDigest md = MessageDigest.getInstance(\"MD5\");\n  }\n}\n",
+    "\nclass C {\n  void h() throws Exception {\n    java.security.MessageDigest.getInstance(\"SHA1\");\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import java.security.MessageDigest;\n\nclass C {\n  void h() throws Exception {\n    MessageDigest.getInstance(\"SHA-512\");\n  }\n}\n",
+    "import java.security.MessageDigest;\n\nclass C {\n  void h() throws Exception {\n    MessageDigest.getInstance(\"SHA3-256\");\n  }\n}\n"
+  ]
+}

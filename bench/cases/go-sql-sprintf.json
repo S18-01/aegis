@@ -1,0 +1,18 @@
+{
+  "id": "go-sql-sprintf",
+  "lang": "go",
+  "cwe": "CWE-89",
+  "title": "SQL built with fmt.Sprintf",
+  "reference": "SQL injection class",
+  "pre": "package main\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n)\n\nfunc find(db *sql.DB, name string) (*sql.Rows, error) {\n\treturn db.Query(fmt.Sprintf(\"SELECT * FROM users WHERE name = '%s'\", name))\n}\n",
+  "post": "package main\n\nimport (\n\t\"database/sql\"\n)\n\nfunc find(db *sql.DB, name string) (*sql.Rows, error) {\n\treturn db.Query(\"SELECT * FROM users WHERE name = $1\", name)\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"database/sql\"\n)\n\nfunc del(db *sql.DB, id string) {\n\tdb.Exec(\"DELETE FROM t WHERE id = \" + id)\n}\n",
+    "package main\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n)\n\nfunc one(db *sql.DB, id string) {\n\tdb.QueryRow(fmt.Sprintf(\"SELECT n FROM t WHERE id=%s\", id))\n}\n",
+    "package main\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n)\n\nfunc q(db *sql.DB, id string) {\n\tdb.Query(fmt.Sprintf(\"SELECT * FROM t WHERE id=%s\", id))\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"database/sql\"\n)\n\nfunc q(db *sql.DB, id string) {\n\tdb.Query(\"SELECT * FROM t WHERE id=$1\", id)\n}\n",
+    "package main\n\nimport (\n\t\"database/sql\"\n)\n\nfunc q(db *sql.DB) {\n\tdb.Exec(\"VACUUM\")\n}\n"
+  ]
+}

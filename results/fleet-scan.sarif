@@ -9,6 +9,69 @@
           "informationUri": "https://github.com/S18-01/aegis",
           "rules": [
             {
+              "id": "AEG-go-http-no-timeout-B1",
+              "name": "AEG-go-http-no-timeout-B1",
+              "shortDescription": {
+                "text": "HTTP server without timeouts"
+              },
+              "properties": {
+                "cwe": "CWE-400",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "go-http-no-timeout",
+                  "reference": "Slowloris / resource exhaustion class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 1
+                  }
+                }
+              }
+            },
+            {
+              "id": "AEG-go-tls-insecure-B3",
+              "name": "AEG-go-tls-insecure-B3",
+              "shortDescription": {
+                "text": "TLS certificate verification disabled"
+              },
+              "properties": {
+                "cwe": "CWE-295",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "go-tls-insecure",
+                  "reference": "crypto/tls InsecureSkipVerify class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 2
+                  }
+                }
+              }
+            },
+            {
+              "id": "AEG-java-xxe-B1",
+              "name": "AEG-java-xxe-B1",
+              "shortDescription": {
+                "text": "XML parser factory not hardened"
+              },
+              "properties": {
+                "cwe": "CWE-611",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "java-xxe",
+                  "reference": "XXE class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 0
+                  }
+                }
+              }
+            },
+            {
               "id": "AEG-yaml-load-B2",
               "name": "AEG-yaml-load-B2",
               "shortDescription": {
@@ -33,8 +96,8 @@
         }
       },
       "properties": {
-        "pack_digest": "sha256:f3e8c741653e19f80f266937b8c95f01d857006eb5e7bf56c21293e9f1359214",
-        "pack_verification": "UNVERIFIED (--allow-unsigned)"
+        "pack_digest": "sha256:f63c515b40f9d03293cb950dff37bb67a0b56dcbe49527a2c9715172fed4a655",
+        "pack_verification": "ed25519:05707942949fc66a"
       },
       "results": [
         {
@@ -89,6 +152,63 @@
                 },
                 "region": {
                   "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-go-http-no-timeout-B1",
+          "level": "error",
+          "message": {
+            "text": "HTTP server without timeouts: http.ListenAndServe(\":8443\", nil)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "payments-go/main.go"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-go-tls-insecure-B3",
+          "level": "error",
+          "message": {
+            "text": "TLS certificate verification disabled: tr := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "payments-go/main.go"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-java-xxe-B1",
+          "level": "error",
+          "message": {
+            "text": "XML parser factory not hardened: DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ledger-java/src/Importer.java"
+                },
+                "region": {
+                  "startLine": 8
                 }
               }
             }

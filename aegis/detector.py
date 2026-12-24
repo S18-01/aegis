@@ -18,6 +18,7 @@ Conditions on arguments:
   kwargs: {name: {"missing": true}}            keyword absent
           {name: {"equals": <const>}}          keyword is that literal
           {name: {"not_in": [qualname|const]}} keyword absent, or not one of these
+          {name: {"in": [qualname|const]}}     keyword present and one of these
   args:   {"0": {"non_constant": true}}         positional arg is not a literal
           {"0": {"formatted": true}}            arg is a string built by f-string, +, % or .format
                                                 with non-literal parts (query/command construction)
@@ -35,8 +36,10 @@ from __future__ import annotations
 import ast
 from dataclasses import dataclass
 
-ALLOWED_KEYS = {"id", "title", "cwe", "call", "kwargs", "args", "severity", "message", "source"}
-KWARG_OPS = {"missing", "equals", "not_in"}
+ALLOWED_KEYS = {"id", "title", "cwe", "call", "kwargs", "args", "after", "lang", "severity", "message", "source"}
+AFTER_OPS = {"missing_call"}
+LANGS = {"python", "go", "java"}
+KWARG_OPS = {"missing", "equals", "not_in", "in"}
 ARG_OPS = {"non_constant", "constant_in", "formatted", "tainted"}
 
 
@@ -56,7 +59,7 @@ def validate_schema(d: dict) -> dict:
     if not isinstance(calls, list) or not 1 <= len(calls) <= 12:
         raise DetectorError("call must be a dotted name, or a list of up to 12")
     for call in calls:
-        if not isinstance(call, str) or not call or len(call) > 200 or not all(c.isalnum() or c in "._()" for c in call):
+        if not isinstance(call, str) or not call or len(call) > 200 or not all(c.isalnum() or c in "._()/{}<>-" for c in call):
             raise DetectorError("call must be a dotted name like 'yaml.load' or '.extractall'")
         if call.startswith(".") and call.count(".") != 1:
             raise DetectorError("method patterns look like '.name'")
@@ -68,7 +71,14 @@ def validate_schema(d: dict) -> dict:
             raise DetectorError("args keys are positional indexes")
         if not isinstance(cond, dict) or len(cond) != 1 or next(iter(cond)) not in ARG_OPS:
             raise DetectorError(f"args.{idx}: one of {sorted(ARG_OPS)}")
-    if not d.get("kwargs") and not d.get("args") and any(c.startswith(".") for c in calls):
+    after = d.get("after")
+    if after is not None:
+        if not isinstance(after, dict) or len(after) != 1 or next(iter(after)) not in AFTER_OPS \
+                or not isinstance(next(iter(after.values())), str) or not next(iter(after.values())).startswith("."):
+            raise DetectorError('after: {"missing_call": ".method"}')
+    if d.get("lang") is not None and d["lang"] not in LANGS:
+        raise DetectorError(f"lang: one of {sorted(LANGS)}")
+    if not d.get("kwargs") and not d.get("args") and not after and any(c.startswith(".") for c in calls):
         raise DetectorError("a bare method pattern with no conditions would match far too much")
     return d
 
@@ -165,7 +175,9 @@ def _analyse(tree, alias):
     """Per call node: receiver type for methods, and its scope's tainted names."""
     recv: dict[int, str] = {}
     tainted_for: dict[int, set] = {}
+    consts_for: dict[int, dict] = {}
     scopes, order = _own_nodes(tree)
+    scope_consts: dict = {}
     scope_taint: dict = {}
     scope_types: dict = {}
     for scope, parent in order:
@@ -208,13 +220,34 @@ def _analyse(tree, alias):
                 if name not in tainted and (names & tainted or src.get(name)):
                     tainted.add(name)
                     changed = True
-        scope_taint[scope], scope_types[scope] = tainted, types
+        # constant propagation: a name bound exactly once, to a literal, in this scope
+        counts: dict[str, int] = {}
+        for name, _ in binds:
+            counts[name] = counts.get(name, 0) + 1
+        consts = dict(scope_consts.get(parent, {}))
+        if isinstance(scope, ast.Module):
+            defs: dict[str, int] = {}
+            for st in ast.walk(tree):
+                if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    defs[st.name] = defs.get(st.name, 0) + 1
+            for st in tree.body:  # module functions that take nothing and only return a literal
+                if isinstance(st, ast.FunctionDef) and defs[st.name] == 1 and not st.decorator_list \
+                        and not (st.args.args or st.args.posonlyargs or st.args.kwonlyargs or st.args.vararg or st.args.kwarg) \
+                        and len(st.body) == 1 and isinstance(st.body[0], ast.Return) and isinstance(st.body[0].value, ast.Constant):
+                    consts["()" + st.name] = st.body[0].value.value
+        for name, val in binds:
+            if counts[name] == 1 and isinstance(val, ast.Constant) and name not in tainted:
+                consts[name] = val.value
+            elif name in consts:
+                consts.pop(name)
+        scope_taint[scope], scope_types[scope], scope_consts[scope] = tainted, types, consts
         for n in nodes:
             if isinstance(n, ast.Call):
                 if isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Name) and n.func.value.id in types:
                     recv[id(n)] = types[n.func.value.id]
                 tainted_for[id(n)] = tainted
-    return recv, tainted_for
+                consts_for[id(n)] = consts
+    return recv, tainted_for, consts_for
 
 
 def dotted(node) -> str | None:
@@ -235,16 +268,21 @@ def qualify(name: str, alias: dict[str, str]) -> str:
     return name
 
 
-def _const(node):
+def _const(node, consts=None):
     if isinstance(node, ast.Constant):
         return node.value
+    if consts and isinstance(node, ast.Name) and node.id in consts:
+        return consts[node.id]
+    if consts and isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.args \
+            and not node.keywords and "()" + node.func.id in consts:
+        return consts["()" + node.func.id]  # summary of a function that only returns a literal
     return _NOT_CONST
 
 
 _NOT_CONST = object()
 
 
-def _kw_ok(call: ast.Call, name: str, cond: dict, alias) -> bool:
+def _kw_ok(call: ast.Call, name: str, cond: dict, alias, consts=None) -> bool:
     kw = next((k for k in call.keywords if k.arg == name), None)
     op, val = next(iter(cond.items()))
     if kw is None and any(k.arg is None for k in call.keywords):  # **kwargs: can't know, don't claim
@@ -252,11 +290,19 @@ def _kw_ok(call: ast.Call, name: str, cond: dict, alias) -> bool:
     if op == "missing":
         return kw is None
     if op == "equals":
-        return kw is not None and _const(kw.value) == val
+        return kw is not None and _const(kw.value, consts) == val
+    if op == "in":
+        if kw is None:
+            return False
+        c = _const(kw.value, consts)
+        if c is not _NOT_CONST:
+            return c in val
+        d = dotted(kw.value)
+        return d is not None and qualify(d, alias) in val
     if op == "not_in":
         if kw is None:
             return True
-        c = _const(kw.value)
+        c = _const(kw.value, consts)
         if c is not _NOT_CONST:
             return c not in val
         d = dotted(kw.value)
@@ -277,11 +323,11 @@ def _formatted(a) -> bool:
     return False
 
 
-def _arg_ok(call: ast.Call, idx: int, cond: dict, alias=None, tainted=frozenset()) -> bool:
+def _arg_ok(call: ast.Call, idx: int, cond: dict, alias=None, tainted=frozenset(), consts=None) -> bool:
     if idx >= len(call.args) or isinstance(call.args[idx], ast.Starred):
         return False
     op, val = next(iter(cond.items()))
-    c = _const(call.args[idx])
+    c = _const(call.args[idx], consts)
     if op == "formatted":
         return _formatted(call.args[idx])
     if op == "tainted":
@@ -305,6 +351,7 @@ class Parsed:
     calls: list
     recv: dict
     tainted: dict
+    consts: dict
 
 
 def parse(source: str, filename: str = "<src>") -> Parsed | None:
@@ -315,8 +362,8 @@ def parse(source: str, filename: str = "<src>") -> Parsed | None:
     res = _Resolver()
     res.visit(tree)
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
-    recv, tainted = _analyse(tree, res.alias)
-    return Parsed(tree, res.alias, source.splitlines(), calls, recv, tainted)
+    recv, tainted, consts = _analyse(tree, res.alias)
+    return Parsed(tree, res.alias, source.splitlines(), calls, recv, tainted, consts)
 
 
 def call_name(node: ast.Call, pm: "Parsed") -> str | None:
@@ -328,6 +375,8 @@ def call_name(node: ast.Call, pm: "Parsed") -> str | None:
 
 
 def match_parsed(det: dict, pm: Parsed, filename: str = "<src>") -> list[Match]:
+    if det.get("after") or det.get("lang") not in (None, "python"):
+        return []  # lifecycle conditions are evaluated on Go/Java facts only
     wants = [det["call"]] if isinstance(det["call"], str) else det["call"]
     methods = {w for w in wants if w.startswith(".")}
     names = set(wants) - methods
@@ -341,10 +390,11 @@ def match_parsed(det: dict, pm: Parsed, filename: str = "<src>") -> list[Match]:
         elif q not in names:
             if not (methods and isinstance(node.func, ast.Attribute) and "." + node.func.attr in methods):
                 continue
-        if not all(_kw_ok(node, k, c, pm.alias) for k, c in (det.get("kwargs") or {}).items()):
+        cst = pm.consts.get(id(node))
+        if not all(_kw_ok(node, k, c, pm.alias, cst) for k, c in (det.get("kwargs") or {}).items()):
             continue
         tnt = pm.tainted.get(id(node), frozenset())
-        if not all(_arg_ok(node, int(i), c, pm.alias, tnt) for i, c in (det.get("args") or {}).items()):
+        if not all(_arg_ok(node, int(i), c, pm.alias, tnt, cst) for i, c in (det.get("args") or {}).items()):
             continue
         ln = node.lineno
         out.append(Match(filename, ln, q, pm.lines[ln - 1].strip()[:160] if 0 < ln <= len(pm.lines) else ""))

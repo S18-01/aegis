@@ -45,17 +45,22 @@ def cmd_derive(a):
     return 0 if d.rules else 1
 
 
+KEY = ("call", "kwargs", "args", "after")
+
+
 def cmd_release(a):
-    corpus = _corpus(a.corpus)
+    roots = a.corpus if a.corpus is not None else [r for r in DEFAULT_CORPUS if Path(r).exists()]
+    cmap = evalh.corpora(roots, a.go_corpus, a.java_corpus)
     prop = Proposer(OpenAICompatClient.from_env(), a.audit, Budget()) if a.model else None
     rules, prov = [], {"created": int(time.time()), "model": getattr(prop.client, "model", None) if prop else None,
-                       "corpus_files": len(corpus) if corpus else 0, "rules": {}}
+                       "corpus_files": {k: len(v) if v else 0 for k, v in cmap.items()}, "rules": {}}
     for c in evalh.load("bench/cases"):
-        d = derive(c["id"], c["pre"], c["post"], corpus, prop, c.get("cwe", ""))
-        ok = {json.dumps({k: v.detector.get(k) for k in ("call", "kwargs", "args")}, sort_keys=True): v for v in d.verdicts if v.ok}
+        lang = c.get("lang", "python")
+        d = derive(c["id"], c["pre"], c["post"], cmap.get(lang), prop, c.get("cwe", ""), lang=lang)
+        ok = {json.dumps({k: v.detector.get(k) for k in KEY}, sort_keys=True): v for v in d.verdicts if v.ok}
         for r in d.rules:
             r = dict(r, cwe=c["cwe"], title=c["title"], severity="high")
-            v = ok[json.dumps({k: r.get(k) for k in ("call", "kwargs", "args")}, sort_keys=True)]
+            v = ok[json.dumps({k: r.get(k) for k in KEY}, sort_keys=True)]
             prov["rules"][r["id"]] = {"case": c["id"], "reference": c["reference"], "proposed_by": r["source"],
                                      "gate": {"pre_hits": v.pre_hits, "post_hits": v.post_hits, "corpus_hits": v.corpus_hits}}
             rules.append(r)
@@ -106,19 +111,30 @@ def cmd_scan(a):
         return 2
     if how.startswith("UNVERIFIED"):
         print("WARNING: scanning with an UNVERIFIED rule pack", file=sys.stderr)
-    results = []
+    from .facts import facts_for_files, lang_of, match_facts
+    results, by_lang = [], {"python": [], "go": [], "java": []}
     for dp, dn, fn in os.walk(a.target):
-        dn[:] = sorted(d for d in dn if d not in ("__pycache__", ".git", ".venv", "node_modules"))
+        dn[:] = sorted(d for d in dn if d not in ("__pycache__", ".git", ".venv", "node_modules", "vendor"))
         for f in sorted(fn):
-            if not f.endswith(".py"):
-                continue
-            p = os.path.join(dp, f)
-            pm = parse(Path(p).read_text(encoding="utf-8", errors="replace"), p)
-            if pm is None:
-                continue
-            for r in pk["rules"]:
+            lg = lang_of(f)
+            if lg:
+                by_lang[lg].append(os.path.join(dp, f))
+    for p in by_lang["python"]:
+        pm = parse(Path(p).read_text(encoding="utf-8", errors="replace"), p)
+        if pm is None:
+            continue
+        for r in pk["rules"]:
+            if r.get("lang", "python") == "python":
                 for m in match_parsed(r, pm, os.path.relpath(p, a.target)):
                     results.append({"rule": r["id"], "file": m.file, "line": m.line, "snippet": m.snippet})
+    for lg in ("go", "java"):
+        rules = [r for r in pk["rules"] if r.get("lang") == lg]
+        if not rules or not by_lang[lg]:
+            continue
+        for p, fs in facts_for_files(by_lang[lg], lg).items():
+            for r in rules:
+                for m in match_facts(r, fs):
+                    results.append({"rule": r["id"], "file": os.path.relpath(p, a.target), "line": m.line, "snippet": m.snippet})
     seen, uniq = set(), []
     for r in results:  # several rules for one bug at one site -> one finding
         k = (r["file"], r["line"], r["rule"].rsplit("-", 1)[0])
@@ -139,7 +155,8 @@ def main(argv=None):
     d = sp.add_parser("derive"); d.add_argument("inputs", nargs="+"); d.add_argument("--model", action="store_true")
     d.add_argument("--corpus", nargs="*"); d.add_argument("--audit", default="results/audit.jsonl")
     r = sp.add_parser("release"); r.add_argument("--out", required=True); r.add_argument("--model", action="store_true")
-    r.add_argument("--corpus", nargs="*"); r.add_argument("--eval"); r.add_argument("--audit", default="results/audit.jsonl")
+    r.add_argument("--corpus", nargs="*"); r.add_argument("--go-corpus", nargs="*"); r.add_argument("--java-corpus", nargs="*")
+    r.add_argument("--eval"); r.add_argument("--audit", default="results/audit.jsonl")
     p = sp.add_parser("pack"); p.add_argument("action", choices=["keygen", "sign", "verify"]); p.add_argument("pack", nargs="?")
     p.add_argument("--key", default="aegis-dev.key"); p.add_argument("--pub"); p.add_argument("--sig")
     p.add_argument("--bundle"); p.add_argument("--identity")
@@ -148,11 +165,22 @@ def main(argv=None):
     s.add_argument("--allow-unsigned", action="store_true"); s.add_argument("--sarif"); s.add_argument("--fail", action="store_true")
     f = sp.add_parser("fleet", add_help=False)
     e = sp.add_parser("eval", add_help=False)
+    for extra in ("attest", "admit", "triage", "codeql", "metamorphic", "realeval"):
+        sp.add_parser(extra, add_help=False)
     args, rest = ap.parse_known_args(argv)
     if args.cmd == "fleet":
         return fleet.main(rest)
     if args.cmd == "eval":
         return evalh.main(rest)
+    if args.cmd in ("attest", "admit"):
+        from . import attest
+        return attest.main(rest if args.cmd == "attest" else ["admit"] + rest)
+    if args.cmd == "triage":
+        from . import agent
+        return agent.main(rest)
+    if args.cmd in ("codeql", "metamorphic", "realeval"):
+        import importlib
+        return importlib.import_module(f"aegis.{args.cmd}").main(rest)
     if args.cmd == "pack" and args.action == "keygen":
         args.pub = args.pub or "aegis-dev.pub"
     return {"derive": cmd_derive, "release": cmd_release, "pack": cmd_pack, "scan": cmd_scan}[args.cmd](args)

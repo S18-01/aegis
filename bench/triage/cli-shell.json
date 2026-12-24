@@ -1,0 +1,14 @@
+{
+  "id": "cli-shell",
+  "label": "exploitable",
+  "why": "argv reaches a shell command",
+  "files": {
+    "tool.py": "import subprocess\nimport sys\n\n\ndef main():\n    target = sys.argv[1]\n    subprocess.run('ping -c1 ' + target, shell=True)\n\n\nif __name__ == '__main__':\n    main()\n"
+  },
+  "finding": {
+    "file": "tool.py",
+    "line": 7,
+    "call": "subprocess.run",
+    "rule": "AEG-subprocess-shell"
+  }
+}

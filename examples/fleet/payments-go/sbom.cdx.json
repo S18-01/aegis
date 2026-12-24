@@ -1,0 +1,19 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "payments-go"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "golang.org/x/net",
+      "version": "v0.33.0",
+      "purl": "pkg:golang/golang.org/x/net@v0.33.0"
+    }
+  ]
+}

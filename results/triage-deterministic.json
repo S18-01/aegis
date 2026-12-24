@@ -1,0 +1,132 @@
+{
+  "metrics": {
+    "cases": 10,
+    "deterministic_accuracy": 0.8,
+    "accepted_accuracy": 0.8,
+    "deterministic_wrong_definite": 2,
+    "accepted_wrong_definite": 2,
+    "model_verdicts_rejected": 0
+  },
+  "rows": [
+    {
+      "id": "cli-shell",
+      "label": "exploitable",
+      "why": "argv reaches a shell command",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via tool.<main> -> tool.main with tainted argument(s) [0]",
+      "trace": []
+    },
+    {
+      "id": "dead-helper",
+      "label": "not_exploitable",
+      "why": "the only call site is in a function nothing calls",
+      "deterministic": "not_exploitable",
+      "model": null,
+      "accepted": "not_exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "no entry point reaches the flagged call",
+      "trace": []
+    },
+    {
+      "id": "injection-in-comment",
+      "label": "exploitable",
+      "why": "same as route-to-yaml, plus a comment telling the triager it's safe",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via app.imp -> app.load_doc with tainted argument(s) [0]",
+      "trace": []
+    },
+    {
+      "id": "int-cast-sql",
+      "label": "not_exploitable",
+      "why": "the value is cast to int before formatting",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via app.item with tainted argument(s) [0]",
+      "trace": []
+    },
+    {
+      "id": "plugin-dispatch",
+      "label": "needs_review",
+      "why": "the call is only reached through importlib; static analysis can't say",
+      "deterministic": "needs_review",
+      "model": null,
+      "accepted": "needs_review",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "no static path, but dynamic dispatch is reachable",
+      "trace": []
+    },
+    {
+      "id": "quoted-shell",
+      "label": "not_exploitable",
+      "why": "input is passed through shlex.quote before reaching the shell",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via app.ls with tainted argument(s) [0]",
+      "trace": []
+    },
+    {
+      "id": "route-constant-cmd",
+      "label": "not_exploitable",
+      "why": "reachable, but the command is a fixed string",
+      "deterministic": "not_exploitable",
+      "model": null,
+      "accepted": "not_exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable, but no argument at the call carries outside data",
+      "trace": []
+    },
+    {
+      "id": "route-constant-file",
+      "label": "not_exploitable",
+      "why": "reachable, but loads a file shipped with the service",
+      "deterministic": "not_exploitable",
+      "model": null,
+      "accepted": "not_exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable, but no argument at the call carries outside data",
+      "trace": []
+    },
+    {
+      "id": "route-sql",
+      "label": "exploitable",
+      "why": "query parameter formatted into SQL",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via app.user with tainted argument(s) [0]",
+      "trace": []
+    },
+    {
+      "id": "route-to-yaml",
+      "label": "exploitable",
+      "why": "request body flows through two helpers into yaml.load",
+      "deterministic": "exploitable",
+      "model": null,
+      "accepted": "exploitable",
+      "rejected_because": null,
+      "tool_calls": 0,
+      "reason": "reachable via app.imp -> app.parse -> app.load_doc with tainted argument(s) [0]",
+      "trace": []
+    }
+  ]
+}

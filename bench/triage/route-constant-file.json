@@ -1,0 +1,14 @@
+{
+  "id": "route-constant-file",
+  "label": "not_exploitable",
+  "why": "reachable, but loads a file shipped with the service",
+  "files": {
+    "app.py": "from flask import Flask\nimport yaml\napp = Flask(__name__)\n\n\n@app.route('/synonyms')\ndef syn():\n    with open('synonyms.yml') as f:\n        return yaml.load(f, Loader=yaml.FullLoader)\n"
+  },
+  "finding": {
+    "file": "app.py",
+    "line": 9,
+    "call": "yaml.load",
+    "rule": "AEG-yaml-load"
+  }
+}

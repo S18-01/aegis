@@ -87,7 +87,7 @@ def build(root: str) -> Graph:
             top = target.split(".")[0]
             if not any(target == m or target.startswith(m + ".") for m in local_mods):
                 imports.add(top)
-        recv, _ = _analyse(tree, res.alias)
+        recv, _, _ = _analyse(tree, res.alias)
 
         top = Func(f"{mod}.<module>", path, 1, entry="import-time")
         funcs[top.qname] = top

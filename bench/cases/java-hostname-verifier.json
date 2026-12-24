@@ -1,0 +1,17 @@
+{
+  "id": "java-hostname-verifier",
+  "lang": "java",
+  "cwe": "CWE-297",
+  "title": "TLS hostname verification disabled",
+  "reference": "Certificate validation class",
+  "pre": "import javax.net.ssl.HttpsURLConnection;\n\nclass C {\n  void init() {\n    HttpsURLConnection.setDefaultHostnameVerifier((host, session) -> true);\n  }\n}\n",
+  "post": "import javax.net.ssl.HttpsURLConnection;\n\nclass C {\n  void init() {\n  }\n}\n",
+  "variants_pos": [
+    "import javax.net.ssl.HttpsURLConnection;\n\nclass C {\n  void init(HttpsURLConnection c) {\n    c.setHostnameVerifier((h, s) -> true);\n  }\n}\n",
+    "\nclass C {\n  void init() {\n    javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier((a, b) -> true);\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import javax.net.ssl.HttpsURLConnection;\n\nclass C {\n  void init(HttpsURLConnection c) {\n    c.setConnectTimeout(5000);\n  }\n}\n",
+    "import javax.net.ssl.HttpsURLConnection;\n\nclass C {\n  void init() {\n    HttpsURLConnection.getDefaultHostnameVerifier();\n  }\n}\n"
+  ]
+}

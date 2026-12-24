@@ -91,6 +91,8 @@ def candidates(pre: str, post: str, case_id: str = "case") -> list[dict]:
                 elif old != v and old[0] == "const":
                     add({"call": pat, "kwargs": {k: {"equals": old[1]}}})
                 elif old != v and v[0] == "name" and v[1]:
+                    if old[0] == "name" and old[1]:
+                        add({"call": pat, "kwargs": {k: {"in": [old[1]]}}})
                     add({"call": pat, "kwargs": {k: {"not_in": [v[1]]}}})
             for k, old in c["kws"].items():
                 if k not in t["kws"] and old[0] == "const":

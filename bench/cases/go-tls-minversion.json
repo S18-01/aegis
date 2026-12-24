@@ -1,0 +1,17 @@
+{
+  "id": "go-tls-minversion",
+  "lang": "go",
+  "cwe": "CWE-326",
+  "title": "TLS 1.0 allowed",
+  "reference": "Weak protocol class",
+  "pre": "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() *tls.Config {\n\treturn &tls.Config{MinVersion: tls.VersionTLS10}\n}\n",
+  "post": "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() *tls.Config {\n\treturn &tls.Config{MinVersion: tls.VersionTLS12}\n}\n",
+  "variants_pos": [
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() *tls.Config {\n\treturn &tls.Config{ServerName: \"a\", MinVersion: tls.VersionTLS10}\n}\n",
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() tls.Config {\n\treturn tls.Config{MinVersion: tls.VersionTLS11}\n}\n"
+  ],
+  "variants_neg": [
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() *tls.Config {\n\treturn &tls.Config{MinVersion: tls.VersionTLS13}\n}\n",
+    "package main\n\nimport (\n\t\"crypto/tls\"\n)\n\nfunc cfg() *tls.Config {\n\treturn &tls.Config{MinVersion: tls.VersionTLS12}\n}\n"
+  ]
+}

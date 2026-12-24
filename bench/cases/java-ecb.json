@@ -1,0 +1,17 @@
+{
+  "id": "java-ecb",
+  "lang": "java",
+  "cwe": "CWE-327",
+  "title": "Block cipher in ECB mode",
+  "reference": "Weak cipher mode class",
+  "pre": "import javax.crypto.Cipher;\n\nclass C {\n  Cipher c() throws Exception {\n    return Cipher.getInstance(\"AES/ECB/PKCS5Padding\");\n  }\n}\n",
+  "post": "import javax.crypto.Cipher;\n\nclass C {\n  Cipher c() throws Exception {\n    return Cipher.getInstance(\"AES/GCM/NoPadding\");\n  }\n}\n",
+  "variants_pos": [
+    "import javax.crypto.Cipher;\n\nclass C {\n  void c() throws Exception {\n    Cipher x = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");\n  }\n}\n",
+    "import javax.crypto.Cipher;\n\nclass C {\n  void c() throws Exception {\n    Cipher.getInstance(\"AES\");\n  }\n}\n"
+  ],
+  "variants_neg": [
+    "import javax.crypto.Cipher;\n\nclass C {\n  void c() throws Exception {\n    Cipher.getInstance(\"AES/GCM/NoPadding\");\n  }\n}\n",
+    "import javax.crypto.Cipher;\n\nclass C {\n  void c() throws Exception {\n    Cipher.getInstance(\"ChaCha20-Poly1305\");\n  }\n}\n"
+  ]
+}

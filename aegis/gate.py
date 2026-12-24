@@ -98,17 +98,18 @@ class Corpus:
         return out
 
 
-def check(det: dict, pre: str, post: str, corpus: Corpus | None, budget: int = DEFAULT_NOISE_BUDGET) -> Verdict:
+def check(det: dict, pre: str, post: str, corpus, budget: int = DEFAULT_NOISE_BUDGET, lang: str = "python") -> Verdict:
+    from .match import match
     try:
         validate_schema(det)
     except DetectorError as e:
         return Verdict(det, False, f"schema: {e}")
     v = Verdict(det, False)
-    v.pre_hits = len(match_source(det, pre, "pre"))
+    v.pre_hits = len(match(det, pre, lang, "pre"))
     if not v.pre_hits:
         v.reason = "misses the vulnerable code"
         return v
-    v.post_hits = len(match_source(det, post, "post"))
+    v.post_hits = len(match(det, post, lang, "post"))
     if v.post_hits:
         v.reason = "still fires on the fixed code"
         return v
@@ -127,7 +128,7 @@ def _breadth(d: dict) -> int:
     return len(d.get("kwargs") or {}) + len(d.get("args") or {})
 
 
-def select(dets: list[dict], pre: str, post: str, corpus: Corpus | None, budget: int = DEFAULT_NOISE_BUDGET):
+def select(dets: list[dict], pre: str, post: str, corpus, budget: int = DEFAULT_NOISE_BUDGET):
     """Keep the gate's survivors, quietest first, while their combined corpus noise
     stays inside the budget. Every kept rule separately separates vulnerable from
     fixed code; together they cover more of the ways the bug is written."""
