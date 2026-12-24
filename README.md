@@ -64,7 +64,16 @@ Results are keyed by `sha256(file) + pack digest`, so a push re-scans only what 
 
 Curated cases show the mechanism works; this shows how far it goes on real code. `tools/mine_fixes_git.py` takes a seeded uniform sample of reviewed GitHub advisories that link a fix commit (Python, Go, Java), fetches each fix over git, and keeps every changed non-test source file before and after the fix. `python -m aegis.realbench` then reports (`results/realbench.json`):
 
-REALBENCH_TABLE
+| | Python | Go | Java | All |
+|---|---|---|---|---|
+| Advisories (file pairs) | 303 (507) | 326 (631) | 314 (575) | **943** (1713) |
+| API-misuse fixes with a general rule | 26.7% of 45 | 14.3% of 35 | 30.4% of 69 | **25.5%** of 149 |
+| Logic-bug fixes with a general rule | 7.4% of 258 | 11.7% of 291 | 8.6% of 245 | 9.3% of 794 |
+| Deployed rules hitting other projects' fixed files (per 1k files, upper bound) | 65.4 | 85.4 | 44.2 | |
+
+Sample: 1,200 advisories drawn uniformly (seed 7) from the 11,062 reviewed GitHub advisories that link a fix commit; 943 had a usable source change. 11 cases crashed the pipeline and count as failures.
+
+**Temporal held-out** (70% of each language's advisories by publish date for training, the rest for testing, other projects only): 190 rules deployed after the learned noise filter dropped 16. They caught **2 of 40** later API-misuse advisories (5.0%), for example an XXE rule learned from one project catching GHSA-7g64-f2hm-vjxp in Apicurio Registry. In 25 later advisories a rule still fired on the fixed code. Rules from one project's fix rarely predict a different project's next bug; their value is variant analysis in the codebase that was fixed (72.5% held-out recall on curated variants) and regression guards. Cross-project recall with the model proposer is measured by the `real-fixes` CI job.
 
 Most real advisories are logic bugs (missing path checks, resource limits, authorization), which no call-level rule expresses; they are counted, not hidden. On real fixes the gate alone was too permissive: a refactor removes ordinary calls and a rule on them separates vulnerable from fixed. So every rule is tiered (`aegis/relevance.py`): a **general** rule must target a known sink or a security-relevant parameter and survive a noise filter learned on training-period fixed code; everything else is a **project-local** regression guard, never run fleet-wide.
 

@@ -402,7 +402,7 @@ def match_parsed(det: dict, pm: Parsed, filename: str = "<src>") -> list[Match]:
 
 
 _PARSE_CACHE: "dict[tuple[int, str], Parsed | None]" = {}
-_PARSE_CACHE_MAX = 512
+_PARSE_CACHE_MAX = 16
 
 
 def _parse_cached(source: str, filename: str):

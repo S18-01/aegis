@@ -201,6 +201,7 @@ section{padding:96px 0}
 .design{list-style:none;padding:6px 16px 14px}.design li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}.design li:last-child{border-bottom:0}.design b{color:var(--txt);font-weight:600}
 @media(max-width:1020px){.scalegrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.sbar{grid-template-columns:120px 1fr 30px}.sg b{font-size:30px}}
+.grid2>*{min-width:0}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ section{padding:96px 0}
 
 <section id="real"><div class="wrap">
 <div class="eyebrow reveal">03 · Measured on real advisories, not curated cases</div>
-<h2 class="reveal">943 real fixes. <em>Scored the way an interviewer would.</em></h2>
+<h2 class="reveal">943 real fixes. <em>Scored without curating anything.</em></h2>
 <p class="sub reveal" id="rbsub"></p>
 <div class="scalegrid reveal" id="rbgrid"></div>
 <div class="grid2 reveal" style="margin-top:16px">
@@ -408,16 +409,17 @@ if(D.realbench){const M=D.realbench.metrics,T=M.temporal,pc=x=>(100*x).toFixed(1
  $("#rbgrid").innerHTML=[[M.all.advisories,"real advisories, 3 languages",""],[M.all.files.toLocaleString(),"real vulnerable/fixed file pairs",""],
   [pc(M.by_class["api-misuse"].general_rate),`of API-misuse fixes yield a general rule (${M.by_class["api-misuse"].advisories_with_general_rule}/${M.by_class["api-misuse"].advisories})`,"g"],
   [pc(M.by_class.logic.general_rate),"of logic-bug fixes: not the target, reported anyway",""],
-  [T.caught,`later advisories caught by rules learned only from earlier ones (${T.test_advisories} tested)`,"g"],
+  [`${T.caught_api_misuse}/${T.test_api_misuse}`,`later API-misuse advisories in other projects caught by rules learned only from earlier ones`,"g"],
   [T.deployed_rules,`rules deployed after the learned noise filter dropped ${T.dropped_by_learned_noise_filter}`,""],
   [(1000*nzAll[0]/Math.max(1,nzAll[1])).toFixed(1),`hits per 1k files of other projects' freshly fixed code`,""],
   [(M.rules_by_tier["project-local"]||0).toLocaleString(),"project-local regression guards (never run fleet-wide)",""]]
   .map(([b,t,c])=>`<div class="sg"><b class="${c}">${b}</b><span>${t}</span></div>`).join("");
  $("#rbt").innerHTML=`<tr><th>language</th><th>advisories</th><th>API misuse</th><th>logic</th><th>any rule (gate)</th></tr>`+["python","go","java"].map(l=>{const L=M.by_lang[l];
   return `<tr><td>${l}</td><td>${L.advisories}</td><td>${pc(L.by_class["api-misuse"].general_rate)} <span style="color:var(--mut)">of ${L.by_class["api-misuse"].advisories}</span></td><td>${pc(L.by_class.logic.general_rate)} <span style="color:var(--mut)">of ${L.by_class.logic.advisories}</span></td><td>${pc(L.gate_pass_rate)}</td></tr>`}).join("");
- $("#rbcaught").innerHTML=D.realbench.caught.length?D.realbench.caught.slice(0,6).map(c=>`<div><span class="tag t-ok">caught</span> <a class="mono" href="${esc(c.reference)}" target="_blank" rel="noopener">${esc(c.caught)}</a> <span style="color:var(--mut)">${esc(c.lang)} · ${esc(c.cwe)} · ${esc(c.file.split("/").pop())}</span><div style="color:var(--mut);font-size:12.5px;margin-top:3px">rule ${esc(c.rule)}, learned from ${esc(c.learned_from)} (${esc(c.learned_cwe)}), a different project</div></div>`).join(""):
+ $("#rbcaught").innerHTML=D.realbench.caught.length?D.realbench.caught.slice(0,6).map(c=>`<div><span class="tag t-ok">caught</span> <a class="mono" href="${esc(c.reference)}" target="_blank" rel="noopener">${esc(c.caught)}</a> <span style="color:var(--mut)">${esc(c.lang)} · ${esc(c.cwe)} · ${esc(c.file.split("/").pop())}</span><div style="color:var(--mut);font-size:12.5px;margin-top:3px">rule on <code>${esc(c.call||c.rule)}</code>, learned from ${esc(c.learned_from)} (${esc(c.learned_cwe)}), a different project</div></div>`).join(""):
   `<div style="color:var(--mut)">No later advisory was caught by an earlier rule in this sample (${T.test_api_misuse} API-misuse advisories in the test period). Reported as measured.</div>`;
- $("#rbnote").innerHTML=`Split at ${esc((T.split_date||"").slice(0,10))}: rules learned from ${T.train_advisories} earlier advisories, tested on ${T.test_advisories} later ones in other projects. On real fixes the gate alone was too permissive: a refactor removes ordinary calls (Queue.add, ValueError) and a rule on them separates vulnerable from fixed. So every rule is tiered: a general rule must target a known sink or a security-relevant parameter; the rest are kept only as project-local regression guards. ${T.fires_on_fixed_code} later advisories still had a rule firing on their fixed code. Deterministic run; the model-proposer run is a CI job.`;}
+ const sd=typeof T.split_date==="object"?Object.entries(T.split_date).map(([l,d])=>`${l} ${d.slice(0,10)}`).join(", "):String(T.split_date||"").slice(0,10);
+ $("#rbnote").innerHTML=`Split per language at 70% by publish date (${esc(sd)}): rules learned from ${T.train_advisories} earlier advisories, tested on ${T.test_advisories} later ones in other projects. On real fixes the gate alone was too permissive: a refactor removes ordinary calls (Queue.add, ValueError) and a rule on them separates vulnerable from fixed. So every rule is tiered: a general rule must target a known sink or a security-relevant parameter; the rest are kept only as project-local regression guards. ${T.fires_on_fixed_code} later advisories still had a rule firing on their fixed code. Rules from one project's fix rarely predict another project's next bug (${T.caught_api_misuse} of ${T.test_api_misuse} later API-misuse advisories); their job is variant analysis inside the codebase that was fixed and regression guards. ${M.errors} of ${M.all.files} cases crashed the pipeline and count as failures. Deterministic run; the model-proposer run is a CI job.`;}
 
 /* triage */
 const VT={exploitable:["t-ex","exploitable"],needs_review:["t-rv","needs review"],not_exploitable:["t-ok","closed"]};
