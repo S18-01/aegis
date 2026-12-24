@@ -1,0 +1,261 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "Semgrep OSS",
+     "semanticVersion": "1.101.0",
+     "rules": [
+      {
+       "id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+       "shortDescription": {
+        "text": "Formatted SQL query"
+       },
+       "properties": {
+        "tags": [
+         "CWE-89: SQL Injection"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+       "shortDescription": {
+        "text": "Avoid yaml.load with a non-safe Loader"
+       },
+       "properties": {
+        "tags": [
+         "CWE-502: Deserialization of Untrusted Data"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-md5",
+       "shortDescription": {
+        "text": "MD5 is a weak hash"
+       },
+       "properties": {
+        "tags": [
+         "CWE-327: Broken or Risky Cryptographic Algorithm"
+        ],
+        "security-severity": "5.0"
+       }
+      },
+      {
+       "id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+       "shortDescription": {
+        "text": "subprocess with shell=True"
+       },
+       "properties": {
+        "tags": [
+         "CWE-78: OS Command Injection"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "go.lang.security.audit.crypto.tls.insecure-skip-verify",
+       "shortDescription": {
+        "text": "TLS verification disabled"
+       },
+       "properties": {
+        "tags": [
+         "CWE-295: Improper Certificate Validation"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing",
+       "shortDescription": {
+        "text": "DocumentBuilderFactory without disallow-doctype-decl"
+       },
+       "properties": {
+        "tags": [
+         "CWE-611: XXE"
+        ],
+        "security-severity": "7.5"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+     "level": "error",
+     "message": {
+      "text": "Formatted SQL query"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 20
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+     "level": "error",
+     "message": {
+      "text": "Formatted SQL query"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+     "level": "error",
+     "message": {
+      "text": "yaml.load with FullLoader"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "checkout-api/checkout/config.py"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+     "level": "error",
+     "message": {
+      "text": "yaml.load with FullLoader"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "report-worker/worker.py"
+        },
+        "region": {
+         "startLine": 16
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+     "level": "error",
+     "message": {
+      "text": "yaml.load with FullLoader"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "search-api/api.py"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-md5",
+     "level": "error",
+     "message": {
+      "text": "MD5 used"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 53
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+     "level": "error",
+     "message": {
+      "text": "shell=True"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 57
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "go.lang.security.audit.crypto.tls.insecure-skip-verify",
+     "level": "error",
+     "message": {
+      "text": "InsecureSkipVerify: true"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "payments-go/main.go"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing",
+     "level": "error",
+     "message": {
+      "text": "DocumentBuilderFactory not hardened"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "ledger-java/src/Importer.java"
+        },
+        "region": {
+         "startLine": 8
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

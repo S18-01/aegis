@@ -1,0 +1,213 @@
+{
+  "metrics": {
+    "cases": 14,
+    "exact": 14,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "rows": [
+    {
+      "id": "fastapi-idor",
+      "want": [
+        [
+          "read",
+          "idor"
+        ]
+      ],
+      "got": [
+        [
+          "read",
+          "idor"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "path id used in lookup; auth dependency but no owner filter"
+    },
+    {
+      "id": "fastapi-owned",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "lookup filtered by the current user"
+    },
+    {
+      "id": "flask-admin-auth",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "admin export behind auth"
+    },
+    {
+      "id": "flask-admin-no-auth",
+      "want": [
+        [
+          "export",
+          "missing_authn"
+        ]
+      ],
+      "got": [
+        [
+          "export",
+          "missing_authn"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "admin export has no authentication"
+    },
+    {
+      "id": "flask-idor",
+      "want": [
+        [
+          "order",
+          "idor"
+        ]
+      ],
+      "got": [
+        [
+          "order",
+          "idor"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "order fetched by id, any logged-in user can read any order"
+    },
+    {
+      "id": "flask-orm-idor",
+      "want": [
+        [
+          "invoice",
+          "idor"
+        ]
+      ],
+      "got": [
+        [
+          "invoice",
+          "idor"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "ORM get by id, no check"
+    },
+    {
+      "id": "flask-owner-compare",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "explicit owner check after the lookup"
+    },
+    {
+      "id": "flask-owner-in-query",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "query also filters by the current user"
+    },
+    {
+      "id": "flask-public-item",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "public catalog item by id: a public resource, not per-user (added after a false positive on the example fleet)"
+    },
+    {
+      "id": "flask-public-search",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "public search, no id, not sensitive"
+    },
+    {
+      "id": "spring-admin-no-auth",
+      "want": [
+        [
+          "reindex",
+          "missing_authn"
+        ]
+      ],
+      "got": [
+        [
+          "reindex",
+          "missing_authn"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "internal endpoint with no authentication"
+    },
+    {
+      "id": "spring-idor",
+      "want": [
+        [
+          "get",
+          "idor"
+        ]
+      ],
+      "got": [
+        [
+          "get",
+          "idor"
+        ]
+      ],
+      "ok": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "why": "findById on a path variable with no principal check"
+    },
+    {
+      "id": "spring-preauthorize",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "@PreAuthorize guards the lookup"
+    },
+    {
+      "id": "spring-principal-scoped",
+      "want": [],
+      "got": [],
+      "ok": true,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "why": "lookup scoped to the principal"
+    }
+  ]
+}

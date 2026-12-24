@@ -1,0 +1,78 @@
+{
+ "catalog-api/app.py:20": {
+  "label": "exploitable",
+  "why": "query string formatted into SQL from a public route"
+ },
+ "catalog-api/app.py:26": {
+  "label": "not_exploitable",
+  "why": "<int:item_id> route converter: the value is an int"
+ },
+ "catalog-api/app.py:53": {
+  "label": "not_exploitable",
+  "why": "MD5 of a response body for an ETag, not a security use"
+ },
+ "catalog-api/app.py:57": {
+  "label": "not_exploitable",
+  "why": "constant command in a function nothing calls"
+ },
+ "checkout-api/checkout/config.py:9": {
+  "label": "exploitable",
+  "why": "request body reaches yaml.load with FullLoader"
+ },
+ "report-worker/worker.py:16": {
+  "label": "not_exploitable",
+  "why": "dead legacy function"
+ },
+ "search-api/api.py:9": {
+  "label": "not_exploitable",
+  "why": "loads a file shipped with the service"
+ },
+ "payments-go/main.go:10": {
+  "label": "exploitable",
+  "why": "live client from main skips certificate checks"
+ },
+ "ledger-java/src/Importer.java:importStatement:CWE-611": {
+  "label": "exploitable",
+  "why": "uploaded XML parsed by an unhardened factory from a @PostMapping"
+ },
+ "catalog-api/app.py:33": {
+  "label": "exploitable",
+  "why": "any logged-in user can read any order by id"
+ },
+ "catalog-api/app.py:46": {
+  "label": "exploitable",
+  "why": "admin export with no authentication"
+ },
+ "checkout-api:pyyaml": {
+  "label": "exploitable",
+  "why": "imported and the vulnerable loader is reachable"
+ },
+ "report-worker:pyyaml": {
+  "label": "not_exploitable",
+  "why": "imported, vulnerable call unreachable"
+ },
+ "billing-cron:pyyaml": {
+  "label": "not_exploitable",
+  "why": "declared, never imported"
+ },
+ "plugin-host:pyyaml": {
+  "label": "needs_review",
+  "why": "only reachable through importlib plugin loading"
+ },
+ "checkout-api:jinja2": {
+  "label": "not_exploitable",
+  "why": "declared, never imported"
+ },
+ "report-worker:jinja2": {
+  "label": "not_exploitable",
+  "why": "declared, never imported"
+ },
+ "plugin-host:requests": {
+  "label": "not_exploitable",
+  "why": "declared, never imported"
+ },
+ "catalog-api:requests": {
+  "label": "not_exploitable",
+  "why": "declared, never imported"
+ }
+}

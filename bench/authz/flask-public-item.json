@@ -1,0 +1,8 @@
+{
+  "id": "flask-public-item",
+  "why": "public catalog item by id: a public resource, not per-user (added after a false positive on the example fleet)",
+  "files": {
+    "app.py": "from flask import Flask, abort, g\nimport sqlite3\napp = Flask(__name__)\ndb = sqlite3.connect('x.db')\n\ndef login_required(f):\n    return f\n\n@app.route('/items/<int:item_id>')\ndef item(item_id):\n    return db.execute('SELECT * FROM items WHERE id = ?', (item_id,)).fetchone()\n"
+  },
+  "expect": []
+}

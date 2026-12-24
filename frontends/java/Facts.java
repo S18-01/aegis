@@ -217,9 +217,38 @@ public class Facts {
         boolean pub = m.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.PUBLIC)
                 && cls != null && cls.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.PUBLIC);
         String ek = entryKind(m, cls);
+        StringBuilder ann = new StringBuilder("[");
+        String route = null;
+        List<AnnotationTree> all = new ArrayList<>(m.getModifiers().getAnnotations());
+        if (cls != null) all.addAll(cls.getModifiers().getAnnotations());
+        for (AnnotationTree a : all) {
+            String n = a.getAnnotationType().toString(); n = n.substring(n.lastIndexOf('.') + 1);
+            if (ann.length() > 1) ann.append(",");
+            ann.append(esc(n));
+            if (route == null && n.endsWith("Mapping") && !a.getArguments().isEmpty() && m.getModifiers().getAnnotations().contains(a)) {
+                ExpressionTree arg = a.getArguments().get(0);
+                if (arg instanceof AssignmentTree at) arg = at.getExpression();
+                if (arg instanceof LiteralTree lt && lt.getValue() instanceof String sv) route = sv;
+            }
+        }
+        ann.append("]");
+        StringBuilder ps = new StringBuilder("[");
+        for (VariableTree p : m.getParameters()) {
+            if (ps.length() > 1) ps.append(",");
+            StringBuilder pa = new StringBuilder("[");
+            for (AnnotationTree a : p.getModifiers().getAnnotations()) {
+                String n = a.getAnnotationType().toString(); n = n.substring(n.lastIndexOf('.') + 1);
+                if (pa.length() > 1) pa.append(","); pa.append(esc(n));
+            }
+            ps.append("{\"name\":").append(esc(p.getName().toString())).append(",\"type\":").append(esc(String.valueOf(p.getType())))
+              .append(",\"annotations\":").append(pa.append("]")).append("}");
+        }
+        ps.append("]");
         u.out.append("{\"def\":").append(esc(u.curFunc)).append(",\"file\":").append(esc(u.file))
              .append(",\"line\":").append(dline).append(pub ? ",\"exported\":true" : "")
-             .append(ek != null ? ",\"entry\":" + esc(ek) : "").append("}\n");
+             .append(ek != null ? ",\"entry\":" + esc(ek) : "")
+             .append(",\"annotations\":").append(ann).append(route != null ? ",\"route\":" + esc(route) : "")
+             .append(",\"params\":").append(ps).append("}\n");
         Scope s = new Scope();
         s.types.putAll(u.fieldTypes);  // fields: private final Importer importer = ...
         s.types.put("this", cls == null ? "?" : cls.getSimpleName().toString());

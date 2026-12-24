@@ -128,7 +128,7 @@ def build(root: str) -> Graph:
                 if not d:
                     continue
                 sym = qualify(d, res.alias)
-                if "." not in d and d not in res.alias:
+                if "." not in d and d not in res.alias and d not in __builtins__.__class__.__dict__ and d not in dir(__import__("builtins")):
                     sym = f"{mod}.{d}"  # same-module function
                 elif d.startswith("self.") and d.count(".") == 1:
                     cls = f.qname.rsplit(".", 1)[0]

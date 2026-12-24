@@ -1,0 +1,53 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:e641ac11-0f5e-5c63-9e93-018d143ea4a4",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "aegis",
+          "version": "0.3.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "catalog-api",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3cddbca599e184913f1eafa5f49d320773923ad8041c425555ccdfb02d52e6f5"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "flask",
+      "version": "2.2.5",
+      "purl": "pkg:pypi/flask@2.2.5",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "imported"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/requests@2.31.0",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
+    }
+  ]
+}

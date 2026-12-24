@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Rebuild every result the site shows, from source, in order. Usage: tools/regenerate.sh <dev.key> <dev.pub>
+set -euo pipefail
+KEY=${1:-dev.key}; PUB=${2:-dev.pub}
+export PYTHONPATH=.
+PY=(/usr/local/lib/python3.13/site-packages /root/.local/lib/python3.13/site-packages)
+[ -f "$KEY" ] || python -m aegis pack keygen --key "$KEY" --pub "$PUB"
+for d in examples/fleet/*/; do python -m aegis.sbom "$d" --out "$d/sbom.cdx.json" > /dev/null; done
+python -m aegis eval --corpus "${PY[@]}" --out results/baseline.json > /dev/null
+python -m aegis metamorphic results/baseline.json --out results/metamorphic.json > /dev/null
+python -m aegis triage --out results/triage-deterministic.json > /dev/null
+python -m aegis release --corpus "${PY[@]}" --eval results/baseline.json --out results/pack.json
+python -m aegis pack sign results/pack.json --key "$KEY" > /dev/null
+python -m aegis codeql results/pack.json --out codeql > /dev/null
+python -m aegis fleet examples/fleet examples/advisories/*.json --vex results/fleet.vex.json --out results/fleet.json > /dev/null
+python -m aegis scan examples/fleet --pack results/pack.json --pub "$PUB" --sarif results/fleet-scan.sarif > /dev/null
+python -m aegis.autofix examples/fleet --pack results/pack.json --sarif results/fleet-scan.sarif --out results/autofix.json > /dev/null
+python -m aegis.authz examples/fleet --sarif examples/scanner-output/aegis-authz.sarif > /dev/null
+python -m aegis.authz --eval bench/authz --out results/authz-bench.json > /dev/null
+python tools/sample_scanner_sarif.py > /dev/null
+python -m aegis.ingest examples/fleet examples/scanner-output/*.sarif --labels examples/scanner-output/labels.json \
+  --autofix results/autofix.json --out results/ingest.json > /dev/null
+python -m aegis.origin examples/fleet --out results/origin.json > /dev/null
+VER="ed25519:$(sha256sum "$PUB" | cut -c1-16)"
+rm -f results/att-*.json
+for d in examples/fleet/*/; do s=$(basename "$d")
+  python -m aegis attest create --service "$s" --subject-dir "$d" --pack results/pack.json --pack-verification "$VER" \
+    --sarif results/fleet-scan.sarif --fleet results/fleet.json --ingest results/ingest.json --key "$KEY" --out "results/att-$s.json" > /dev/null
+done
+python tools/demo_artifacts.py "$PUB" > /dev/null
+python tools/remediation_demo.py > /dev/null
+python -m aegis.github sarif results/ingest.json --out results/aegis-triaged.sarif > /dev/null
+python -m aegis.github check results/ingest.json --out results/check-run.json > /dev/null
+python -m aegis.github review results/ingest.json --out results/pr-review.json > /dev/null
+python tools/build_site.py

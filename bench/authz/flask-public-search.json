@@ -1,0 +1,8 @@
+{
+  "id": "flask-public-search",
+  "why": "public search, no id, not sensitive",
+  "files": {
+    "app.py": "from flask import Flask, abort, g\nimport sqlite3\napp = Flask(__name__)\ndb = sqlite3.connect('x.db')\n\ndef login_required(f):\n    return f\n\n@app.route('/search')\ndef search():\n    return db.execute('SELECT * FROM items').fetchall()\n"
+  },
+  "expect": []
+}

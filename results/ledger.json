@@ -1,0 +1,452 @@
+{
+  "entries": {
+    "code|checkout-api/checkout/config.py|_load|502": {
+      "key": "code|checkout-api/checkout/config.py|_load|502",
+      "file": "checkout-api/checkout/config.py",
+      "line": 9,
+      "cwes": [
+        "502"
+      ],
+      "owners": [
+        "@team-checkout"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": "2027-01-07T09:00:00+00:00",
+      "reopened": 0,
+      "fix_available": true,
+      "last_seen": "2027-01-04T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "dep|checkout-api|pyyaml|CVE-2020-14343": {
+      "key": "dep|checkout-api|pyyaml|CVE-2020-14343",
+      "file": "checkout-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "owners": [
+        "@team-checkout"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "code|ledger-java/src/Importer.java|Importer.importStatement|611": {
+      "key": "code|ledger-java/src/Importer.java|Importer.importStatement|611",
+      "file": "ledger-java/src/Importer.java",
+      "line": 10,
+      "cwes": [
+        "611"
+      ],
+      "owners": [
+        "@team-ledger",
+        "@jvm-guild"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": "2027-01-07T09:00:00+00:00",
+      "reopened": 0,
+      "fix_available": true,
+      "last_seen": "2027-01-04T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "code|catalog-api/app.py|search|89": {
+      "key": "code|catalog-api/app.py|search|89",
+      "file": "catalog-api/app.py",
+      "line": 20,
+      "cwes": [
+        "89"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "code|catalog-api/app.py|order|639": {
+      "key": "code|catalog-api/app.py|order|639",
+      "file": "catalog-api/app.py",
+      "line": 33,
+      "cwes": [
+        "639"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "code|catalog-api/app.py|export_orders|306": {
+      "key": "code|catalog-api/app.py|export_orders|306",
+      "file": "catalog-api/app.py",
+      "line": 46,
+      "cwes": [
+        "306"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "code|payments-go/main.go|main.processorClient|295": {
+      "key": "code|payments-go/main.go|main.processorClient|295",
+      "file": "payments-go/main.go",
+      "line": 10,
+      "cwes": [
+        "295"
+      ],
+      "owners": [
+        "@team-payments"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": true,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "exploitable"
+    },
+    "dep|plugin-host|pyyaml|CVE-2020-14343": {
+      "key": "dep|plugin-host|pyyaml|CVE-2020-14343",
+      "file": "plugin-host/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "owners": [
+        "@team-platform"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "needs_review"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "needs_review"
+    },
+    "code|catalog-api/app.py|thumb|327": {
+      "key": "code|catalog-api/app.py|thumb|327",
+      "file": "catalog-api/app.py",
+      "line": 53,
+      "cwes": [
+        "327"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "needs_review"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "needs_review"
+    },
+    "code|report-worker/worker.py|legacy_import|502": {
+      "key": "code|report-worker/worker.py|legacy_import|502",
+      "file": "report-worker/worker.py",
+      "line": 16,
+      "cwes": [
+        "502"
+      ],
+      "owners": [
+        "@team-reporting"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": "2027-01-07T09:00:00+00:00",
+      "reopened": 0,
+      "fix_available": true,
+      "last_seen": "2027-01-04T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|billing-cron|pyyaml|CVE-2020-14343": {
+      "key": "dep|billing-cron|pyyaml|CVE-2020-14343",
+      "file": "billing-cron/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "owners": [
+        "@team-billing"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|report-worker|pyyaml|CVE-2020-14343": {
+      "key": "dep|report-worker|pyyaml|CVE-2020-14343",
+      "file": "report-worker/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "owners": [
+        "@team-reporting"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "code|catalog-api/app.py|item|89": {
+      "key": "code|catalog-api/app.py|item|89",
+      "file": "catalog-api/app.py",
+      "line": 26,
+      "cwes": [
+        "89"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "code|search-api/api.py|synonyms|502": {
+      "key": "code|search-api/api.py|synonyms|502",
+      "file": "search-api/api.py",
+      "line": 9,
+      "cwes": [
+        "502"
+      ],
+      "owners": [
+        "@team-search"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": "2027-01-07T09:00:00+00:00",
+      "reopened": 0,
+      "fix_available": true,
+      "last_seen": "2027-01-04T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "code|catalog-api/app.py|rebuild_index|78": {
+      "key": "code|catalog-api/app.py|rebuild_index|78",
+      "file": "catalog-api/app.py",
+      "line": 57,
+      "cwes": [
+        "78"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|catalog-api|requests|CVE-2024-35195": {
+      "key": "dep|catalog-api|requests|CVE-2024-35195",
+      "file": "catalog-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "670"
+      ],
+      "owners": [
+        "@team-catalog"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|plugin-host|requests|CVE-2024-35195": {
+      "key": "dep|plugin-host|requests|CVE-2024-35195",
+      "file": "plugin-host/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "670"
+      ],
+      "owners": [
+        "@team-platform"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|checkout-api|jinja2|CVE-2024-22195": {
+      "key": "dep|checkout-api|jinja2|CVE-2024-22195",
+      "file": "checkout-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "79"
+      ],
+      "owners": [
+        "@team-checkout"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    },
+    "dep|report-worker|jinja2|CVE-2024-22195": {
+      "key": "dep|report-worker|jinja2|CVE-2024-22195",
+      "file": "report-worker/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "79"
+      ],
+      "owners": [
+        "@team-reporting"
+      ],
+      "first_seen": "2027-01-04T09:00:00+00:00",
+      "history": [
+        {
+          "at": "2027-01-04T09:00:00+00:00",
+          "verdict": "not_exploitable"
+        }
+      ],
+      "fixed_at": null,
+      "reopened": 0,
+      "fix_available": false,
+      "last_seen": "2027-01-07T09:00:00+00:00",
+      "verdict": "not_exploitable"
+    }
+  },
+  "runs": [
+    {
+      "at": "2027-01-04T09:00:00+00:00",
+      "issues": 19
+    },
+    {
+      "at": "2027-01-07T09:00:00+00:00",
+      "issues": 15
+    }
+  ]
+}

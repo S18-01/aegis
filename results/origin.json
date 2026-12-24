@@ -1,0 +1,170 @@
+{
+  "metrics": {
+    "services": 8,
+    "checks": 19,
+    "high": 3,
+    "medium": 1,
+    "by_check": {
+      "dependency-confusion": 1,
+      "go-sum-missing": 1,
+      "insecure-repository": 1,
+      "no-hash": 15,
+      "typosquat": 1
+    },
+    "online": false
+  },
+  "services": {
+    "billing-cron": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "pyyaml",
+        "file": "requirements.txt",
+        "why": "pyyaml is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "python-dateutil",
+        "file": "requirements.txt",
+        "why": "python-dateutil is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "acme-billing-utils",
+        "file": "requirements.txt",
+        "why": "acme-billing-utils is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "reqeusts",
+        "file": "requirements.txt",
+        "why": "reqeusts is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "typosquat",
+        "severity": "high",
+        "package": "reqeusts",
+        "file": "requirements.txt",
+        "looks_like": "requests",
+        "why": "reqeusts is 1 edit(s) from the popular package requests"
+      },
+      {
+        "check": "dependency-confusion",
+        "severity": "high",
+        "file": "requirements.txt",
+        "index": "https://pypi.internal.example/simple",
+        "packages": [
+          "acme-billing-utils"
+        ],
+        "why": "--extra-index-url https://pypi.internal.example/simple lets the public index serve acme-billing-utils if someone registers that name there"
+      }
+    ],
+    "catalog-api": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "flask",
+        "file": "requirements.txt",
+        "why": "flask is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "requests",
+        "file": "requirements.txt",
+        "why": "requests is pinned without --hash, so a replaced file would still install"
+      }
+    ],
+    "checkout-api": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "pyyaml",
+        "file": "requirements.txt",
+        "why": "pyyaml is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "flask",
+        "file": "requirements.txt",
+        "why": "flask is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "jinja2",
+        "file": "requirements.txt",
+        "why": "jinja2 is pinned without --hash, so a replaced file would still install"
+      }
+    ],
+    "ledger-java": [
+      {
+        "check": "insecure-repository",
+        "severity": "high",
+        "file": "pom.xml",
+        "url": "http://maven.legacy-mirror.example/repo",
+        "why": "repository http://maven.legacy-mirror.example/repo is plain http: artifacts can be swapped in transit"
+      }
+    ],
+    "payments-go": [
+      {
+        "check": "go-sum-missing",
+        "severity": "medium",
+        "file": "go.mod",
+        "why": "go.mod has no go.sum: module hashes can't be checked against the checksum database"
+      }
+    ],
+    "plugin-host": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "pyyaml",
+        "file": "requirements.txt",
+        "why": "pyyaml is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "requests",
+        "file": "requirements.txt",
+        "why": "requests is pinned without --hash, so a replaced file would still install"
+      }
+    ],
+    "report-worker": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "pyyaml",
+        "file": "requirements.txt",
+        "why": "pyyaml is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "jinja2",
+        "file": "requirements.txt",
+        "why": "jinja2 is pinned without --hash, so a replaced file would still install"
+      }
+    ],
+    "search-api": [
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "pyyaml",
+        "file": "requirements.txt",
+        "why": "pyyaml is pinned without --hash, so a replaced file would still install"
+      },
+      {
+        "check": "no-hash",
+        "severity": "low",
+        "package": "fastapi",
+        "file": "requirements.txt",
+        "why": "fastapi is pinned without --hash, so a replaced file would still install"
+      }
+    ]
+  }
+}

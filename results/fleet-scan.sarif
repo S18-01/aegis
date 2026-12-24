@@ -72,6 +72,69 @@
               }
             },
             {
+              "id": "AEG-md5-password-B3",
+              "name": "AEG-md5-password-B3",
+              "shortDescription": {
+                "text": "MD5 used to protect passwords"
+              },
+              "properties": {
+                "cwe": "CWE-327",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "md5-password",
+                  "reference": "Weak hash class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 25
+                  }
+                }
+              }
+            },
+            {
+              "id": "AEG-sql-fstring-B2",
+              "name": "AEG-sql-fstring-B2",
+              "shortDescription": {
+                "text": "SQL built with string formatting"
+              },
+              "properties": {
+                "cwe": "CWE-89",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "sql-fstring",
+                  "reference": "SQL injection class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 13
+                  }
+                }
+              }
+            },
+            {
+              "id": "AEG-subprocess-shell-B1",
+              "name": "AEG-subprocess-shell-B1",
+              "shortDescription": {
+                "text": "subprocess with shell=True on dynamic input"
+              },
+              "properties": {
+                "cwe": "CWE-78",
+                "proposed_by": "baseline",
+                "provenance": {
+                  "case": "subprocess-shell",
+                  "reference": "OS command injection class",
+                  "proposed_by": "baseline",
+                  "gate": {
+                    "pre_hits": 1,
+                    "post_hits": 0,
+                    "corpus_hits": 2
+                  }
+                }
+              }
+            },
+            {
               "id": "AEG-yaml-load-B2",
               "name": "AEG-yaml-load-B2",
               "shortDescription": {
@@ -96,10 +159,86 @@
         }
       },
       "properties": {
-        "pack_digest": "sha256:b6076f862e70c3e0af31699e8fa1c970d177f2e0722fab6dd31c37f462352d5e",
+        "pack_digest": "sha256:82c0314edc499e2c3ae9de35e3533f413dcecd349b11ea7d7f1106d0418da606",
         "pack_verification": "ed25519:05707942949fc66a"
       },
       "results": [
+        {
+          "ruleId": "AEG-md5-password-B3",
+          "level": "error",
+          "message": {
+            "text": "MD5 used to protect passwords: return {\"etag\": hashlib.md5(body).hexdigest()}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-api/app.py"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-sql-fstring-B2",
+          "level": "error",
+          "message": {
+            "text": "SQL built with string formatting: cur = db().execute(f\"SELECT id, name FROM items WHERE name LIKE '%{q}%'\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-api/app.py"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-sql-fstring-B2",
+          "level": "error",
+          "message": {
+            "text": "SQL built with string formatting: cur = db().execute(f\"SELECT * FROM items WHERE id = {item_id}\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-api/app.py"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AEG-subprocess-shell-B1",
+          "level": "error",
+          "message": {
+            "text": "subprocess with shell=True on dynamic input: subprocess.run(\"reindex --all\", shell=True)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-api/app.py"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ]
+        },
         {
           "ruleId": "AEG-yaml-load-B2",
           "level": "error",

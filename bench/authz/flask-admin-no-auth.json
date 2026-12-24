@@ -1,0 +1,13 @@
+{
+  "id": "flask-admin-no-auth",
+  "why": "admin export has no authentication",
+  "files": {
+    "app.py": "from flask import Flask, abort, g\nimport sqlite3\napp = Flask(__name__)\ndb = sqlite3.connect('x.db')\n\ndef login_required(f):\n    return f\n\n@app.route('/admin/export')\ndef export():\n    return db.execute('SELECT * FROM users').fetchall()\n"
+  },
+  "expect": [
+    [
+      "export",
+      "missing_authn"
+    ]
+  ]
+}

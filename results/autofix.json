@@ -1,11 +1,43 @@
 {
   "summary": {
-    "findings": 6,
+    "findings": 10,
     "verified": 5,
     "safe": 4,
     "review": 1
   },
   "patches": [
+    {
+      "file": "catalog-api/app.py",
+      "line": 53,
+      "rule": "AEG-md5-password-B3",
+      "lang": "python",
+      "status": "no_template",
+      "why": "the fix's edit doesn't map onto this site; left to a model or a person"
+    },
+    {
+      "file": "catalog-api/app.py",
+      "line": 20,
+      "rule": "AEG-sql-fstring-B2",
+      "lang": "python",
+      "status": "no_template",
+      "why": "the fix's edit doesn't map onto this site; left to a model or a person"
+    },
+    {
+      "file": "catalog-api/app.py",
+      "line": 26,
+      "rule": "AEG-sql-fstring-B2",
+      "lang": "python",
+      "status": "no_template",
+      "why": "the fix's edit doesn't map onto this site; left to a model or a person"
+    },
+    {
+      "file": "catalog-api/app.py",
+      "line": 57,
+      "rule": "AEG-subprocess-shell-B1",
+      "lang": "python",
+      "status": "no_template",
+      "why": "the fix's edit doesn't map onto this site; left to a model or a person"
+    },
     {
       "file": "checkout-api/checkout/config.py",
       "line": 9,

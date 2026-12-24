@@ -1,0 +1,85 @@
+{
+  "name": "Aegis assurance",
+  "head_sha": "",
+  "status": "completed",
+  "conclusion": "failure",
+  "output": {
+    "title": "7 exploitable \u00b7 2 to review \u00b7 10 closed with evidence",
+    "summary": "25 findings from CodeQL, Semgrep OSS, aegis-authz, grype \u2192 19 issues after dedupe. 92% of findings need no human triage.",
+    "text": "| verdict | location | CWE | owner | verified fix |\n|---|---|---|---|---|\n| exploitable | `checkout-api/checkout/config.py:9` | CWE-502 | @team-checkout | \u2705 |\n| exploitable | `checkout-api/sbom.cdx.json:1` | CWE-20 | @team-checkout |  |\n| exploitable | `ledger-java/src/Importer.java:10` | CWE-611 | @team-ledger @jvm-guild | \u2705 |\n| exploitable | `catalog-api/app.py:20` | CWE-89 | @team-catalog |  |\n| exploitable | `catalog-api/app.py:33` | CWE-639 | @team-catalog |  |\n| exploitable | `catalog-api/app.py:46` | CWE-306 | @team-catalog |  |\n| exploitable | `payments-go/main.go:10` | CWE-295 | @team-payments | \u2705 |\n| needs_review | `plugin-host/sbom.cdx.json:1` | CWE-20 | @team-platform |  |\n| needs_review | `catalog-api/app.py:53` | CWE-327 | @team-catalog |  |",
+    "annotations": [
+      {
+        "path": "checkout-api/checkout/config.py",
+        "start_line": 9,
+        "end_line": 9,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-502",
+        "message": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)"
+      },
+      {
+        "path": "checkout-api/sbom.cdx.json",
+        "start_line": 1,
+        "end_line": 1,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-20",
+        "message": "vulnerable call reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load -> yaml.load"
+      },
+      {
+        "path": "ledger-java/src/Importer.java",
+        "start_line": 10,
+        "end_line": 10,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-611",
+        "message": "reachable: StatementController.upload -> Importer.importStatement; the insecure configuration is live"
+      },
+      {
+        "path": "catalog-api/app.py",
+        "start_line": 20,
+        "end_line": 20,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-89",
+        "message": "reachable: app.search; outside data reaches the call (q)"
+      },
+      {
+        "path": "catalog-api/app.py",
+        "start_line": 33,
+        "end_line": 33,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-639",
+        "message": "reachable: app.order; the missing check is on a live route"
+      },
+      {
+        "path": "catalog-api/app.py",
+        "start_line": 46,
+        "end_line": 46,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-306",
+        "message": "reachable: app.export_orders; the missing check is on a live route"
+      },
+      {
+        "path": "payments-go/main.go",
+        "start_line": 10,
+        "end_line": 10,
+        "annotation_level": "failure",
+        "title": "exploitable: CWE-295",
+        "message": "reachable: main.main -> main.processorClient; the insecure configuration is live"
+      },
+      {
+        "path": "plugin-host/sbom.cdx.json",
+        "start_line": 1,
+        "end_line": 1,
+        "annotation_level": "warning",
+        "title": "needs_review: CWE-20",
+        "message": "no static path, but reachable code dispatches dynamically"
+      },
+      {
+        "path": "catalog-api/app.py",
+        "start_line": 53,
+        "end_line": 53,
+        "annotation_level": "warning",
+        "title": "needs_review: CWE-327",
+        "message": "reachable: app.thumb; weak algorithm, but nothing shows it protects a secret"
+      }
+    ]
+  }
+}

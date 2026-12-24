@@ -1,0 +1,759 @@
+{
+  "metrics": {
+    "raw_findings": 25,
+    "tools": [
+      "CodeQL",
+      "Semgrep OSS",
+      "aegis-authz",
+      "grype"
+    ],
+    "unique_issues": 19,
+    "duplicates_merged": 6,
+    "exploitable": 7,
+    "closed_with_evidence": 10,
+    "needs_review": 2,
+    "human_triage_reduction": 0.92,
+    "with_verified_fix": 5,
+    "owners_routed": 19,
+    "labeled": 19,
+    "correct": 18,
+    "accuracy": 0.9474,
+    "wrong_closures": 0,
+    "missed_exploitable": 0,
+    "abstained": 1
+  },
+  "issues": [
+    {
+      "key": "code|checkout-api/checkout/config.py|_load|502",
+      "kind": "code",
+      "file": "checkout-api/checkout/config.py",
+      "line": 9,
+      "cwes": [
+        "502"
+      ],
+      "reported_by": [
+        "CodeQL:py/unsafe-deserialization",
+        "Semgrep OSS:python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 9.8,
+      "message": "Unsafe deserialization depends on a user-provided value.",
+      "verdict": "exploitable",
+      "why": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)",
+      "evidence": {
+        "service": "checkout-api",
+        "file_in_service": "checkout/config.py",
+        "func": "_load",
+        "path": [
+          "app.import_cart",
+          "checkout.config.parse_cart",
+          "checkout.config._load"
+        ],
+        "dynamic": [],
+        "tainted": [
+          "text"
+        ],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": "text"
+      },
+      "owners": [
+        "@team-checkout"
+      ],
+      "fix": {
+        "label": "safe",
+        "diff": "--- a/checkout-api/checkout/config.py\n+++ b/checkout-api/checkout/config.py\n@@ -6,4 +6,4 @@\n \n \n def _load(text):\n-    return yaml.load(text, Loader=yaml.FullLoader)\n+    return yaml.load(text, Loader=yaml.SafeLoader)\n"
+      },
+      "label": "exploitable",
+      "label_why": "request body reaches yaml.load with FullLoader"
+    },
+    {
+      "key": "dep|checkout-api|pyyaml|CVE-2020-14343",
+      "kind": "dep",
+      "file": "checkout-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "reported_by": [
+        "grype:CVE-2020-14343-pyyaml"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 9.8,
+      "message": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4",
+      "verdict": "exploitable",
+      "why": "vulnerable call reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load -> yaml.load",
+      "evidence": {
+        "service": "checkout-api",
+        "package": "pyyaml",
+        "version": "5.3.1",
+        "usage": "imported",
+        "fixed": "5.4",
+        "reach": "affected",
+        "path": [
+          "app.import_cart",
+          "checkout.config.parse_cart",
+          "checkout.config._load"
+        ]
+      },
+      "owners": [
+        "@team-checkout"
+      ],
+      "fix": null,
+      "label": "exploitable",
+      "label_why": "imported and the vulnerable loader is reachable"
+    },
+    {
+      "key": "code|ledger-java/src/Importer.java|Importer.importStatement|611",
+      "kind": "code",
+      "file": "ledger-java/src/Importer.java",
+      "line": 10,
+      "cwes": [
+        "611"
+      ],
+      "reported_by": [
+        "CodeQL:java/xxe",
+        "Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 9.1,
+      "message": "XML parsing depends on a user-provided value without guarding against external entity expansion.",
+      "verdict": "exploitable",
+      "why": "reachable: StatementController.upload -> Importer.importStatement; the insecure configuration is live",
+      "evidence": {
+        "service": "ledger-java",
+        "file_in_service": "src/Importer.java",
+        "func": "Importer.importStatement",
+        "path": [
+          "StatementController.upload",
+          "Importer.importStatement"
+        ],
+        "dynamic": [],
+        "tainted": [
+          0
+        ],
+        "neutralized": [],
+        "status": "reachable"
+      },
+      "owners": [
+        "@team-ledger",
+        "@jvm-guild"
+      ],
+      "fix": {
+        "label": "safe",
+        "diff": "--- a/ledger-java/src/Importer.java\n+++ b/ledger-java/src/Importer.java\n@@ -6,6 +6,7 @@\n public class Importer {\n     public Document importStatement(InputStream upload) throws Exception {\n         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n+        dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n         DocumentBuilder db = dbf.newDocumentBuilder();\n         return db.parse(upload);\n     }\n"
+      },
+      "label": "exploitable",
+      "label_why": "uploaded XML parsed by an unhardened factory from a @PostMapping"
+    },
+    {
+      "key": "code|catalog-api/app.py|search|89",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 20,
+      "cwes": [
+        "89"
+      ],
+      "reported_by": [
+        "CodeQL:py/sql-injection",
+        "Semgrep OSS:python.lang.security.audit.formatted-sql-query.formatted-sql-query"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 8.8,
+      "message": "This SQL query depends on a user-provided value.",
+      "verdict": "exploitable",
+      "why": "reachable: app.search; outside data reaches the call (q)",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "search",
+        "path": [
+          "app.search"
+        ],
+        "dynamic": [],
+        "tainted": [
+          "q"
+        ],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": "q"
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "exploitable",
+      "label_why": "query string formatted into SQL from a public route"
+    },
+    {
+      "key": "code|catalog-api/app.py|order|639",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 33,
+      "cwes": [
+        "639"
+      ],
+      "reported_by": [
+        "aegis-authz:aegis/idor"
+      ],
+      "tools": [
+        "aegis-authz"
+      ],
+      "severity": 8.1,
+      "message": "/orders/<int:order_id> loads an object by order_id from the URL and never checks it belongs to the caller",
+      "verdict": "exploitable",
+      "why": "reachable: app.order; the missing check is on a live route",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "order",
+        "path": [
+          "app.order"
+        ],
+        "dynamic": [],
+        "tainted": [
+          "order_id"
+        ],
+        "neutralized": [
+          "order_id"
+        ],
+        "typed_params": {
+          "order_id": "int"
+        },
+        "args_text": "order_id"
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "exploitable",
+      "label_why": "any logged-in user can read any order by id"
+    },
+    {
+      "key": "code|catalog-api/app.py|export_orders|306",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 46,
+      "cwes": [
+        "306"
+      ],
+      "reported_by": [
+        "aegis-authz:aegis/missing-authn"
+      ],
+      "tools": [
+        "aegis-authz"
+      ],
+      "severity": 8.1,
+      "message": "/admin/export is a sensitive route with no authentication",
+      "verdict": "exploitable",
+      "why": "reachable: app.export_orders; the missing check is on a live route",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "export_orders",
+        "path": [
+          "app.export_orders"
+        ],
+        "dynamic": [],
+        "tainted": [],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": ""
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "exploitable",
+      "label_why": "admin export with no authentication"
+    },
+    {
+      "key": "code|payments-go/main.go|main.processorClient|295",
+      "kind": "code",
+      "file": "payments-go/main.go",
+      "line": 10,
+      "cwes": [
+        "295"
+      ],
+      "reported_by": [
+        "CodeQL:go/disabled-certificate-check",
+        "Semgrep OSS:go.lang.security.audit.crypto.tls.insecure-skip-verify"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 7.5,
+      "message": "InsecureSkipVerify should not be used in production code.",
+      "verdict": "exploitable",
+      "why": "reachable: main.main -> main.processorClient; the insecure configuration is live",
+      "evidence": {
+        "service": "payments-go",
+        "file_in_service": "main.go",
+        "func": "main.processorClient",
+        "path": [
+          "main.main",
+          "main.processorClient"
+        ],
+        "dynamic": [],
+        "tainted": [],
+        "neutralized": [],
+        "status": "reachable"
+      },
+      "owners": [
+        "@team-payments"
+      ],
+      "fix": {
+        "label": "review",
+        "diff": "--- a/payments-go/main.go\n+++ b/payments-go/main.go\n@@ -7,7 +7,7 @@\n \n func processorClient() *http.Client {\n \t// TODO(payments): remove once the processor's staging cert is fixed\n-\ttr := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}\n+\ttr := &http.Transport{TLSClientConfig: &tls.Config{}}\n \treturn &http.Client{Transport: tr}\n }\n \n"
+      },
+      "label": "exploitable",
+      "label_why": "live client from main skips certificate checks"
+    },
+    {
+      "key": "dep|plugin-host|pyyaml|CVE-2020-14343",
+      "kind": "dep",
+      "file": "plugin-host/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "reported_by": [
+        "grype:CVE-2020-14343-pyyaml"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 9.8,
+      "message": "pyyaml 5.1 is vulnerable to CVE-2020-14343; fixed in 5.4",
+      "verdict": "needs_review",
+      "why": "no static path, but reachable code dispatches dynamically",
+      "evidence": {
+        "service": "plugin-host",
+        "package": "pyyaml",
+        "version": "5.1",
+        "usage": "imported",
+        "fixed": "5.4",
+        "reach": "under_investigation",
+        "path": null
+      },
+      "owners": [
+        "@team-platform"
+      ],
+      "fix": null,
+      "label": "needs_review",
+      "label_why": "only reachable through importlib plugin loading"
+    },
+    {
+      "key": "code|catalog-api/app.py|thumb|327",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 53,
+      "cwes": [
+        "327"
+      ],
+      "reported_by": [
+        "Semgrep OSS:python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-md5"
+      ],
+      "tools": [
+        "Semgrep OSS"
+      ],
+      "severity": 5.0,
+      "message": "MD5 used",
+      "verdict": "needs_review",
+      "why": "reachable: app.thumb; weak algorithm, but nothing shows it protects a secret",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "thumb",
+        "path": [
+          "app.thumb"
+        ],
+        "dynamic": [],
+        "tainted": [
+          "body"
+        ],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": "body"
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "MD5 of a response body for an ETag, not a security use"
+    },
+    {
+      "key": "code|report-worker/worker.py|legacy_import|502",
+      "kind": "code",
+      "file": "report-worker/worker.py",
+      "line": 16,
+      "cwes": [
+        "502"
+      ],
+      "reported_by": [
+        "CodeQL:py/unsafe-deserialization",
+        "Semgrep OSS:python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 9.8,
+      "message": "Unsafe deserialization depends on a user-provided value.",
+      "verdict": "not_exploitable",
+      "why": "no entry point reaches legacy_import",
+      "evidence": {
+        "service": "report-worker",
+        "file_in_service": "worker.py",
+        "func": "legacy_import",
+        "path": null,
+        "dynamic": [],
+        "tainted": [
+          "text"
+        ],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": "text"
+      },
+      "owners": [
+        "@team-reporting"
+      ],
+      "fix": {
+        "label": "safe",
+        "diff": "--- a/report-worker/worker.py\n+++ b/report-worker/worker.py\n@@ -13,7 +13,7 @@\n \n def legacy_import(text):\n     # kept for the 2019 report format; nothing calls it any more\n-    return yaml.load(text, Loader=yaml.FullLoader)\n+    return yaml.load(text, Loader=yaml.SafeLoader)\n \n \n if __name__ == \"__main__\":\n"
+      },
+      "label": "not_exploitable",
+      "label_why": "dead legacy function"
+    },
+    {
+      "key": "dep|billing-cron|pyyaml|CVE-2020-14343",
+      "kind": "dep",
+      "file": "billing-cron/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "reported_by": [
+        "grype:CVE-2020-14343-pyyaml"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 9.8,
+      "message": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4",
+      "verdict": "not_exploitable",
+      "why": "pyyaml is declared but never imported by billing-cron",
+      "evidence": {
+        "service": "billing-cron",
+        "package": "pyyaml",
+        "version": "5.3.1",
+        "usage": "not-imported",
+        "fixed": "5.4"
+      },
+      "owners": [
+        "@team-billing"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "declared, never imported"
+    },
+    {
+      "key": "dep|report-worker|pyyaml|CVE-2020-14343",
+      "kind": "dep",
+      "file": "report-worker/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "20"
+      ],
+      "reported_by": [
+        "grype:CVE-2020-14343-pyyaml"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 9.8,
+      "message": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4",
+      "verdict": "not_exploitable",
+      "why": "pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s))",
+      "evidence": {
+        "service": "report-worker",
+        "package": "pyyaml",
+        "version": "5.3.1",
+        "usage": "imported",
+        "fixed": "5.4",
+        "reach": "not_affected",
+        "path": null
+      },
+      "owners": [
+        "@team-reporting"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "imported, vulnerable call unreachable"
+    },
+    {
+      "key": "code|catalog-api/app.py|item|89",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 26,
+      "cwes": [
+        "89"
+      ],
+      "reported_by": [
+        "CodeQL:py/sql-injection",
+        "Semgrep OSS:python.lang.security.audit.formatted-sql-query.formatted-sql-query"
+      ],
+      "tools": [
+        "CodeQL",
+        "Semgrep OSS"
+      ],
+      "severity": 8.8,
+      "message": "This SQL query depends on a user-provided value.",
+      "verdict": "not_exploitable",
+      "why": "reachable: app.item; input is typed by the route (item_id:int)",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "item",
+        "path": [
+          "app.item"
+        ],
+        "dynamic": [],
+        "tainted": [
+          "item_id"
+        ],
+        "neutralized": [
+          "item_id"
+        ],
+        "typed_params": {
+          "item_id": "int"
+        },
+        "args_text": "item_id"
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "<int:item_id> route converter: the value is an int"
+    },
+    {
+      "key": "code|search-api/api.py|synonyms|502",
+      "kind": "code",
+      "file": "search-api/api.py",
+      "line": 9,
+      "cwes": [
+        "502"
+      ],
+      "reported_by": [
+        "Semgrep OSS:python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load"
+      ],
+      "tools": [
+        "Semgrep OSS"
+      ],
+      "severity": 7.5,
+      "message": "yaml.load with FullLoader",
+      "verdict": "not_exploitable",
+      "why": "reachable: api.synonyms; no outside data reaches the call",
+      "evidence": {
+        "service": "search-api",
+        "file_in_service": "api.py",
+        "func": "synonyms",
+        "path": [
+          "api.synonyms"
+        ],
+        "dynamic": [],
+        "tainted": [],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": ""
+      },
+      "owners": [
+        "@team-search"
+      ],
+      "fix": {
+        "label": "safe",
+        "diff": "--- a/search-api/api.py\n+++ b/search-api/api.py\n@@ -6,4 +6,4 @@\n \n @app.get(\"/synonyms\")\n def synonyms():\n-    return yaml.load(open(\"synonyms.yml\"), Loader=yaml.FullLoader)\n+    return yaml.load(open(\"synonyms.yml\"), Loader=yaml.SafeLoader)\n"
+      },
+      "label": "not_exploitable",
+      "label_why": "loads a file shipped with the service"
+    },
+    {
+      "key": "code|catalog-api/app.py|rebuild_index|78",
+      "kind": "code",
+      "file": "catalog-api/app.py",
+      "line": 57,
+      "cwes": [
+        "78"
+      ],
+      "reported_by": [
+        "Semgrep OSS:python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+      ],
+      "tools": [
+        "Semgrep OSS"
+      ],
+      "severity": 7.5,
+      "message": "shell=True",
+      "verdict": "not_exploitable",
+      "why": "no entry point reaches rebuild_index",
+      "evidence": {
+        "service": "catalog-api",
+        "file_in_service": "app.py",
+        "func": "rebuild_index",
+        "path": null,
+        "dynamic": [],
+        "tainted": [],
+        "neutralized": [],
+        "typed_params": {},
+        "args_text": ""
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "constant command in a function nothing calls"
+    },
+    {
+      "key": "dep|catalog-api|requests|CVE-2024-35195",
+      "kind": "dep",
+      "file": "catalog-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "670"
+      ],
+      "reported_by": [
+        "grype:CVE-2024-35195-requests"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 5.6,
+      "message": "requests 2.31.0 is vulnerable to CVE-2024-35195; fixed in 2.32.0",
+      "verdict": "not_exploitable",
+      "why": "requests is declared but never imported by catalog-api",
+      "evidence": {
+        "service": "catalog-api",
+        "package": "requests",
+        "version": "2.31.0",
+        "usage": "not-imported",
+        "fixed": "2.32.0"
+      },
+      "owners": [
+        "@team-catalog"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "declared, never imported"
+    },
+    {
+      "key": "dep|plugin-host|requests|CVE-2024-35195",
+      "kind": "dep",
+      "file": "plugin-host/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "670"
+      ],
+      "reported_by": [
+        "grype:CVE-2024-35195-requests"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 5.6,
+      "message": "requests 2.31.0 is vulnerable to CVE-2024-35195; fixed in 2.32.0",
+      "verdict": "not_exploitable",
+      "why": "requests is declared but never imported by plugin-host",
+      "evidence": {
+        "service": "plugin-host",
+        "package": "requests",
+        "version": "2.31.0",
+        "usage": "not-imported",
+        "fixed": "2.32.0"
+      },
+      "owners": [
+        "@team-platform"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "declared, never imported"
+    },
+    {
+      "key": "dep|checkout-api|jinja2|CVE-2024-22195",
+      "kind": "dep",
+      "file": "checkout-api/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "79"
+      ],
+      "reported_by": [
+        "grype:CVE-2024-22195-jinja2"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 5.4,
+      "message": "jinja2 3.1.2 is vulnerable to CVE-2024-22195; fixed in 3.1.3",
+      "verdict": "not_exploitable",
+      "why": "jinja2 is declared but never imported by checkout-api",
+      "evidence": {
+        "service": "checkout-api",
+        "package": "jinja2",
+        "version": "3.1.2",
+        "usage": "not-imported",
+        "fixed": "3.1.3"
+      },
+      "owners": [
+        "@team-checkout"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "declared, never imported"
+    },
+    {
+      "key": "dep|report-worker|jinja2|CVE-2024-22195",
+      "kind": "dep",
+      "file": "report-worker/sbom.cdx.json",
+      "line": 1,
+      "cwes": [
+        "79"
+      ],
+      "reported_by": [
+        "grype:CVE-2024-22195-jinja2"
+      ],
+      "tools": [
+        "grype"
+      ],
+      "severity": 5.4,
+      "message": "jinja2 3.1.2 is vulnerable to CVE-2024-22195; fixed in 3.1.3",
+      "verdict": "not_exploitable",
+      "why": "jinja2 is declared but never imported by report-worker",
+      "evidence": {
+        "service": "report-worker",
+        "package": "jinja2",
+        "version": "3.1.2",
+        "usage": "not-imported",
+        "fixed": "3.1.3"
+      },
+      "owners": [
+        "@team-reporting"
+      ],
+      "fix": null,
+      "label": "not_exploitable",
+      "label_why": "declared, never imported"
+    }
+  ]
+}

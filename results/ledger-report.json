@@ -1,0 +1,19 @@
+{
+  "runs": 2,
+  "open_exploitable": 5,
+  "open_needs_review": 2,
+  "closed_with_evidence": 8,
+  "fixed_total": 2,
+  "fixed_this_run": 2,
+  "time_to_fix_days_median": 3.0,
+  "time_to_fix_days_p90": 3.0,
+  "fixed_with_fix_forward": 2,
+  "reopened": 0,
+  "open_exploitable_by_owner": {
+    "@team-checkout": 1,
+    "@team-catalog": 3,
+    "@team-payments": 1
+  },
+  "applied_safe_patches": 4,
+  "note": "simulated two-run timeline; timestamps are illustrative"
+}

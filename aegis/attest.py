@@ -176,6 +176,7 @@ def main(argv=None):
     c.add_argument("--sarif", required=True)
     c.add_argument("--fleet", required=True)
     c.add_argument("--triage")
+    c.add_argument("--ingest", help="cross-tool triage results (aegis.ingest): attest all scanners' findings")
     c.add_argument("--key")
     c.add_argument("--out", required=True)
     v = sp.add_parser("verify")
@@ -197,6 +198,21 @@ def main(argv=None):
         tri = json.loads(Path(a.triage).read_text())["rows"] if a.triage else None
         pred = predicate(a.service, pack, a.pack_verification, scan, json.loads(Path(a.fleet).read_text())["rows"], tri,
                          a.subject_dir)
+        if a.ingest:
+            issues = [i for i in json.loads(Path(a.ingest).read_text())["issues"] if i["file"].split("/", 1)[0] == a.service]
+            seen = {(f["file"], f["line"]) for f in pred["findings"]}
+            for i in issues:
+                rel = i["file"].split("/", 1)[1]
+                if (rel, i["line"]) in seen:
+                    continue
+                pred["findings"].append({"rule": ",".join(i["reported_by"]), "file": rel, "line": i["line"],
+                                         "reachable": i["evidence"].get("path") is not None or i["verdict"] == "exploitable",
+                                         "reachability_analysed": True, "path": i["evidence"].get("path"),
+                                         "triage": i["verdict"], "tools": i["tools"], "why": i["why"]})
+            f = pred["findings"]
+            pred["summary"] = {"findings": len(f), "reachable_exploitable": sum(1 for x in f if x["reachable"] and x["triage"] == "exploitable"),
+                               "needs_review": sum(1 for x in f if x["triage"] == "needs_review"),
+                               "tools": sorted({t for x in f for t in x.get("tools", ["aegis"])})}
         st = statement(a.service, dir_digest(a.subject_dir), pred)
         out = sign(st, a.key) if a.key else st
         Path(a.out).write_text(json.dumps(out, indent=2) + "\n")

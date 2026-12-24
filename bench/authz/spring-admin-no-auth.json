@@ -1,0 +1,13 @@
+{
+  "id": "spring-admin-no-auth",
+  "why": "internal endpoint with no authentication",
+  "files": {
+    "AdminController.java": "import org.springframework.web.bind.annotation.*;\n\n@RestController\npublic class AdminController {\n  @PostMapping(\"/internal/reindex\")\n  public String reindex() {\n    return \"ok\";\n  }\n}\n"
+  },
+  "expect": [
+    [
+      "reindex",
+      "missing_authn"
+    ]
+  ]
+}

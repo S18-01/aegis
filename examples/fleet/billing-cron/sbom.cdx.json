@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:4336f140-d3b9-598a-8734-4b6cf3ad9ac6",
+  "serialNumber": "urn:uuid:634a8703-6cb0-52b5-b6a3-3659b4409aec",
   "version": 1,
   "metadata": {
     "tools": {
@@ -19,12 +19,36 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9477c9a9baff82311bd9eaa0c89244538dcdeb7e95fc66fe3e20e6817c79e9ad"
+          "content": "56a684d7aa755c3096cccf7ea83e94533c0d95b87db9198bce64bda8f93169dd"
         }
       ]
     }
   },
   "components": [
+    {
+      "type": "library",
+      "name": "--extra-index-url",
+      "version": "",
+      "purl": "pkg:pypi/--extra-index-url",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "acme-billing-utils",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/acme-billing-utils@1.4.0",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
+    },
     {
       "type": "library",
       "name": "python-dateutil",
@@ -42,6 +66,18 @@
       "name": "pyyaml",
       "version": "5.3.1",
       "purl": "pkg:pypi/pyyaml@5.3.1",
+      "properties": [
+        {
+          "name": "aegis:usage",
+          "value": "not-imported"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "reqeusts",
+      "version": "2.31.0",
+      "purl": "pkg:pypi/reqeusts@2.31.0",
       "properties": [
         {
           "name": "aegis:usage",

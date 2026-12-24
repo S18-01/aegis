@@ -1,0 +1,8 @@
+{
+  "id": "flask-owner-in-query",
+  "why": "query also filters by the current user",
+  "files": {
+    "app.py": "from flask import Flask, abort, g\nimport sqlite3\napp = Flask(__name__)\ndb = sqlite3.connect('x.db')\n\ndef login_required(f):\n    return f\n\n@app.route('/orders/<int:oid>')\n@login_required\ndef order(oid):\n    return db.execute('SELECT * FROM orders WHERE id = ? AND user_id = ?', (oid, g.user)).fetchone()\n"
+  },
+  "expect": []
+}

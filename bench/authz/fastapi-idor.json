@@ -1,0 +1,13 @@
+{
+  "id": "fastapi-idor",
+  "why": "path id used in lookup; auth dependency but no owner filter",
+  "files": {
+    "api.py": "from fastapi import FastAPI, Depends\napp = FastAPI()\ndef get_current_user():\n    return 1\nclass DB:\n    def get(self, model, i):\n        return None\ndb = DB()\nclass Order: pass\n\n@app.get('/orders/{order_id}')\ndef read(order_id: int, user=Depends(get_current_user)):\n    return db.get(Order, order_id)\n"
+  },
+  "expect": [
+    [
+      "read",
+      "idor"
+    ]
+  ]
+}

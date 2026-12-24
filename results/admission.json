@@ -1,11 +1,151 @@
 {
   "decisions": [
     {
-      "service": "checkout-api",
+      "service": "billing-cron",
       "summary": {
         "findings": 1,
         "needs_review": 0,
-        "reachable_exploitable": 1
+        "reachable_exploitable": 0,
+        "tools": [
+          "grype"
+        ]
+      },
+      "findings": [
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2020-14343-pyyaml",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "pyyaml is declared but never imported by billing-cron"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [],
+      "waived": []
+    },
+    {
+      "service": "catalog-api",
+      "summary": {
+        "findings": 7,
+        "needs_review": 4,
+        "reachable_exploitable": 2,
+        "tools": [
+          "aegis",
+          "aegis-authz",
+          "grype"
+        ]
+      },
+      "findings": [
+        {
+          "file": "app.py",
+          "line": 53,
+          "path": null,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-md5-password-B3",
+          "triage": "needs_review"
+        },
+        {
+          "file": "app.py",
+          "line": 20,
+          "path": null,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-sql-fstring-B2",
+          "triage": "needs_review"
+        },
+        {
+          "file": "app.py",
+          "line": 26,
+          "path": null,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-sql-fstring-B2",
+          "triage": "needs_review"
+        },
+        {
+          "file": "app.py",
+          "line": 57,
+          "path": null,
+          "reachability_analysed": false,
+          "reachable": false,
+          "rule": "AEG-subprocess-shell-B1",
+          "triage": "needs_review"
+        },
+        {
+          "file": "app.py",
+          "line": 33,
+          "path": [
+            "app.order"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
+          "rule": "aegis-authz:aegis/idor",
+          "tools": [
+            "aegis-authz"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: app.order; the missing check is on a live route"
+        },
+        {
+          "file": "app.py",
+          "line": 46,
+          "path": [
+            "app.export_orders"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
+          "rule": "aegis-authz:aegis/missing-authn",
+          "tools": [
+            "aegis-authz"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: app.export_orders; the missing check is on a live route"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2024-35195-requests",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "requests is declared but never imported by catalog-api"
+        }
+      ],
+      "allow": false,
+      "deny": [
+        "reachable exploitable finding aegis-authz:aegis/idor at app.py:33 (no exception)",
+        "reachable exploitable finding aegis-authz:aegis/missing-authn at app.py:46 (no exception)"
+      ],
+      "warn": [
+        "finding AEG-md5-password-B3 at app.py:53 needs review",
+        "finding AEG-sql-fstring-B2 at app.py:20 needs review",
+        "finding AEG-sql-fstring-B2 at app.py:26 needs review",
+        "finding AEG-subprocess-shell-B1 at app.py:57 needs review"
+      ],
+      "waived": []
+    },
+    {
+      "service": "checkout-api",
+      "summary": {
+        "findings": 3,
+        "needs_review": 0,
+        "reachable_exploitable": 2,
+        "tools": [
+          "aegis",
+          "grype"
+        ]
       },
       "findings": [
         {
@@ -20,11 +160,42 @@
           "reachable": true,
           "rule": "AEG-yaml-load-B2",
           "triage": "exploitable"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": [
+            "app.import_cart",
+            "checkout.config.parse_cart",
+            "checkout.config._load"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
+          "rule": "grype:CVE-2020-14343-pyyaml",
+          "tools": [
+            "grype"
+          ],
+          "triage": "exploitable",
+          "why": "vulnerable call reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load -> yaml.load"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2024-22195-jinja2",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "jinja2 is declared but never imported by checkout-api"
         }
       ],
       "allow": false,
       "deny": [
-        "reachable exploitable finding AEG-yaml-load-B2 at checkout/config.py:9 (no exception)"
+        "reachable exploitable finding AEG-yaml-load-B2 at checkout/config.py:9 (no exception)",
+        "reachable exploitable finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 (no exception)"
       ],
       "warn": [],
       "waived": []
@@ -32,9 +203,14 @@
     {
       "service": "ledger-java",
       "summary": {
-        "findings": 1,
+        "findings": 2,
         "needs_review": 0,
-        "reachable_exploitable": 1
+        "reachable_exploitable": 2,
+        "tools": [
+          "CodeQL",
+          "Semgrep OSS",
+          "aegis"
+        ]
       },
       "findings": [
         {
@@ -48,11 +224,29 @@
           "reachable": true,
           "rule": "AEG-java-xxe-B1",
           "triage": "exploitable"
+        },
+        {
+          "file": "src/Importer.java",
+          "line": 10,
+          "path": [
+            "StatementController.upload",
+            "Importer.importStatement"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
+          "rule": "CodeQL:java/xxe,Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing",
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: StatementController.upload -> Importer.importStatement; the insecure configuration is live"
         }
       ],
       "allow": false,
       "deny": [
-        "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)"
+        "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)",
+        "reachable exploitable finding CodeQL:java/xxe,Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing at src/Importer.java:10 (no exception)"
       ],
       "warn": [],
       "waived": []
@@ -62,7 +256,10 @@
       "summary": {
         "findings": 2,
         "needs_review": 0,
-        "reachable_exploitable": 2
+        "reachable_exploitable": 2,
+        "tools": [
+          "aegis"
+        ]
       },
       "findings": [
         {
@@ -98,11 +295,112 @@
       "waived": []
     },
     {
+      "service": "plugin-host",
+      "summary": {
+        "findings": 2,
+        "needs_review": 1,
+        "reachable_exploitable": 0,
+        "tools": [
+          "grype"
+        ]
+      },
+      "findings": [
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2020-14343-pyyaml",
+          "tools": [
+            "grype"
+          ],
+          "triage": "needs_review",
+          "why": "no static path, but reachable code dispatches dynamically"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2024-35195-requests",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "requests is declared but never imported by plugin-host"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [
+        "finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 needs review"
+      ],
+      "waived": []
+    },
+    {
+      "service": "report-worker",
+      "summary": {
+        "findings": 3,
+        "needs_review": 0,
+        "reachable_exploitable": 0,
+        "tools": [
+          "aegis",
+          "grype"
+        ]
+      },
+      "findings": [
+        {
+          "file": "worker.py",
+          "line": 16,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "AEG-yaml-load-B2",
+          "triage": "not_exploitable"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2020-14343-pyyaml",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s))"
+        },
+        {
+          "file": "sbom.cdx.json",
+          "line": 1,
+          "path": null,
+          "reachability_analysed": true,
+          "reachable": false,
+          "rule": "grype:CVE-2024-22195-jinja2",
+          "tools": [
+            "grype"
+          ],
+          "triage": "not_exploitable",
+          "why": "jinja2 is declared but never imported by report-worker"
+        }
+      ],
+      "allow": true,
+      "deny": [],
+      "warn": [],
+      "waived": []
+    },
+    {
       "service": "search-api",
       "summary": {
         "findings": 1,
         "needs_review": 0,
-        "reachable_exploitable": 0
+        "reachable_exploitable": 0,
+        "tools": [
+          "aegis"
+        ]
       },
       "findings": [
         {
@@ -131,8 +429,10 @@
         "ticket": "SEC-1182"
       }
     ],
-    "allow": true,
-    "deny": [],
+    "allow": false,
+    "deny": [
+      "reachable exploitable finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 (no exception)"
+    ],
     "warn": [],
     "waived": [
       {

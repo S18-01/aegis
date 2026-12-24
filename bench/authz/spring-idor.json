@@ -1,0 +1,13 @@
+{
+  "id": "spring-idor",
+  "why": "findById on a path variable with no principal check",
+  "files": {
+    "OrderController.java": "import org.springframework.web.bind.annotation.*;\nimport java.security.Principal;\n\n@RestController\npublic class OrderController {\n  private final OrderRepository repo = null;\n  @GetMapping(\"/orders/{id}\")\n  public Order get(@PathVariable Long id) {\n    return repo.findById(id).orElseThrow();\n  }\n}\n"
+  },
+  "expect": [
+    [
+      "get",
+      "idor"
+    ]
+  ]
+}

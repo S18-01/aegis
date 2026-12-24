@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: read
+  security-events: write
+  checks: write
+  pull-requests: write
 
 jobs:
   test:
@@ -133,6 +136,100 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with: { name: triage, path: results/ }
+
+  ingest-real:
+    # Real CodeQL, Semgrep and Grype on the example fleet -> Aegis cross-tool triage -> GHAS, PR review, check run.
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Semgrep
+        run: |
+          pip install semgrep
+          semgrep scan --config p/python --config p/golang --config p/java --sarif -o scan-semgrep.sarif examples/fleet || true
+      - name: Grype on each SBOM
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
+          for s in examples/fleet/*/sbom.cdx.json; do
+            svc=$(basename $(dirname $s))
+            grype sbom:$s -o sarif > g-$svc.sarif || true
+            python - "$svc" g-$svc.sarif <<'PY'
+          import json, sys
+          svc, p = sys.argv[1], sys.argv[2]
+          d = json.load(open(p))
+          for run in d.get("runs", []):
+              for r in run.get("results", []):
+                  for l in r.get("locations", []):
+                      l["physicalLocation"]["artifactLocation"]["uri"] = f"{svc}/sbom.cdx.json"
+                  m = r.get("message", {}).get("text", "")
+                  import re
+                  pk = re.search(r"package\s+(\S+)\s+(\S+)|(\S+)@(\S+)", m)
+                  if pk:
+                      r.setdefault("properties", {})["package"] = (pk.group(1) or pk.group(3)).lower()
+                      r["properties"]["version"] = pk.group(2) or pk.group(4)
+          json.dump(d, open(p, "w"))
+          PY
+          done
+      - name: CodeQL (python, go, java) with standard security queries
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download -R github/codeql-action --pattern 'codeql-bundle-linux64.tar.gz' -D /tmp
+          tar -xzf /tmp/codeql-bundle-linux64.tar.gz -C /opt
+          export PATH=/opt/codeql:$PATH
+          codeql database create db-py --language=python --source-root examples/fleet --overwrite
+          codeql database create db-java --language=java --build-mode=none --source-root examples/fleet --overwrite
+          codeql database analyze db-py codeql/python-queries:codeql-suites/python-security-extended.qls --format=sarif-latest -o scan-codeql-py.sarif
+          codeql database analyze db-java codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest -o scan-codeql-java.sarif
+          for f in scan-codeql-*.sarif; do sed -i 's#"uri" *: *"examples/fleet/#"uri": "#' $f; done
+      - name: Cross-tool triage (real scanner output)
+        run: |
+          python -m aegis.authz examples/fleet --sarif scan-aegis-authz.sarif
+          python -m aegis.ingest examples/fleet scan-*.sarif g-*.sarif --out results/ingest-real.json
+          python -m aegis.github sarif results/ingest-real.json --out aegis-triaged.sarif
+          python -m aegis.github check results/ingest-real.json --sha "${{ github.event.pull_request.head.sha || github.sha }}" --out results/check-run.json
+      - name: Pull-request review with fix-forward suggestions
+        if: github.event_name == 'pull_request'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          git fetch origin ${{ github.base_ref }} --depth=1
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}... | sed -n 's#^examples/fleet/##p')
+          [ -n "$CHANGED" ] && python -m aegis.github review results/ingest-real.json --changed $CHANGED --pr ${{ github.event.pull_request.number }} || true
+      - name: Upload triaged results to GitHub code scanning (GHAS)
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: aegis-triaged.sarif, category: aegis-triage }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ingest-real
+          path: |
+            results/
+            scan-*.sarif
+            g-*.sarif
+            aegis-triaged.sarif
+
+  service:
+    # Ask-any-service API: REST tests + gRPC generated from proto/aegis.proto + online origin checks.
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install grpcio grpcio-tools cryptography pytest
+      - name: Generate gRPC stubs and smoke-test every RPC
+        run: |
+          mkdir -p gen && python -m grpc_tools.protoc -Iproto --python_out=gen --grpc_python_out=gen proto/aegis.proto
+          python tools/grpc_smoke.py
+      - name: Dependency origin, online (PyPI provenance, fresh releases)
+        run: python -m aegis.origin examples/fleet --online --out results/origin-online.json
+      - uses: actions/upload-artifact@v4
+        with: { name: service, path: results/origin-online.json }
 
   real-fixes:
     needs: [test, corpus]

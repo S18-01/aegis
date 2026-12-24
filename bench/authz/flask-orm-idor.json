@@ -1,0 +1,13 @@
+{
+  "id": "flask-orm-idor",
+  "why": "ORM get by id, no check",
+  "files": {
+    "app.py": "from flask import Flask, abort, g\nimport sqlite3\napp = Flask(__name__)\ndb = sqlite3.connect('x.db')\n\ndef login_required(f):\n    return f\n\nclass Invoice:\n    query = None\n\n@app.route('/invoices/<iid>')\n@login_required\ndef invoice(iid):\n    return Invoice.query.get_or_404(iid)\n"
+  },
+  "expect": [
+    [
+      "invoice",
+      "idor"
+    ]
+  ]
+}

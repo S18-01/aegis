@@ -1,0 +1,48 @@
+{
+  "event": "REQUEST_CHANGES",
+  "body": "Aegis triaged this change: 7 exploitable, 2 to review. Closed-with-evidence findings are not commented on; they're in the code-scanning view.",
+  "comments": [
+    {
+      "path": "checkout-api/checkout/config.py",
+      "line": 9,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-502 \u00b7 reported by CodeQL, Semgrep OSS\n\nreachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)\n\nCall path: `app.import_cart \u2192 checkout.config.parse_cart \u2192 checkout.config._load`\n\nOwner: @team-checkout\n\nFix-forward (safe, verified by re-scan), replayed from the original fix:\n```suggestion\n    return yaml.load(text, Loader=yaml.SafeLoader)\n```"
+    },
+    {
+      "path": "ledger-java/src/Importer.java",
+      "line": 8,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-611 \u00b7 reported by CodeQL, Semgrep OSS\n\nreachable: StatementController.upload -> Importer.importStatement; the insecure configuration is live\n\nCall path: `StatementController.upload \u2192 Importer.importStatement`\n\nOwner: @team-ledger @jvm-guild\n\nFix-forward (safe, verified by re-scan), replayed from the original fix:\n```suggestion\n        DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\n        dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n```"
+    },
+    {
+      "path": "catalog-api/app.py",
+      "line": 20,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-89 \u00b7 reported by CodeQL, Semgrep OSS\n\nreachable: app.search; outside data reaches the call (q)\n\nCall path: `app.search`\n\nOwner: @team-catalog"
+    },
+    {
+      "path": "catalog-api/app.py",
+      "line": 33,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-639 \u00b7 reported by aegis-authz\n\nreachable: app.order; the missing check is on a live route\n\nCall path: `app.order`\n\nOwner: @team-catalog"
+    },
+    {
+      "path": "catalog-api/app.py",
+      "line": 46,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-306 \u00b7 reported by aegis-authz\n\nreachable: app.export_orders; the missing check is on a live route\n\nCall path: `app.export_orders`\n\nOwner: @team-catalog"
+    },
+    {
+      "path": "payments-go/main.go",
+      "line": 10,
+      "side": "RIGHT",
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-295 \u00b7 reported by CodeQL, Semgrep OSS\n\nreachable: main.main -> main.processorClient; the insecure configuration is live\n\nCall path: `main.main \u2192 main.processorClient`\n\nOwner: @team-payments\n\nFix-forward (review, verified by re-scan), replayed from the original fix:\n```suggestion\n\ttr := &http.Transport{TLSClientConfig: &tls.Config{}}\n```"
+    },
+    {
+      "path": "catalog-api/app.py",
+      "line": 53,
+      "side": "RIGHT",
+      "body": "\ud83d\udfe1 **needs review** \u00b7 CWE-327 \u00b7 reported by Semgrep OSS\n\nreachable: app.thumb; weak algorithm, but nothing shows it protects a secret\n\nCall path: `app.thumb`\n\nOwner: @team-catalog"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Ownership for the example fleet (GitHub CODEOWNERS semantics: last match wins)
+*                       @platform-security
+/checkout-api/          @team-checkout
+/catalog-api/           @team-catalog
+/catalog-api/auth.py    @team-identity
+/report-worker/         @team-reporting
+/plugin-host/           @team-platform
+/billing-cron/          @team-billing
+/search-api/            @team-search
+/payments-go/           @team-payments
+/ledger-java/           @team-ledger
+*.java                  @team-ledger @jvm-guild

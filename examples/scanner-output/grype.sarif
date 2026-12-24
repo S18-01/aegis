@@ -1,0 +1,257 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "grype",
+     "semanticVersion": "0.86.1",
+     "rules": [
+      {
+       "id": "CVE-2020-14343-pyyaml",
+       "shortDescription": {
+        "text": "CVE-2020-14343 pyyaml: Arbitrary code execution via FullLoader"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "CWE-20"
+        ],
+        "security-severity": "9.8"
+       }
+      },
+      {
+       "id": "CVE-2024-35195-requests",
+       "shortDescription": {
+        "text": "CVE-2024-35195 requests: verify=False persists across a Session"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "CWE-670"
+        ],
+        "security-severity": "5.6"
+       }
+      },
+      {
+       "id": "CVE-2024-22195-jinja2",
+       "shortDescription": {
+        "text": "CVE-2024-22195 jinja2: HTML attribute injection via xmlattr filter"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "CWE-79"
+        ],
+        "security-severity": "5.4"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "CVE-2020-14343-pyyaml",
+     "level": "error",
+     "message": {
+      "text": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "billing-cron/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "fixed": "5.4",
+      "purl": "pkg:pypi/pyyaml@5.3.1"
+     }
+    },
+    {
+     "ruleId": "CVE-2024-35195-requests",
+     "level": "error",
+     "message": {
+      "text": "requests 2.31.0 is vulnerable to CVE-2024-35195; fixed in 2.32.0"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "requests",
+      "version": "2.31.0",
+      "fixed": "2.32.0",
+      "purl": "pkg:pypi/requests@2.31.0"
+     }
+    },
+    {
+     "ruleId": "CVE-2024-22195-jinja2",
+     "level": "error",
+     "message": {
+      "text": "jinja2 3.1.2 is vulnerable to CVE-2024-22195; fixed in 3.1.3"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "checkout-api/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "jinja2",
+      "version": "3.1.2",
+      "fixed": "3.1.3",
+      "purl": "pkg:pypi/jinja2@3.1.2"
+     }
+    },
+    {
+     "ruleId": "CVE-2020-14343-pyyaml",
+     "level": "error",
+     "message": {
+      "text": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "checkout-api/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "fixed": "5.4",
+      "purl": "pkg:pypi/pyyaml@5.3.1"
+     }
+    },
+    {
+     "ruleId": "CVE-2020-14343-pyyaml",
+     "level": "error",
+     "message": {
+      "text": "pyyaml 5.1 is vulnerable to CVE-2020-14343; fixed in 5.4"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "plugin-host/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "pyyaml",
+      "version": "5.1",
+      "fixed": "5.4",
+      "purl": "pkg:pypi/pyyaml@5.1"
+     }
+    },
+    {
+     "ruleId": "CVE-2024-35195-requests",
+     "level": "error",
+     "message": {
+      "text": "requests 2.31.0 is vulnerable to CVE-2024-35195; fixed in 2.32.0"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "plugin-host/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "requests",
+      "version": "2.31.0",
+      "fixed": "2.32.0",
+      "purl": "pkg:pypi/requests@2.31.0"
+     }
+    },
+    {
+     "ruleId": "CVE-2024-22195-jinja2",
+     "level": "error",
+     "message": {
+      "text": "jinja2 3.1.2 is vulnerable to CVE-2024-22195; fixed in 3.1.3"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "report-worker/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "jinja2",
+      "version": "3.1.2",
+      "fixed": "3.1.3",
+      "purl": "pkg:pypi/jinja2@3.1.2"
+     }
+    },
+    {
+     "ruleId": "CVE-2020-14343-pyyaml",
+     "level": "error",
+     "message": {
+      "text": "pyyaml 5.3.1 is vulnerable to CVE-2020-14343; fixed in 5.4"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "report-worker/sbom.cdx.json"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "package": "pyyaml",
+      "version": "5.3.1",
+      "fixed": "5.4",
+      "purl": "pkg:pypi/pyyaml@5.3.1"
+     }
+    }
+   ]
+  }
+ ]
+}

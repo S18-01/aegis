@@ -1,0 +1,184 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CodeQL",
+     "semanticVersion": "2.20.0",
+     "rules": [
+      {
+       "id": "py/sql-injection",
+       "shortDescription": {
+        "text": "SQL query built from user-controlled sources"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-089"
+        ],
+        "security-severity": "8.8"
+       }
+      },
+      {
+       "id": "py/unsafe-deserialization",
+       "shortDescription": {
+        "text": "Deserialization of user-controlled data"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-502"
+        ],
+        "security-severity": "9.8"
+       }
+      },
+      {
+       "id": "go/disabled-certificate-check",
+       "shortDescription": {
+        "text": "Disabled TLS certificate check"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-295"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "java/xxe",
+       "shortDescription": {
+        "text": "Resolving XML external entity in user-controlled data"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-611"
+        ],
+        "security-severity": "9.1"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "py/sql-injection",
+     "level": "error",
+     "message": {
+      "text": "This SQL query depends on a user-provided value."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 20
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "py/sql-injection",
+     "level": "error",
+     "message": {
+      "text": "This SQL query depends on a user-provided value."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "py/unsafe-deserialization",
+     "level": "error",
+     "message": {
+      "text": "Unsafe deserialization depends on a user-provided value."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "checkout-api/checkout/config.py"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "py/unsafe-deserialization",
+     "level": "error",
+     "message": {
+      "text": "Unsafe deserialization depends on a user-provided value."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "report-worker/worker.py"
+        },
+        "region": {
+         "startLine": 16
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "go/disabled-certificate-check",
+     "level": "error",
+     "message": {
+      "text": "InsecureSkipVerify should not be used in production code."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "payments-go/main.go"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "java/xxe",
+     "level": "error",
+     "message": {
+      "text": "XML parsing depends on a user-provided value without guarding against external entity expansion."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "ledger-java/src/Importer.java"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

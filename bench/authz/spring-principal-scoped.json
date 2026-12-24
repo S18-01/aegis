@@ -1,0 +1,8 @@
+{
+  "id": "spring-principal-scoped",
+  "why": "lookup scoped to the principal",
+  "files": {
+    "OrderController.java": "import org.springframework.web.bind.annotation.*;\nimport java.security.Principal;\n\n@RestController\npublic class OrderController {\n  private final OrderRepository repo = null;\n  @GetMapping(\"/orders/{id}\")\n  public Order get(@PathVariable Long id, Principal principal) {\n    return repo.findByIdAndOwner(id, principal.getName());\n  }\n}\n"
+  },
+  "expect": []
+}
