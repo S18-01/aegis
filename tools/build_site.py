@@ -70,7 +70,26 @@ data = {"baseline": base["metrics"], "explorer": explorer, "models": models,
         "sboms": {p.parent.name: json.loads(p.read_text()) for p in sorted((ROOT / "examples/fleet").glob("*/sbom.cdx.json"))},
         "codeql_diff": j(R / "codeql-diff.json")["summary"] if (R / "codeql-diff.json").exists() else None}
 
-src = (ROOT / "site" / "index.src.html").read_text()
+from aegis.service import Store  # noqa: E402
+store = Store(str(ROOT / "examples/fleet"), str(R), "/tmp/k/dev.pub" if Path("/tmp/k/dev.pub").exists() else None)
+ASK = ["What went into checkout-api?", "Can payments-go deploy?", "Where did reqeusts come from in billing-cron?",
+       "Who owns the open issues in catalog-api?", "What is @team-catalog working on?", "Can search-api deploy?",
+       "Where did pyyaml come from in checkout-api?", "What went into ledger-java?"]
+data["ask"] = [{k: v for k, v in store.answer(q).items() if k != "evidence"} | {"evidence": store.answer(q)["evidence"]} for q in ASK]
+ing = j(R / "ingest.json")
+data["ingest"] = {"metrics": ing["metrics"], "issues": [{k: i[k] for k in ("file", "line", "cwes", "tools", "reported_by", "verdict", "why", "owners", "fix", "kind", "label", "label_why") if k in i}
+                                                         | {"path": i["evidence"].get("path"), "usage": i["evidence"].get("usage"), "package": i["evidence"].get("package")} for i in ing["issues"]]}
+data["origin"] = j(R / "origin.json")
+data["ledger"] = j(R / "ledger-report.json")
+data["authz"] = j(R / "authz-bench.json")["metrics"]
+data["services"] = store.list()
+data["builds"] = {s_: store.build(s_) for s_ in store.services}
+data["attest"] = {s_: {"findings": v["statement"]["predicate"]["findings"], "summary": v["statement"]["predicate"]["summary"],
+                       "sbom": v["statement"]["predicate"].get("sbom"), "verified": v.get("verified")}
+                  for s_, v in store.att.items() if "statement" in v}
+data["check"] = j(R / "check-run.json")["output"]
+
+src = (ROOT / "site" / "index.src.html").read_text().replace("/*GLX*/", (ROOT / "site" / "glx.js").read_text())
 out = src.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
 (ROOT / "site" / "index.html").write_text(out)
 print(f"site/index.html: {len(out) // 1024} KB, {len(explorer)} cases, {len(models)} model runs")

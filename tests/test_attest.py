@@ -64,3 +64,11 @@ def test_needs_review_warns_or_denies_when_strict():
     r = A.admit(stmt([f]), "abc")
     assert r["allow"] and r["warn"]
     assert not A.admit(stmt([f]), "abc", strict=True)["allow"]
+
+
+def test_high_origin_risk_denies_unless_owned_exception():
+    st = stmt([])
+    st["predicate"]["origin"] = {"high": [{"check": "typosquat", "why": "reqeusts is 1 edit from requests"}], "medium": []}
+    assert not A.admit(st, "abc")["allow"]
+    soon = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3)).isoformat()
+    assert A.admit(st, "abc", [{"check": "typosquat", "owner": "team", "expires": soon}])["allow"]

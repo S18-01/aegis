@@ -25,8 +25,11 @@
           "why": "pyyaml is declared but never imported by billing-cron"
         }
       ],
-      "allow": true,
-      "deny": [],
+      "allow": false,
+      "deny": [
+        "dependency origin: reqeusts is 1 edit(s) from the popular package requests",
+        "dependency origin: --extra-index-url https://pypi.internal.example/simple lets the public index serve acme-billing-utils if someone registers that name there"
+      ],
       "warn": [],
       "waived": []
     },
@@ -34,9 +37,11 @@
       "service": "catalog-api",
       "summary": {
         "findings": 7,
-        "needs_review": 4,
-        "reachable_exploitable": 2,
+        "needs_review": 1,
+        "reachable_exploitable": 3,
         "tools": [
+          "CodeQL",
+          "Semgrep OSS",
           "aegis",
           "aegis-authz",
           "grype"
@@ -46,38 +51,66 @@
         {
           "file": "app.py",
           "line": 53,
-          "path": null,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "app.thumb"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-md5-password-B3",
-          "triage": "needs_review"
+          "tools": [
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "needs_review",
+          "why": "reachable: app.thumb; weak algorithm, but nothing shows it protects a secret"
         },
         {
           "file": "app.py",
           "line": 20,
-          "path": null,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "app.search"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-sql-fstring-B2",
-          "triage": "needs_review"
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: app.search; outside data reaches the call (q)"
         },
         {
           "file": "app.py",
           "line": 26,
-          "path": null,
-          "reachability_analysed": false,
-          "reachable": false,
+          "path": [
+            "app.item"
+          ],
+          "reachability_analysed": true,
+          "reachable": true,
           "rule": "AEG-sql-fstring-B2",
-          "triage": "needs_review"
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "not_exploitable",
+          "why": "reachable: app.item; input is typed by the route (item_id:int)"
         },
         {
           "file": "app.py",
           "line": 57,
           "path": null,
-          "reachability_analysed": false,
+          "reachability_analysed": true,
           "reachable": false,
           "rule": "AEG-subprocess-shell-B1",
-          "triage": "needs_review"
+          "tools": [
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "not_exploitable",
+          "why": "no entry point reaches rebuild_index"
         },
         {
           "file": "app.py",
@@ -125,14 +158,12 @@
       ],
       "allow": false,
       "deny": [
+        "reachable exploitable finding AEG-sql-fstring-B2 at app.py:20 (no exception)",
         "reachable exploitable finding aegis-authz:aegis/idor at app.py:33 (no exception)",
         "reachable exploitable finding aegis-authz:aegis/missing-authn at app.py:46 (no exception)"
       ],
       "warn": [
-        "finding AEG-md5-password-B3 at app.py:53 needs review",
-        "finding AEG-sql-fstring-B2 at app.py:20 needs review",
-        "finding AEG-sql-fstring-B2 at app.py:26 needs review",
-        "finding AEG-subprocess-shell-B1 at app.py:57 needs review"
+        "finding AEG-md5-password-B3 at app.py:53 needs review"
       ],
       "waived": []
     },
@@ -143,6 +174,8 @@
         "needs_review": 0,
         "reachable_exploitable": 2,
         "tools": [
+          "CodeQL",
+          "Semgrep OSS",
           "aegis",
           "grype"
         ]
@@ -159,7 +192,13 @@
           "reachability_analysed": true,
           "reachable": true,
           "rule": "AEG-yaml-load-B2",
-          "triage": "exploitable"
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)"
         },
         {
           "file": "sbom.cdx.json",
@@ -245,6 +284,7 @@
       ],
       "allow": false,
       "deny": [
+        "dependency origin: repository http://maven.legacy-mirror.example/repo is plain http: artifacts can be swapped in transit",
         "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)",
         "reachable exploitable finding CodeQL:java/xxe,Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing at src/Importer.java:10 (no exception)"
       ],
@@ -258,6 +298,8 @@
         "needs_review": 0,
         "reachable_exploitable": 2,
         "tools": [
+          "CodeQL",
+          "Semgrep OSS",
           "aegis"
         ]
       },
@@ -283,7 +325,13 @@
           "reachability_analysed": true,
           "reachable": true,
           "rule": "AEG-go-tls-insecure-B3",
-          "triage": "exploitable"
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "exploitable",
+          "why": "reachable: main.main -> main.processorClient; the insecure configuration is live"
         }
       ],
       "allow": false,
@@ -291,7 +339,9 @@
         "reachable exploitable finding AEG-go-http-no-timeout-B1 at main.go:19 (no exception)",
         "reachable exploitable finding AEG-go-tls-insecure-B3 at main.go:10 (no exception)"
       ],
-      "warn": [],
+      "warn": [
+        "dependency origin: go.mod has no go.sum: module hashes can't be checked against the checksum database"
+      ],
       "waived": []
     },
     {
@@ -346,6 +396,8 @@
         "needs_review": 0,
         "reachable_exploitable": 0,
         "tools": [
+          "CodeQL",
+          "Semgrep OSS",
           "aegis",
           "grype"
         ]
@@ -358,7 +410,13 @@
           "reachability_analysed": true,
           "reachable": false,
           "rule": "AEG-yaml-load-B2",
-          "triage": "not_exploitable"
+          "tools": [
+            "CodeQL",
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "not_exploitable",
+          "why": "no entry point reaches legacy_import"
         },
         {
           "file": "sbom.cdx.json",
@@ -399,6 +457,7 @@
         "needs_review": 0,
         "reachable_exploitable": 0,
         "tools": [
+          "Semgrep OSS",
           "aegis"
         ]
       },
@@ -406,11 +465,18 @@
         {
           "file": "api.py",
           "line": 9,
-          "path": null,
+          "path": [
+            "api.synonyms"
+          ],
           "reachability_analysed": true,
-          "reachable": false,
+          "reachable": true,
           "rule": "AEG-yaml-load-B2",
-          "triage": "not_exploitable"
+          "tools": [
+            "Semgrep OSS",
+            "aegis"
+          ],
+          "triage": "not_exploitable",
+          "why": "reachable: api.synonyms; no outside data reaches the call"
         }
       ],
       "allow": true,
@@ -446,7 +512,13 @@
         "reachability_analysed": true,
         "reachable": true,
         "rule": "AEG-yaml-load-B2",
+        "tools": [
+          "CodeQL",
+          "Semgrep OSS",
+          "aegis"
+        ],
         "triage": "exploitable",
+        "why": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)",
         "owner": "team-checkout",
         "expires": "2027-01-15T00:00:00+00:00",
         "ticket": "SEC-1182"

@@ -22,6 +22,10 @@ fix ─► baseline synth ─┐                   ┌─► CodeQL queries (dif
        gate-feedback repair  quiet on real corpus
 ```
 
+**Triage the scanners you already run.** Aegis ingests SARIF from CodeQL/GHAS, Semgrep and Grype and merges findings across tools. Each one gets evidence: a call path, tainted arguments, route types, whether the SBOM shows the dependency is imported. Each is routed to its CODEOWNER, and triaged results go back to GitHub code scanning with justified suppressions.
+
+**Ask any service** (REST + gRPC): what went into it, where its dependencies came from, who owns the fix, and whether it can deploy.
+
 Live results: `site/index.html`. Every number on it is built from `results/` by `tools/build_site.py`.
 
 ## What it does, mapped to the problem
@@ -37,6 +41,17 @@ Live results: `site/index.html`. Every number on it is built from `results/` by 
 | Custom CodeQL queries | **CodeQL compiler.** Every proven rule becomes a `.ql` query. CI runs CodeQL over the same benchmark files and reports every disagreement between the two engines. |
 | Keep unsafe code out, and fix what's already in | **Fix-forward.** The edit from the original fix (the added keyword, the removed field, the changed constant, the added hardening call) is applied at every other finding. A patch is accepted only if the file still parses, the rule stops matching, and no rule matches more often than before. |
 | Artifact signing and verification, attestation, policy-based admission | **Signing:** rule packs are signed keyless with Sigstore, and scanners pin the signer. **Attestation:** each service gets an in-toto assurance attestation (findings + reachability + triage), signed keyless in CI. **Admission:** Kyverno `verifyImages` and Rego admit only a fresh, verified, clean attestation, or one covered by an owned, expiring exception. |
+
+## What it adds on top of a scanner
+
+| Need from the team's listing | Aegis |
+|---|---|
+| Reduce manual triage of scanner and code-analysis findings | **Cross-scanner triage** (`aegis.ingest`). On the example fleet: 25 findings from 4 tools → 19 issues → 7 exploitable, 10 closed with evidence, 2 for a person. Against ground truth that's 18/19 correct, **0 real vulnerabilities closed**, and 92% of findings needed no human. |
+| Common web and service vulnerabilities (IDOR, authn/authz) | **Route-aware access-control analysis** (`aegis.authz`) for Flask, FastAPI and Spring. On 14 labelled cases: 6/6 caught, 0 false positives. The cases were written alongside the detector, so real-world precision is unmeasured. |
+| Where dependencies came from | **Origin checks** (`aegis.origin`): dependency confusion, typosquats, pins without hashes, a missing go.sum, http Maven repos. Online (in CI): PyPI PEP 740 provenance and very recent releases. A high origin risk blocks admission. |
+| Who owns a fix | **CODEOWNERS routing** on every issue, plus a **remediation ledger**: time-to-fix, reopen rate, and fixes landed through fix-forward. |
+| Answer questions about any running service | **Assurance API** (`aegis.service`, `proto/aegis.proto`). A model may route a question, but its pick is checked against a fixed tool list, and the answer is rendered from the evidence. |
+| Integrations into developers' existing workflows | **GitHub** (`aegis.github`): PR reviews with ```suggestion``` blocks taken from verified fix-forward patches, check runs, and triaged SARIF uploaded to GHAS. |
 
 ## Measured results
 
@@ -72,13 +87,14 @@ Baseline only, no model. All of this comes from local runs; CI repeats them with
 - The baseline catches `subprocess.run` but misses the wider `subprocess` family, and `exec.CommandContext`/`bash` in Go. The LLM has to earn these in CI.
 - Java has no local noise corpus; CI adds JDK source and Maven source jars.
 
-**About the data.** The curated cases (Python, Go, Java) and the triage cases were written for this benchmark. They are modelled on public vulnerability classes, and no code is copied from the affected projects. Separately, a CI job mines **real fix commits from the GitHub Advisory Database** and reports the gate pass rate and cross-project, same-CWE recall on them.
+**About the data.** The scanner SARIF in `examples/scanner-output/` is sample input written in each tool's format. The CI job `ingest-real` runs the real CodeQL, Semgrep and Grype on the same fleet and triages their actual output. The curated cases (Python, Go, Java) and the triage cases were written for this benchmark. They are modelled on public vulnerability classes, and no code is copied from the affected projects. Separately, a CI job mines **real fix commits from the GitHub Advisory Database** and reports the gate pass rate and cross-project, same-CWE recall on them.
 
 ## Run it
 
 ```bash
 pip install cryptography pytest          # Go 1.22+ and JDK 17+ for Go/Java
-python -m pytest -q                      # 74 tests
+python -m pytest -q                      # 84 tests
+tools/regenerate.sh dev.key dev.pub      # rebuild every result and the site
 
 python -m aegis derive bench/cases/java-xxe.json            # fix → gated detectors
 python -m aegis eval --out results/baseline.json            # benchmark + injection suite
@@ -116,6 +132,12 @@ python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checko
 | `aegis/reach_facts.py` | Go/Java call graphs and reachability |
 | `aegis/autofix.py` | fix-forward with verification |
 | `aegis/sbom.py` | CycloneDX generation with usage evidence |
+| `aegis/ingest.py` | cross-scanner triage (CodeQL, Semgrep, Grype SARIF) |
+| `aegis/authz.py` | IDOR and missing-authentication detection |
+| `aegis/origin.py` | dependency origin checks |
+| `aegis/owners.py`, `aegis/ledger.py` | CODEOWNERS routing, remediation ledger |
+| `aegis/service.py`, `aegis/grpc_server.py`, `proto/` | assurance API (REST + gRPC) |
+| `aegis/github.py` | PR review, check run, GHAS SARIF |
 | `aegis/pack.py`, `aegis/attest.py` | signed packs, in-toto attestations, admission |
 | `policy/` | Rego (with `opa test` tests) and Kyverno policies |
 | `bench/` | cases in 3 languages, injection suite, triage cases, corpus lists |

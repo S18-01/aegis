@@ -145,6 +145,14 @@ def admit(stmt: dict, subject_sha256: str | None = None, exceptions: list[dict] 
         deny.append("scan used an unverified rule pack")
     if p.get("sbom") is None:
         warn.append("no SBOM bound to the attestation")
+    for o in (p.get("origin") or {}).get("high", []):
+        ex = next((e for e in exceptions or [] if e.get("check") == o["check"]), None)
+        if ex and ex.get("owner") and dt.datetime.fromisoformat(ex["expires"]) > now:
+            waived.append({**o, "owner": ex["owner"], "expires": ex["expires"]})
+        else:
+            deny.append(f"dependency origin: {o['why']}")
+    for o in (p.get("origin") or {}).get("medium", []):
+        (deny if strict else warn).append(f"dependency origin: {o['why']}")
     age = now - dt.datetime.fromisoformat(p["timestamp"])
     if age > dt.timedelta(days=max_age_days):
         deny.append(f"attestation is {age.days} days old (max {max_age_days})")
@@ -177,6 +185,7 @@ def main(argv=None):
     c.add_argument("--fleet", required=True)
     c.add_argument("--triage")
     c.add_argument("--ingest", help="cross-tool triage results (aegis.ingest): attest all scanners' findings")
+    c.add_argument("--origin", help="dependency origin results (aegis.origin)")
     c.add_argument("--key")
     c.add_argument("--out", required=True)
     v = sp.add_parser("verify")
@@ -200,10 +209,14 @@ def main(argv=None):
                          a.subject_dir)
         if a.ingest:
             issues = [i for i in json.loads(Path(a.ingest).read_text())["issues"] if i["file"].split("/", 1)[0] == a.service]
-            seen = {(f["file"], f["line"]) for f in pred["findings"]}
+            by_loc = {(f["file"], f["line"]): f for f in pred["findings"]}
             for i in issues:
                 rel = i["file"].split("/", 1)[1]
-                if (rel, i["line"]) in seen:
+                if (rel, i["line"]) in by_loc:  # cross-tool triage has the fuller evidence: it wins
+                    f = by_loc[(rel, i["line"])]
+                    f.update(triage=i["verdict"], reachable=i["evidence"].get("path") is not None or i["verdict"] == "exploitable",
+                             path=i["evidence"].get("path") or f.get("path"), reachability_analysed=True,
+                             tools=sorted(set(i["tools"]) | {"aegis"}), why=i["why"])
                     continue
                 pred["findings"].append({"rule": ",".join(i["reported_by"]), "file": rel, "line": i["line"],
                                          "reachable": i["evidence"].get("path") is not None or i["verdict"] == "exploitable",
@@ -213,6 +226,10 @@ def main(argv=None):
             pred["summary"] = {"findings": len(f), "reachable_exploitable": sum(1 for x in f if x["reachable"] and x["triage"] == "exploitable"),
                                "needs_review": sum(1 for x in f if x["triage"] == "needs_review"),
                                "tools": sorted({t for x in f for t in x.get("tools", ["aegis"])})}
+        if a.origin:
+            items = json.loads(Path(a.origin).read_text())["services"].get(a.service, [])
+            pred["origin"] = {"high": [{"check": i["check"], "why": i["why"]} for i in items if i["severity"] == "high"],
+                              "medium": [{"check": i["check"], "why": i["why"]} for i in items if i["severity"] == "medium"]}
         st = statement(a.service, dir_digest(a.subject_dir), pred)
         out = sign(st, a.key) if a.key else st
         Path(a.out).write_text(json.dumps(out, indent=2) + "\n")

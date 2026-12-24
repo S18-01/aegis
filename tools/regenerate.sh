@@ -25,7 +25,7 @@ VER="ed25519:$(sha256sum "$PUB" | cut -c1-16)"
 rm -f results/att-*.json
 for d in examples/fleet/*/; do s=$(basename "$d")
   python -m aegis attest create --service "$s" --subject-dir "$d" --pack results/pack.json --pack-verification "$VER" \
-    --sarif results/fleet-scan.sarif --fleet results/fleet.json --ingest results/ingest.json --key "$KEY" --out "results/att-$s.json" > /dev/null
+    --sarif results/fleet-scan.sarif --fleet results/fleet.json --ingest results/ingest.json --origin results/origin.json --key "$KEY" --out "results/att-$s.json" > /dev/null
 done
 python tools/demo_artifacts.py "$PUB" > /dev/null
 python tools/remediation_demo.py > /dev/null

@@ -37,6 +37,19 @@ waived(f) if {
 	time.parse_rfc3339_ns(e.expires) > input.now_ns
 }
 
+deny contains msg if {
+	some o in pred.origin.high
+	not origin_waived(o)
+	msg := sprintf("dependency origin: %s", [o.why])
+}
+
+origin_waived(o) if {
+	some e in input.exceptions
+	e.check == o.check
+	e.owner != ""
+	time.parse_rfc3339_ns(e.expires) > input.now_ns
+}
+
 # needs_review findings warn; with input.strict (the Enforce stage) they deny.
 warn contains msg if {
 	not input.strict

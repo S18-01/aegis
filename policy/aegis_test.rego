@@ -55,3 +55,8 @@ test_needs_review_warns_then_denies_when_strict if {
 	count(admission.warn) == 1 with input as {"statement": stmt([f], true), "subject_sha256": "abc", "exceptions": [], "now_ns": now}
 	not admission.allow with input as {"statement": stmt([f], true), "subject_sha256": "abc", "exceptions": [], "now_ns": now, "strict": true}
 }
+
+test_high_origin_risk_denied if {
+	st := object.union(stmt([], true), {"predicate": object.union(stmt([], true).predicate, {"origin": {"high": [{"check": "typosquat", "why": "reqeusts looks like requests"}], "medium": []}})})
+	not admission.allow with input as {"statement": st, "subject_sha256": "abc", "exceptions": [], "now_ns": now}
+}
