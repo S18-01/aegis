@@ -52,6 +52,13 @@ def _cwes(rule: dict | None, result: dict) -> list[str]:
     return out
 
 
+def _fleet_relative(path: str) -> str:
+    """Real scanners report paths from the repo root (examples/fleet/svc/app.py) or the runner's
+    absolute checkout path; findings are keyed by <service>/<file> relative to the fleet root."""
+    m = re.search(r"(?:^|/)examples/fleet/(.+)$", path)
+    return m.group(1) if m else path
+
+
 def load_sarif(paths: list[str]) -> list[dict]:
     out = []
     for p in paths:
@@ -66,7 +73,7 @@ def load_sarif(paths: list[str]) -> list[dict]:
                 sev = (rule or {}).get("properties", {}).get("security-severity")
                 props = res.get("properties", {})
                 out.append({"tool": drv.get("name", "?"), "rule": res.get("ruleId"), "cwes": _cwes(rule, res),
-                            "file": re.sub(r"^(file://)?/?", "", uri), "line": loc.get("region", {}).get("startLine", 0),
+                            "file": _fleet_relative(re.sub(r"^(file://)?/?", "", uri)), "line": loc.get("region", {}).get("startLine", 0),
                             "message": res.get("message", {}).get("text", ""), "severity": float(sev) if sev else None,
                             "package": props.get("package"), "version": props.get("version"), "fixed": props.get("fixed")})
     return out
