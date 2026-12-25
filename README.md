@@ -2,6 +2,8 @@
 
 **A security fix lands once. Aegis's LLM agents find the same bug everywhere else, deterministic checks prove every answer, and nothing unproven reaches production.**
 
+**Live:** [overview](https://s18-01.github.io/aegis/) · [**lab: run the engine in your browser**](https://s18-01.github.io/aegis/lab.html). The lab loads Aegis's own Python modules into WebAssembly (Pyodide): turn a fix into gated rules and scan code with them, screen prompt injection, tamper with signed SLSA provenance and watch verification fail, and ask which services ship a package. Nothing is sent to a server.
+
 ## The LLM agents, and what checks each one
 
 | Agent | What the model does | What proves it | Baseline it's scored against |
@@ -194,6 +196,7 @@ python -m aegis admit att.json --pub dev.pub --subject-dir examples/fleet/checko
 | `aegis/reach_facts.py` | Go/Java call graphs and reachability |
 | `aegis/autofix.py` | fix-forward with verification |
 | `aegis/sbom.py` | CycloneDX generation with usage evidence |
+| `site/lab.src.html`, `tools/build_lab.py` | in-browser lab (Pyodide) built from the same modules |
 | `aegis/provenance.py` | traced hermetic builds, SLSA v1 provenance, verification against SBOM and policy |
 | `aegis/exposure.py` | fleet-wide exposure queries and advisory-database sweeps |
 | `aegis/realbench.py`, `aegis/relevance.py`, `tools/mine_fixes_git.py` | real-advisory benchmark, rule tiers, git-based fix miner |
