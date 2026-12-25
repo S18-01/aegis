@@ -6,7 +6,8 @@ import data.aegis.admission
 
 stmt(findings, verified) := {
 	"subject": [{"name": "checkout-api", "digest": {"sha256": "abc"}}],
-	"predicate": {"pack": {"verified": verified}, "timestamp": "2026-12-23T12:00:00Z", "findings": findings},
+	"predicate": {"pack": {"verified": verified}, "timestamp": "2026-12-23T12:00:00Z", "findings": findings,
+		"provenance": {"verified": true, "deny": [], "warn": []}},
 }
 
 now := time.parse_rfc3339_ns("2026-12-24T12:00:00Z")
@@ -62,12 +63,17 @@ test_high_origin_risk_denied if {
 }
 
 test_provenance_drift_denies if {
-	st := {"subject": [{"digest": {"sha256": "a"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-01T00:00:00Z",
-		"findings": [], "provenance": {"verified": false, "deny": ["version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3"], "warn": []}}}
-	"build provenance: version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3" in deny with input as {"statement": st, "now_ns": time.parse_rfc3339_ns("2026-12-02T00:00:00Z")}
+	st := {"subject": [{"name": "checkout-api", "digest": {"sha256": "abc"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-23T12:00:00Z", "findings": [],
+		"provenance": {"verified": false, "deny": ["version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3"], "warn": []}}}
+	inp := {"statement": st, "subject_sha256": "abc", "exceptions": [], "now_ns": now}
+	"build provenance: version drift: SBOM declares pyyaml 5.3.1, the build used 6.0.3" in admission.deny with input as inp
+	not admission.allow with input as inp
 }
 
-test_missing_provenance_denies_when_strict if {
-	st := {"subject": [{"digest": {"sha256": "a"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-01T00:00:00Z", "findings": []}}
-	"no verified build provenance" in deny with input as {"statement": st, "strict": true, "now_ns": time.parse_rfc3339_ns("2026-12-02T00:00:00Z")}
+test_missing_provenance_warns_or_denies_when_strict if {
+	st := {"subject": [{"name": "checkout-api", "digest": {"sha256": "abc"}}], "predicate": {"pack": {"verified": true}, "timestamp": "2026-12-23T12:00:00Z", "findings": []}}
+	inp := {"statement": st, "subject_sha256": "abc", "exceptions": [], "now_ns": now}
+	"no verified build provenance" in admission.warn with input as inp
+	admission.allow with input as inp
+	"no verified build provenance" in admission.deny with input as object.union(inp, {"strict": true})
 }
