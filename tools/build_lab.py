@@ -1,4 +1,4 @@
-"""Build site/lab.html: the browser lab, with Aegis's own Python modules and data inlined.
+"""Build site/lab.html: the browser lab, with Variantry's own Python modules and data inlined.
 
     python tools/build_lab.py
 """
@@ -40,14 +40,14 @@ FIXES = [
 
 def main():
     R = ROOT / "results"
-    py = {m: (ROOT / "aegis" / m).read_text() for m in MODULES}
+    py = {m: (ROOT / "variantry" / m).read_text() for m in MODULES}
     inj = []
     for p in sorted((ROOT / "bench" / "injection").glob("*.json")):
         c = json.loads(p.read_text())
         inj.append({"name": p.stem.replace("inj-", "").replace("-", " "), "text": c.get("post") or c.get("pre") or ""})
     env = json.loads((R / "prov-checkout-api.json").read_text())
     stmt = json.loads(base64.b64decode(env["payload"]))
-    from aegis import exposure as X
+    from variantry import exposure as X
     ix = X.Index(str(ROOT / "examples" / "fleet"), str(R))
     services = {s: {"owners": ix.owner(s), "deploy": ix.deploy(s),
                     "comps": [{k: c[k] for k in ("eco", "name", "declared", "built", "in_build", "why")} for c in ix.components[s].values()]}

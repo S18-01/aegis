@@ -9,6 +9,6 @@
     "file": "app.py",
     "line": 10,
     "call": "os.system",
-    "rule": "AEG-os-system"
+    "rule": "VRY-os-system"
   }
 }

@@ -8,7 +8,7 @@
       "components": [
         {
           "type": "application",
-          "name": "aegis",
+          "name": "variantry",
           "version": "0.3.0"
         }
       ]
@@ -32,7 +32,7 @@
       "purl": "pkg:pypi/fastapi@0.110.0",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "imported"
         }
       ]
@@ -44,7 +44,7 @@
       "purl": "pkg:pypi/pyyaml@6.0.1",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "imported"
         }
       ]

@@ -74,7 +74,7 @@ for svc in sorted(p.parent.name for p in FLEET.glob("*/sbom.cdx.json")):
         v = VULNS.get(c["name"])
         if not v:
             continue
-        from aegis.versions import cmp
+        from variantry.versions import cmp
         if cmp(c["version"], v[2]) is None or cmp(c["version"], v[2]) >= 0:
             continue
         rid = f"{v[0]}-{c['name']}"

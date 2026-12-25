@@ -44,7 +44,7 @@ def main():
             p.write_text(src)
             manifest.append({"case": c["id"], "lang": lang, "unit": tag, "path": str(p.relative_to(out)), "source": src})
     (out / "go").mkdir(parents=True, exist_ok=True)
-    (out / "go" / "go.mod").write_text("module aegisbench\n\ngo 1.22\n\nrequire golang.org/x/crypto v0.31.0\n")
+    (out / "go" / "go.mod").write_text("module variantrybench\n\ngo 1.22\n\nrequire golang.org/x/crypto v0.31.0\n")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print(out / "manifest.json", len(manifest), "files")
 

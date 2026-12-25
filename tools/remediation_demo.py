@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from aegis import ingest, ledger  # noqa: E402
-from aegis.match import match  # noqa: E402
+from variantry import ingest, ledger  # noqa: E402
+from variantry.match import match  # noqa: E402
 
 fix = json.loads((ROOT / "results/autofix.json").read_text())
 pack = json.loads((ROOT / "results/pack.json").read_text())

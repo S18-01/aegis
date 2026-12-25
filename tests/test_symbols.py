@@ -2,9 +2,9 @@ import json
 import textwrap
 from pathlib import Path
 
-from aegis import symbols as S
-from aegis.detector import match_source
-from aegis.synth import guard_candidates
+from variantry import symbols as S
+from variantry.detector import match_source
+from variantry.synth import guard_candidates
 
 
 def _pkg(tmp_path):
@@ -85,7 +85,7 @@ def test_guard_rule_from_logic_fix():
 
 
 def test_corpus_memo_distinguishes_guard_rules(tmp_path):
-    from aegis.gate import Corpus
+    from variantry.gate import Corpus
     (tmp_path / "m.py").write_text("import os\ndef f(p):\n    return open(os.path.realpath(p))\n")
     c = Corpus([str(tmp_path)])
     assert len(c.hits({"call": "open"})) == 1

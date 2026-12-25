@@ -2,8 +2,8 @@ import json
 import shutil
 from pathlib import Path
 
-from aegis import exposure as X
-from aegis.service import Store
+from variantry import exposure as X
+from variantry.service import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 FLEET, RESULTS = ROOT / "examples" / "fleet", ROOT / "results"

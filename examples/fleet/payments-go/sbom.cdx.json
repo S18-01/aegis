@@ -8,7 +8,7 @@
       "components": [
         {
           "type": "application",
-          "name": "aegis",
+          "name": "variantry",
           "version": "0.3.0"
         }
       ]
@@ -32,7 +32,7 @@
       "purl": "pkg:golang/golang.org/x/net@v0.33.0",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]

@@ -4,7 +4,7 @@
     "tools": [
       "CodeQL",
       "Semgrep OSS",
-      "aegis-authz",
+      "variantry-authz",
       "grype"
     ],
     "unique_issues": 19,
@@ -205,10 +205,10 @@
         "639"
       ],
       "reported_by": [
-        "aegis-authz:aegis/idor"
+        "variantry-authz:variantry/idor"
       ],
       "tools": [
-        "aegis-authz"
+        "variantry-authz"
       ],
       "severity": 8.1,
       "message": "/orders/<int:order_id> loads an object by order_id from the URL and never checks it belongs to the caller",
@@ -249,10 +249,10 @@
         "306"
       ],
       "reported_by": [
-        "aegis-authz:aegis/missing-authn"
+        "variantry-authz:variantry/missing-authn"
       ],
       "tools": [
-        "aegis-authz"
+        "variantry-authz"
       ],
       "severity": 8.1,
       "message": "/admin/export is a sensitive route with no authentication",

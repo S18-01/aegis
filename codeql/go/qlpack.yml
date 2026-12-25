@@ -1,4 +1,4 @@
-name: aegis/go-queries
+name: variantry/go-queries
 version: 0.1.0
 library: false
 dependencies:

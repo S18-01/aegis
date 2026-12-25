@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from aegis.codeql import compile_rule
-from aegis.match import match
-from aegis.metamorphic import TRANSFORMS
-from aegis.pipeline import derive
+from variantry.codeql import compile_rule
+from variantry.match import match
+from variantry.metamorphic import TRANSFORMS
+from variantry.pipeline import derive
 
 ROOT = Path(__file__).resolve().parent.parent
 need_go = pytest.mark.skipif(not shutil.which("go"), reason="go toolchain")

@@ -1,9 +1,9 @@
 {
   "trusted_builders": [
-    "https://github\\.com/S18-01/aegis/\\.github/workflows/ci\\.yml@refs/heads/main",
-    "https://github\\.com/S18-01/aegis/builders/local-traced@v1"
+    "https://github\\.com/S18-01/variantry/\\.github/workflows/ci\\.yml@refs/heads/main",
+    "https://github\\.com/S18-01/variantry/builders/local-traced@v1"
   ],
-  "source_uri": "aegis",
+  "source_uri": "variantry",
   "deny_dirty": false,
   "allowed_startup_hooks": ["setuptools", "distutils-precedence", "pip", "coverage", "_virtualenv"]
 }

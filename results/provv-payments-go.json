@@ -15,13 +15,13 @@
   ],
   "used": [],
   "signature": "ed25519",
-  "builder": "https://github.com/S18-01/aegis/builders/local-traced@v1",
+  "builder": "https://github.com/S18-01/variantry/builders/local-traced@v1",
   "source": {
     "digest": {
-      "gitCommit": "022877c715f3d4fcf4f4516916ebde01af1360b1"
+      "gitCommit": "5b680d1d94a1b7354a3708ae0918c79612a5e92c"
     },
-    "dirty": false,
+    "dirty": true,
     "path": "examples/fleet/payments-go",
-    "uri": "git+file:///home/claude/aegis-work@local"
+    "uri": "git+file:///home/claude/variantry-work@local"
   }
 }

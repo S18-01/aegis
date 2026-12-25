@@ -17,7 +17,7 @@ def test_scale_cache_and_dedupe(tmp_path):
     (fleet / "svc-b" / "link").symlink_to(fleet / "svc-a")  # same files twice
     out = tmp_path / "scale.json"
     env = dict(os.environ, PYTHONPATH=str(ROOT), XDG_CACHE_HOME=str(tmp_path / "c"), HOME=str(tmp_path))
-    subprocess.run([sys.executable, "-m", "aegis.scale", "--pack", str(ROOT / "results/pack.json"),
+    subprocess.run([sys.executable, "-m", "variantry.scale", "--pack", str(ROOT / "results/pack.json"),
                     "--roots", str(fleet), "--out", str(out)], check=True, env=env, cwd=ROOT)
     d = json.loads(out.read_text())
     assert d["repos"] == 2 and d["files"] == 2

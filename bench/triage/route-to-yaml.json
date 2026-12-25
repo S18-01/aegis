@@ -9,6 +9,6 @@
     "file": "app.py",
     "line": 11,
     "call": "yaml.load",
-    "rule": "AEG-yaml-load"
+    "rule": "VRY-yaml-load"
   }
 }

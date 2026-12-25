@@ -5801,7 +5801,7 @@
     "sbom_drift": 0,
     "transitive_only": 7,
     "sbom_scanner_alerts": 59,
-    "aegis_actionable": 40,
+    "variantry_actionable": 40,
     "actionable_on_admitted_services": 11,
     "owners_to_notify": [
       "@team-billing",

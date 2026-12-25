@@ -8,7 +8,7 @@
       "components": [
         {
           "type": "application",
-          "name": "aegis",
+          "name": "variantry",
           "version": "0.3.0"
         }
       ]
@@ -32,7 +32,7 @@
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.2",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "unknown"
         }
       ]
@@ -44,7 +44,7 @@
       "purl": "pkg:maven/org.springframework/spring-web@6.2.1",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "unknown"
         }
       ]

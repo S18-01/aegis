@@ -8,7 +8,7 @@
       "components": [
         {
           "type": "application",
-          "name": "aegis",
+          "name": "variantry",
           "version": "0.3.0"
         }
       ]
@@ -32,7 +32,7 @@
       "purl": "pkg:pypi/--extra-index-url",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]
@@ -44,7 +44,7 @@
       "purl": "pkg:pypi/acme-billing-utils@1.4.0",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]
@@ -56,7 +56,7 @@
       "purl": "pkg:pypi/python-dateutil@2.8.2",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]
@@ -68,7 +68,7 @@
       "purl": "pkg:pypi/pyyaml@5.3.1",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]
@@ -80,7 +80,7 @@
       "purl": "pkg:pypi/reqeusts@2.31.0",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]

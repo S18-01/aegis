@@ -9,6 +9,6 @@
     "file": "tool.py",
     "line": 7,
     "call": "subprocess.run",
-    "rule": "AEG-subprocess-shell"
+    "rule": "VRY-subprocess-shell"
   }
 }

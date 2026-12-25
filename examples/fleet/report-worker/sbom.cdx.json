@@ -8,7 +8,7 @@
       "components": [
         {
           "type": "application",
-          "name": "aegis",
+          "name": "variantry",
           "version": "0.3.0"
         }
       ]
@@ -32,7 +32,7 @@
       "purl": "pkg:pypi/jinja2@3.1.2",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "not-imported"
         }
       ]
@@ -44,7 +44,7 @@
       "purl": "pkg:pypi/pyyaml@5.3.1",
       "properties": [
         {
-          "name": "aegis:usage",
+          "name": "variantry:usage",
           "value": "imported"
         }
       ]

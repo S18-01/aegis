@@ -1,0 +1,78 @@
+{
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "variantry-authz",
+     "rules": [
+      {
+       "id": "variantry/idor",
+       "shortDescription": {
+        "text": "Object fetched by URL id without an ownership check"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-639"
+        ],
+        "security-severity": "8.1"
+       }
+      },
+      {
+       "id": "variantry/missing-authn",
+       "shortDescription": {
+        "text": "Sensitive route without authentication"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-306"
+        ],
+        "security-severity": "8.1"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "variantry/idor",
+     "message": {
+      "text": "/orders/<int:order_id> loads an object by order_id from the URL and never checks it belongs to the caller"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 33
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "variantry/missing-authn",
+     "message": {
+      "text": "/admin/export is a sensitive route with no authentication"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "catalog-api/app.py"
+        },
+        "region": {
+         "startLine": 46
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

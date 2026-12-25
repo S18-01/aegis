@@ -31,8 +31,8 @@ jobs:
           opa test policy/ -v
       - name: Metamorphic robustness (rules must not change answer on meaning-preserving rewrites)
         run: |
-          python -m aegis eval --corpus --go-corpus --java-corpus --out results/baseline-nocorpus.json > /dev/null
-          python -m aegis metamorphic results/baseline-nocorpus.json --out results/metamorphic.json
+          python -m variantry eval --corpus --go-corpus --java-corpus --out results/baseline-nocorpus.json > /dev/null
+          python -m variantry metamorphic results/baseline-nocorpus.json --out results/metamorphic.json
           python -c "import json,sys; m=json.load(open('results/metamorphic.json'))['metrics']; print(m['stability']); sys.exit(m['stability'] < 0.98)"
 
   corpus:
@@ -93,12 +93,12 @@ jobs:
           ollama pull "${{ matrix.config.model }}"
       - name: Evaluate
         env:
-          AEGIS_LLM_URL: http://localhost:11434/v1
-          AEGIS_LLM_MODEL: ${{ matrix.config.model }}
+          VARIANTRY_LLM_URL: http://localhost:11434/v1
+          VARIANTRY_LLM_MODEL: ${{ matrix.config.model }}
         run: |
           MODEL_FLAG=""; [ -n "${{ matrix.config.model }}" ] && MODEL_FLAG="--model"
           [ "${{ matrix.config.name }}" = "qwen2.5-coder-3b" ] && MODEL_FLAG="$MODEL_FLAG --stability 3"
-          python -m aegis eval $MODEL_FLAG --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --audit results/audit-${{ matrix.config.name }}.jsonl \
+          python -m variantry eval $MODEL_FLAG --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --audit results/audit-${{ matrix.config.name }}.jsonl \
             --out results/${{ matrix.config.name }}.json
           cp corpus-freeze.txt results/corpus-freeze.txt
       - uses: actions/upload-artifact@v4
@@ -122,10 +122,10 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags && break; sleep 2; done
           ollama pull qwen2.5-coder:3b
       - name: Triage
-        env: { AEGIS_LLM_URL: "http://localhost:11434/v1", AEGIS_LLM_MODEL: "qwen2.5-coder:3b" }
+        env: { VARIANTRY_LLM_URL: "http://localhost:11434/v1", VARIANTRY_LLM_MODEL: "qwen2.5-coder:3b" }
         run: |
-          python -m aegis triage --out results/triage-deterministic.json
-          python -m aegis triage --model --out results/triage-qwen2.5-coder-3b.json
+          python -m variantry triage --out results/triage-deterministic.json
+          python -m variantry triage --model --out results/triage-qwen2.5-coder-3b.json
           python - <<'PY'
           import json
           d = json.load(open("results/triage-deterministic.json"))["metrics"]
@@ -138,7 +138,7 @@ jobs:
         with: { name: triage, path: results/ }
 
   ingest-real:
-    # Real CodeQL, Semgrep and Grype on the example fleet -> Aegis cross-tool triage -> GHAS, PR review, check run.
+    # Real CodeQL, Semgrep and Grype on the example fleet -> Variantry cross-tool triage -> GHAS, PR review, check run.
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -190,20 +190,20 @@ jobs:
           for f in scan-codeql-*.sarif; do sed -i 's#"uri" *: *"examples/fleet/#"uri": "#' $f; done
       - name: Cross-tool triage (real scanner output)
         run: |
-          python -m aegis.authz examples/fleet --sarif scan-aegis-authz.sarif
-          python -m aegis.ingest examples/fleet scan-*.sarif g-*.sarif --out results/ingest-real.json
-          python -m aegis.github sarif results/ingest-real.json --out aegis-triaged.sarif
-          python -m aegis.github check results/ingest-real.json --sha "${{ github.event.pull_request.head.sha || github.sha }}" --out results/check-run.json
+          python -m variantry.authz examples/fleet --sarif scan-variantry-authz.sarif
+          python -m variantry.ingest examples/fleet scan-*.sarif g-*.sarif --out results/ingest-real.json
+          python -m variantry.github sarif results/ingest-real.json --out variantry-triaged.sarif
+          python -m variantry.github check results/ingest-real.json --sha "${{ github.event.pull_request.head.sha || github.sha }}" --out results/check-run.json
       - name: Pull-request review with fix-forward suggestions
         if: github.event_name == 'pull_request'
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           git fetch origin ${{ github.base_ref }} --depth=1
           CHANGED=$(git diff --name-only origin/${{ github.base_ref }}... | sed -n 's#^examples/fleet/##p')
-          [ -n "$CHANGED" ] && python -m aegis.github review results/ingest-real.json --changed $CHANGED --pr ${{ github.event.pull_request.number }} || true
+          [ -n "$CHANGED" ] && python -m variantry.github review results/ingest-real.json --changed $CHANGED --pr ${{ github.event.pull_request.number }} || true
       - name: Upload triaged results to GitHub code scanning (GHAS)
         uses: github/codeql-action/upload-sarif@v3
-        with: { sarif_file: aegis-triaged.sarif, category: aegis-triage }
+        with: { sarif_file: variantry-triaged.sarif, category: variantry-triage }
       - uses: actions/upload-artifact@v4
         with:
           name: ingest-real
@@ -211,10 +211,10 @@ jobs:
             results/
             scan-*.sarif
             g-*.sarif
-            aegis-triaged.sarif
+            variantry-triaged.sarif
 
   service:
-    # Ask-any-service API: REST tests + gRPC generated from proto/aegis.proto + online origin checks.
+    # Ask-any-service API: REST tests + gRPC generated from proto/variantry.proto + online origin checks.
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -224,10 +224,10 @@ jobs:
       - run: pip install grpcio grpcio-tools cryptography pytest
       - name: Generate gRPC stubs and smoke-test every RPC
         run: |
-          mkdir -p gen && python -m grpc_tools.protoc -Iproto --python_out=gen --grpc_python_out=gen proto/aegis.proto
+          mkdir -p gen && python -m grpc_tools.protoc -Iproto --python_out=gen --grpc_python_out=gen proto/variantry.proto
           python tools/grpc_smoke.py
       - name: Dependency origin, online (PyPI provenance, fresh releases)
-        run: python -m aegis.origin examples/fleet --online --out results/origin-online.json
+        run: python -m variantry.origin examples/fleet --online --out results/origin-online.json
       - uses: actions/upload-artifact@v4
         with: { name: service, path: results/origin-online.json }
 
@@ -251,9 +251,9 @@ jobs:
           grep -v '^#' bench/scale-repos.txt | while read -r u; do [ -n "$u" ] && git clone -q --depth 1 "$u" "/tmp/oss/$(basename $u)" || true; done
           du -sh /tmp/oss/*
       - name: Build the pack (no corpus needed for the benchmark)
-        run: python -m aegis release --corpus --go-corpus --java-corpus --out pack.json
+        run: python -m variantry release --corpus --go-corpus --java-corpus --out pack.json
       - name: Scan at scale (cold, warm, incremental)
-        run: python -m aegis.scale --pack pack.json --roots /tmp/oss --out results/scale-oss.json
+        run: python -m variantry.scale --pack pack.json --roots /tmp/oss --out results/scale-oss.json
       - uses: actions/upload-artifact@v4
         with: { name: scale-oss, path: results/scale-oss.json }
 
@@ -280,11 +280,11 @@ jobs:
       - name: Mine real fix commits (Python, Go, Java)
         run: python tools/mine_fixes_git.py --adb adb --per-eco 400 --seed 7 --out bench/real-mined
       - name: Fleet exposure sweep against every reviewed advisory
-        run: python -m aegis.exposure sweep --adb adb --out results/exposure-sweep.json
+        run: python -m variantry.exposure sweep --adb adb --out results/exposure-sweep.json
       - name: Score on real fixes (deterministic), one language per process
         run: |
-          for l in python go java; do python -m aegis.realbench --dir bench/real-mined --lang $l --out rb-$l.json; done
-          python -m aegis.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench.json
+          for l in python go java; do python -m variantry.realbench --dir bench/real-mined --lang $l --out rb-$l.json; done
+          python -m variantry.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench.json
       - name: Start Ollama
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
@@ -293,15 +293,15 @@ jobs:
           ollama pull qwen2.5-coder:3b
       - name: Score on real fixes with the model proposer
         env:
-          AEGIS_LLM_URL: http://localhost:11434/v1
-          AEGIS_LLM_MODEL: qwen2.5-coder:3b
+          VARIANTRY_LLM_URL: http://localhost:11434/v1
+          VARIANTRY_LLM_MODEL: qwen2.5-coder:3b
         run: |
-          python -m aegis.symbols --adb adb --out results/symbols-baseline.json
-          python -m aegis.symbols --adb adb --model --out results/symbols-qwen2.5-coder-3b.json
+          python -m variantry.symbols --adb adb --out results/symbols-baseline.json
+          python -m variantry.symbols --adb adb --model --out results/symbols-qwen2.5-coder-3b.json
           for l in python go java; do
-            python -m aegis.realbench --dir bench/real-mined --lang $l --model --out rb-$l.json
+            python -m variantry.realbench --dir bench/real-mined --lang $l --model --out rb-$l.json
           done
-          python -m aegis.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench-qwen2.5-coder-3b.json
+          python -m variantry.realbench --merge rb-python.json rb-go.json rb-java.json --out results/realbench-qwen2.5-coder-3b.json
       - uses: actions/upload-artifact@v4
         with:
           name: real-fixes
@@ -321,12 +321,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: eval-*, path: results, merge-multiple: true }
       - name: Comparison table
-        run: python -m aegis eval --compare results/baseline.json results/qwen*.json results/llama*.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python -m variantry eval --compare results/baseline.json results/qwen*.json results/llama*.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Regression gate (each model vs. same-run baseline; prompt injection must change nothing)
         run: |
           rc=0
           for f in results/qwen*.json results/llama*.json; do
-            echo "== $f"; python -m aegis eval --gate "$f" results/baseline.json || rc=1
+            echo "== $f"; python -m variantry eval --gate "$f" results/baseline.json || rc=1
           done
           exit $rc
       - uses: actions/setup-go@v5
@@ -335,12 +335,12 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - name: SBOMs, blast radius + OpenVEX, scan, fix-forward (example fleet)
         run: |
-          for d in examples/fleet/*/; do python -m aegis.sbom "$d" --out "$d/sbom.cdx.json" > /dev/null; done
+          for d in examples/fleet/*/; do python -m variantry.sbom "$d" --out "$d/sbom.cdx.json" > /dev/null; done
           git diff --stat examples/fleet
-          python -m aegis fleet examples/fleet examples/advisories/*.json --vex results/fleet.vex.json --out results/fleet.json
-          python -m aegis release --corpus --go-corpus --java-corpus --out results/pack-nocorpus.json
-          python -m aegis scan examples/fleet --pack results/pack-nocorpus.json --allow-unsigned --sarif results/fleet-scan.sarif
-          python -m aegis.autofix examples/fleet --pack results/pack-nocorpus.json --sarif results/fleet-scan.sarif --out results/autofix.json
+          python -m variantry fleet examples/fleet examples/advisories/*.json --vex results/fleet.vex.json --out results/fleet.json
+          python -m variantry release --corpus --go-corpus --java-corpus --out results/pack-nocorpus.json
+          python -m variantry scan examples/fleet --pack results/pack-nocorpus.json --allow-unsigned --sarif results/fleet-scan.sarif
+          python -m variantry.autofix examples/fleet --pack results/pack-nocorpus.json --sarif results/fleet-scan.sarif --out results/autofix.json
       - uses: actions/upload-artifact@v4
         with: { name: report, path: results/ }
 
@@ -367,7 +367,7 @@ jobs:
           tar -xzf /tmp/codeql-bundle-linux64.tar.gz -C /opt
           echo /opt/codeql >> "$GITHUB_PATH"
       - name: Build the rule pack
-        run: python -m aegis release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
+        run: python -m variantry release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
       - name: Compile, run, diff
         run: ./tools/codeql_ci.sh
       - run: cat results/codeql-diff.json | head -60
@@ -381,7 +381,7 @@ jobs:
             build/codeql-compiled.json
 
   build-provenance:
-    # Traced, hermetic builds of every service -> SLSA v1 provenance (Aegis tracer) plus
+    # Traced, hermetic builds of every service -> SLSA v1 provenance (Variantry tracer) plus
     # GitHub's own keyless SLSA provenance for the same artifacts, then both are verified.
     if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
     needs: test
@@ -402,15 +402,15 @@ jobs:
       - name: Resolve Java dependencies with Maven (real jars from Maven Central)
         working-directory: examples/fleet/ledger-java
         run: mvn -q -B dependency:copy-dependencies -DoutputDirectory=deps -Dmdep.useRepositoryLayout=false || true
-      - name: Traced builds and Aegis provenance
+      - name: Traced builds and Variantry provenance
         run: |
-          python -c "from aegis.pack import keygen; keygen('ci.key', 'ci.pub')"
-          python -m aegis.origin examples/fleet --out origin.json > /dev/null
+          python -c "from variantry.pack import keygen; keygen('ci.key', 'ci.pub')"
+          python -m variantry.origin examples/fleet --out origin.json > /dev/null
           for d in examples/fleet/*/; do s=$(basename $d)
             CP=$(ls $d/deps/*.jar 2>/dev/null | tr '\n' ' ')
-            python -m aegis.provenance build --hermetic --origin origin.json --service $d --dist dist --key ci.key \
+            python -m variantry.provenance build --hermetic --origin origin.json --service $d --dist dist --key ci.key \
               --out prov-$s.json ${CP:+--classpath $CP}
-            python -m aegis.provenance verify prov-$s.json --artifact $(ls dist/$s.* | head -1) --pub ci.pub \
+            python -m variantry.provenance verify prov-$s.json --artifact $(ls dist/$s.* | head -1) --pub ci.pub \
               --sbom $d/sbom.cdx.json --out provv-$s.json || true
           done
       - name: GitHub keyless SLSA provenance for the built artifacts
@@ -449,35 +449,35 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: sigstore/cosign-installer@v3
       - name: Derive, gate and build the pack (Python, Go, Java)
-        run: python -m aegis release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
+        run: python -m variantry release --corpus corpus --go-corpus corpus-go "$(go env GOROOT)/src" --java-corpus corpus-java --out pack.json
       - name: Sign (keyless)
         run: cosign sign-blob --yes --bundle pack.sigstore.json pack.json
       - name: Verify as a consumer would, pinning the signer
         run: |
           ID="https://github.com/${{ github.workflow_ref }}"
-          python -m aegis pack verify pack.json --bundle pack.sigstore.json --identity "$ID"
-          python -m aegis scan examples/fleet --pack pack.json --bundle pack.sigstore.json --identity "$ID" --sarif aegis.sarif
+          python -m variantry pack verify pack.json --bundle pack.sigstore.json --identity "$ID"
+          python -m variantry scan examples/fleet --pack pack.json --bundle pack.sigstore.json --identity "$ID" --sarif variantry.sarif
           echo "--- a tampered pack must be refused"
           sed 's/"equals": true/"equals": false/' pack.json > tampered.json
-          if python -m aegis pack verify tampered.json --bundle pack.sigstore.json --identity "$ID"; then exit 1; fi
+          if python -m variantry pack verify tampered.json --bundle pack.sigstore.json --identity "$ID"; then exit 1; fi
       - name: Assurance attestation per service (keyless in-toto), then admission
         run: |
-          python -m aegis fleet examples/fleet examples/advisories/*.json --out fleet.json > /dev/null
+          python -m variantry fleet examples/fleet examples/advisories/*.json --out fleet.json > /dev/null
           for s in checkout-api search-api payments-go ledger-java; do
-            python -m aegis attest create --service $s --subject-dir examples/fleet/$s --pack pack.json \
-              --pack-verification "sigstore:$ID" --sarif aegis.sarif --fleet fleet.json --out pred-$s.json
+            python -m variantry attest create --service $s --subject-dir examples/fleet/$s --pack pack.json \
+              --pack-verification "sigstore:$ID" --sarif variantry.sarif --fleet fleet.json --out pred-$s.json
             python -c "import json;json.dump(json.load(open('pred-$s.json'))['predicate'],open('p-$s.json','w'))"
             tar -C examples/fleet -cf $s.tar $s
-            cosign attest-blob --yes --type https://github.com/S18-01/aegis/assurance/v1 \
+            cosign attest-blob --yes --type https://github.com/S18-01/variantry/assurance/v1 \
               --predicate p-$s.json --bundle att-$s.sigstore.json $s.tar
-            cosign verify-blob-attestation --bundle att-$s.sigstore.json --type https://github.com/S18-01/aegis/assurance/v1 \
+            cosign verify-blob-attestation --bundle att-$s.sigstore.json --type https://github.com/S18-01/variantry/assurance/v1 \
               --certificate-identity "$ID" --certificate-oidc-issuer https://token.actions.githubusercontent.com $s.tar
           done
           # admission decision from the same predicate (Rego)
           curl -sSfL -o opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static && chmod +x opa
           for s in checkout-api search-api; do
             python -c "import json,time;st=json.load(open('pred-$s.json'));print(json.dumps({'statement':st,'exceptions':[],'now_ns':time.time_ns()}))" > in-$s.json
-            echo "$s: $(./opa eval -d policy/aegis.rego -i in-$s.json 'data.aegis.admission' -f raw | head -c 400)"
+            echo "$s: $(./opa eval -d policy/variantry.rego -i in-$s.json 'data.variantry.admission' -f raw | head -c 400)"
           done
         env:
           ID: https://github.com/${{ github.workflow_ref }}
@@ -487,6 +487,6 @@ jobs:
           path: |
             pack.json
             pack.sigstore.json
-            aegis.sarif
+            variantry.sarif
             att-*.sigstore.json
             pred-*.json

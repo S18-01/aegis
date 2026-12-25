@@ -1,6 +1,6 @@
 {
   "event": "REQUEST_CHANGES",
-  "body": "Aegis triaged this change: 7 exploitable, 2 to review. Closed-with-evidence findings are not commented on; they're in the code-scanning view.",
+  "body": "Variantry triaged this change: 7 exploitable, 2 to review. Closed-with-evidence findings are not commented on; they're in the code-scanning view.",
   "comments": [
     {
       "path": "checkout-api/checkout/config.py",
@@ -24,13 +24,13 @@
       "path": "catalog-api/app.py",
       "line": 33,
       "side": "RIGHT",
-      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-639 \u00b7 reported by aegis-authz\n\nreachable: app.order; the missing check is on a live route\n\nCall path: `app.order`\n\nOwner: @team-catalog"
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-639 \u00b7 reported by variantry-authz\n\nreachable: app.order; the missing check is on a live route\n\nCall path: `app.order`\n\nOwner: @team-catalog"
     },
     {
       "path": "catalog-api/app.py",
       "line": 46,
       "side": "RIGHT",
-      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-306 \u00b7 reported by aegis-authz\n\nreachable: app.export_orders; the missing check is on a live route\n\nCall path: `app.export_orders`\n\nOwner: @team-catalog"
+      "body": "\ud83d\udd34 **exploitable** \u00b7 CWE-306 \u00b7 reported by variantry-authz\n\nreachable: app.export_orders; the missing check is on a live route\n\nCall path: `app.export_orders`\n\nOwner: @team-catalog"
     },
     {
       "path": "payments-go/main.go",

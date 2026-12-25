@@ -121,7 +121,7 @@
     "sbom_drift": 0,
     "transitive_only": 0,
     "sbom_scanner_alerts": 4,
-    "aegis_actionable": 2,
+    "variantry_actionable": 2,
     "actionable_on_admitted_services": 1,
     "owners_to_notify": [
       "@team-checkout",

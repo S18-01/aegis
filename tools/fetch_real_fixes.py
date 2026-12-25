@@ -4,7 +4,7 @@ For reviewed pip advisories that link a fix commit on GitHub, fetch the commit,
 and for each changed non-test .py file save the file before (parent) and after
 (fix). Output: bench/real/<GHSA>-<n>.json with the same shape as the curated
 cases, minus held-out variants (generalisation on real data is measured across
-advisories of the same CWE instead; see aegis.realeval).
+advisories of the same CWE instead; see variantry.realeval).
 
 Runs in CI with GITHUB_TOKEN (REST rate limit 1000+/h). Not run in tests.
 
@@ -29,7 +29,7 @@ MAX_FILE = 400_000
 
 
 def get(url, token, raw=False):
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "aegis-bench",
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "variantry-bench",
                                                **({"Authorization": f"Bearer {token}"} if token else {})})
     for attempt in range(4):
         try:

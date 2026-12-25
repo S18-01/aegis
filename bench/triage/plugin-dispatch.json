@@ -9,6 +9,6 @@
     "file": "host.py",
     "line": 10,
     "call": "yaml.load",
-    "rule": "AEG-yaml-load"
+    "rule": "VRY-yaml-load"
   }
 }

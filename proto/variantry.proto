@@ -1,0 +1,39 @@
+// Ask any service, over gRPC. Same answers as the REST API (variantry/service.py),
+// served by variantry/grpc_server.py. Payloads are JSON documents inside a typed
+// envelope, so the schema of each answer is the REST one.
+syntax = "proto3";
+
+package variantry.v1;
+
+option go_package = "github.com/S18-01/variantry/gen/variantryv1";
+option java_package = "dev.variantry.v1";
+
+message ServiceRef { string service = 1; }
+message DependencyRef { string service = 1; string package = 2; }
+message OwnerRef { string owner = 1; }
+message Question { string question = 1; }
+message ListRequest {}
+message ExposureRequest { string package = 1; string below = 2; string ecosystem = 3; }
+
+message Document {
+  string json = 1;          // the answer, as the REST endpoint returns it
+  string generated_at = 2;  // RFC 3339
+}
+
+message Answer {
+  string answer = 1;        // rendered from evidence_json, never free model text
+  string routed_tool = 2;
+  string evidence_json = 3;
+}
+
+service Assurance {
+  rpc ListServices(ListRequest) returns (Document);
+  rpc GetService(ServiceRef) returns (Document);
+  rpc GetBuild(ServiceRef) returns (Document);
+  rpc GetDependency(DependencyRef) returns (Document);
+  rpc GetFindings(ServiceRef) returns (Document);
+  rpc GetAdmission(ServiceRef) returns (Document);
+  rpc GetOwner(OwnerRef) returns (Document);
+  rpc GetExposure(ExposureRequest) returns (Document);
+  rpc Ask(Question) returns (Answer);
+}

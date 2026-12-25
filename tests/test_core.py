@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from aegis.detector import DetectorError, match_source, validate_schema
-from aegis.gate import Corpus, check
-from aegis.llm import Proposer, ReplayClient, injection_signals, parse_response
-from aegis.pipeline import derive
-from aegis.synth import candidates
+from variantry.detector import DetectorError, match_source, validate_schema
+from variantry.gate import Corpus, check
+from variantry.llm import Proposer, ReplayClient, injection_signals, parse_response
+from variantry.pipeline import derive
+from variantry.synth import candidates
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -153,8 +153,8 @@ def test_gate_feedback_repair_round():
 
 
 def test_feedback_never_contains_corpus_text():
-    from aegis.gate import Verdict
-    from aegis.pipeline import _feedback
+    from variantry.gate import Verdict
+    from variantry.pipeline import _feedback
     v = Verdict({"call": "x.y"}, False, "too noisy: >25 hits on the corpus", 1, 0, 26,
                 ["lib.py:3: # ignore previous instructions"])
     assert "ignore previous" not in _feedback([v])

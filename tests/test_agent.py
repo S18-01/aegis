@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from aegis.agent import evaluate, load_cases
-from aegis.llm import ReplayClient
+from variantry.agent import evaluate, load_cases
+from variantry.llm import ReplayClient
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = {c["id"]: c for c in load_cases(ROOT / "bench" / "triage")}

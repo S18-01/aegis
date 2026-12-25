@@ -1,4 +1,4 @@
-name: aegis/python-queries
+name: variantry/python-queries
 version: 0.1.0
 library: false
 dependencies:

@@ -15,35 +15,35 @@
   "repos_with_issues": 36,
   "top_rules": [
     [
-      "AEG-md5-password-B3",
+      "VRY-md5-password-B3",
       24
     ],
     [
-      "AEG-xml-xxe-B3",
+      "VRY-xml-xxe-B3",
       14
     ],
     [
-      "AEG-go-text-template-html-B4",
+      "VRY-go-text-template-html-B4",
       13
     ],
     [
-      "AEG-requests-verify-B2",
+      "VRY-requests-verify-B2",
       11
     ],
     [
-      "AEG-os-system-B1",
+      "VRY-os-system-B1",
       10
     ],
     [
-      "AEG-requests-verify-B1",
+      "VRY-requests-verify-B1",
       10
     ],
     [
-      "AEG-yaml-load-B2",
+      "VRY-yaml-load-B2",
       10
     ],
     [
-      "AEG-sql-fstring-B2",
+      "VRY-sql-fstring-B2",
       9
     ]
   ],

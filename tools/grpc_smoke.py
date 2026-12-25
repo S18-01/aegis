@@ -4,10 +4,10 @@ import sys
 
 sys.path[:0] = ["gen", "."]
 import grpc  # noqa: E402
-import aegis_pb2 as pb  # noqa: E402
-import aegis_pb2_grpc as pbg  # noqa: E402
-from aegis.grpc_server import serve  # noqa: E402
-from aegis.service import Store  # noqa: E402
+import variantry_pb2 as pb  # noqa: E402
+import variantry_pb2_grpc as pbg  # noqa: E402
+from variantry.grpc_server import serve  # noqa: E402
+from variantry.service import Store  # noqa: E402
 
 store = Store("examples/fleet", "results")
 srv = serve(store, 50551)

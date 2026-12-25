@@ -1,7 +1,7 @@
 {
   "@context": "https://openvex.dev/ns/v0.2.0",
-  "@id": "https://aegis.local/vex/ca65f3c9c2c08417",
-  "author": "aegis",
+  "@id": "https://variantry.local/vex/ca65f3c9c2c08417",
+  "author": "variantry",
   "timestamp": "2026-12-24T11:17:27+00:00",
   "version": 1,
   "statements": [
@@ -22,7 +22,7 @@
       ],
       "status": "not_affected",
       "impact_statement": "billing-cron is not affected: pyyaml is never imported by this service.",
-      "aegis_evidence": {
+      "variantry_evidence": {
         "paths": [],
         "unreachable_calls": [],
         "dynamic": [],
@@ -47,7 +47,7 @@
       ],
       "status": "affected",
       "status_notes": "checkout-api uses pyyaml 5.3.1 and calls the vulnerable code: app.import_cart -> checkout.config.parse_cart -> checkout.config._load reaches yaml.load at config.py:9 (entry: decorated: @app.route).",
-      "aegis_evidence": {
+      "variantry_evidence": {
         "paths": [
           {
             "entry": "decorated: @app.route",
@@ -83,7 +83,7 @@
       ],
       "status": "under_investigation",
       "status_notes": "plugin-host is under investigation: no static path, but reachable code dispatches dynamically.",
-      "aegis_evidence": {
+      "variantry_evidence": {
         "paths": [],
         "unreachable_calls": [],
         "dynamic": [
@@ -113,7 +113,7 @@
       ],
       "status": "not_affected",
       "impact_statement": "report-worker is not affected: pyyaml is imported but no reachable code calls yaml.full_load, yaml.full_load_all, yaml.load, yaml.load_all (1 unreachable call site(s)).",
-      "aegis_evidence": {
+      "variantry_evidence": {
         "paths": [],
         "unreachable_calls": [
           {

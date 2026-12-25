@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from aegis import provenance as P
+from variantry import provenance as P
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / "policy" / "provenance-policy.json").read_text())
@@ -15,7 +15,7 @@ POLICY = json.loads((ROOT / "policy" / "provenance-policy.json").read_text())
 
 @pytest.fixture(scope="module")
 def keys(tmp_path_factory):
-    from aegis.pack import keygen
+    from variantry.pack import keygen
     d = tmp_path_factory.mktemp("k")
     keygen(str(d / "k"), str(d / "k.pub"))
     return str(d / "k"), str(d / "k.pub")
@@ -24,7 +24,7 @@ def keys(tmp_path_factory):
 def stmt(deps, status="ok", builder=P.LOCAL_BUILDER, subject="ab" * 32, hooks=()):
     return {"_type": P.STATEMENT, "subject": [{"name": "x", "digest": {"sha256": subject}}], "predicateType": P.SLSA,
             "predicate": {"buildDefinition": {"buildType": P.BUILD_TYPE,
-                                              "externalParameters": {"source": {"uri": "git+https://github.com/S18-01/aegis@refs/heads/main"}},
+                                              "externalParameters": {"source": {"uri": "git+https://github.com/S18-01/variantry@refs/heads/main"}},
                                               "internalParameters": {"status": status, "startup_hooks": list(hooks)},
                                               "resolvedDependencies": deps},
                           "runDetails": {"builder": {"id": builder}, "metadata": {}}}}
@@ -36,7 +36,7 @@ def dep(name, ver, requires=(), tampered=(), eco="pypi"):
 
 
 def sbom(*comps, usage="not-imported"):
-    return {"components": [{"purl": f"pkg:{e}/{n}@{v}", "properties": [{"name": "aegis:usage", "value": usage}]}
+    return {"components": [{"purl": f"pkg:{e}/{n}@{v}", "properties": [{"name": "variantry:usage", "value": usage}]}
                            for e, n, v in comps]}
 
 
@@ -63,7 +63,7 @@ def test_drift_injected_transitive_tampered(keys):
 
 def test_signature_builder_subject_and_failed_build(keys, tmp_path):
     env = P.sign(stmt([]), keys[0])
-    bad = dict(env, payload=base64.b64encode(base64.b64decode(env["payload"]).replace(b"aegis", b"aegiz")).decode())
+    bad = dict(env, payload=base64.b64encode(base64.b64decode(env["payload"]).replace(b"variantry", b"aegiz")).decode())
     assert "provenance signature" in P.verify(bad, artifact=None, pub=keys[1], sbom=None, policy=POLICY)["deny"][0]
     r = P.verify(P.sign(stmt([], builder="https://ci.attacker.example/run"), keys[0]), artifact=None, pub=keys[1], sbom=None, policy=POLICY)
     assert any("untrusted builder" in m for m in r["deny"])

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aegis Lab · run the engine in your browser</title>
-<meta name="description" content="Run the real Aegis engine in your browser: turn a security fix into a verified rule, screen prompt injection, tamper with signed build provenance, and query fleet exposure.">
+<title>Variantry Lab · run the engine in your browser</title>
+<meta name="description" content="Run the real Variantry engine in your browser: turn a security fix into a verified rule, screen prompt injection, tamper with signed build provenance, and query fleet exposure.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -62,13 +62,13 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="./index.html"><i></i>Aegis</a>
-<div class="links"><a href="./index.html">Overview</a><a href="./index.html#ai">AI agents</a><a href="./index.html#exposure">Exposure</a><a class="gh" href="https://github.com/S18-01/aegis" target="_blank" rel="noopener">GitHub ↗</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="./index.html"><i></i>Variantry</a>
+<div class="links"><a href="./index.html">Overview</a><a href="./index.html#ai">AI agents</a><a href="./index.html#exposure">Exposure</a><a class="gh" href="https://github.com/S18-01/variantry" target="_blank" rel="noopener">GitHub ↗</a></div></div></nav>
 
 <header><div class="wrap">
 <div class="kicker">Live lab · nothing to install</div>
 <h1>Run the real engine. <em>In your browser.</em></h1>
-<p class="sub">This page loads Aegis's own Python modules (the same files as the repo) into Python compiled to WebAssembly. Your code never leaves your browser. Rules are derived, gated and matched here; signatures are checked here with the project's public key.</p>
+<p class="sub">This page loads Variantry's own Python modules (the same files as the repo) into Python compiled to WebAssembly. Your code never leaves your browser. Rules are derived, gated and matched here; signatures are checked here with the project's public key.</p>
 <div class="status" id="st"><b></b><span>Loading Python (Pyodide)…</span></div>
 </div></header>
 
@@ -125,7 +125,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
  </div>
  <div class="panel"><div class="lbl"><span>Verification</span><span id="pvwho" class="mono"></span></div><div class="out" id="provout" style="margin-top:0"></div></div>
 </div>
-<p class="note">Runs <code>aegis.provenance.verify</code> with <code>cryptography</code> compiled to WebAssembly, the repo's public dev key and policy. The same checks gate admission in the pipeline.</p>
+<p class="note">Runs <code>variantry.provenance.verify</code> with <code>cryptography</code> compiled to WebAssembly, the repo's public dev key and policy. The same checks gate admission in the pipeline.</p>
 </section>
 
 <!-- 4 -->
@@ -142,7 +142,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 <p class="note">Answers come from what each build actually used (traced provenance), not only the SBOM, joined with CODEOWNERS and today's admission decision, across the 8-service example fleet. The full CLI adds call-graph reachability and sweeps every reviewed GitHub advisory.</p>
 </section>
 </main>
-<footer><div class="wrap">Aegis · <a href="https://github.com/S18-01/aegis" style="text-decoration:underline">source</a> · Python runs locally via Pyodide; no data is sent anywhere.</div></footer>
+<footer><div class="wrap">Variantry · <a href="https://github.com/S18-01/variantry" style="text-decoration:underline">source</a> · Python runs locally via Pyodide; no data is sent anywhere.</div></footer>
 
 <script>
 const D=/*LABDATA*/null;
@@ -165,15 +165,15 @@ $("#injtxt").value=D.injections[0].text;$("#injpresets .chip").classList.add("on
 (async()=>{try{
  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js";document.head.appendChild(s);
  await new Promise((r,j)=>{s.onload=r;s.onerror=j});
- py=await loadPyodide();py.FS.mkdirTree("/lab/aegis");
- for(const[f,src] of Object.entries(PYSRC))py.FS.writeFile("/lab/aegis/"+f,src);
+ py=await loadPyodide();py.FS.mkdirTree("/lab/variantry");
+ for(const[f,src] of Object.entries(PYSRC))py.FS.writeFile("/lab/variantry/"+f,src);
  py.runPython(`import sys; sys.path.insert(0, "/lab")
 import json
-from aegis.pipeline import baseline_candidates
-from aegis.gate import check
-from aegis.relevance import tier
-from aegis.detector import match_source, DetectorError
-from aegis.llm import injection_signals
+from variantry.pipeline import baseline_candidates
+from variantry.gate import check
+from variantry.relevance import tier
+from variantry.detector import match_source, DetectorError
+from variantry.llm import injection_signals
 def lab_fix(pre, post):
     out = []
     try:
@@ -197,7 +197,7 @@ def lab_scan(rules, code):
     return json.dumps(hits)
 def lab_inj(text):
     return json.dumps(injection_signals(text))`);
- status(`Ready · Python ${py.runPython("import sys; sys.version.split()[0]")} in WebAssembly · Aegis engine loaded`,"ok");
+ status(`Ready · Python ${py.runPython("import sys; sys.version.split()[0]")} in WebAssembly · Variantry engine loaded`,"ok");
  ["#runfix","#runinj"].forEach(x=>$(x).disabled=false);
 }catch(e){status("Could not load Python in this browser: "+e,"err")}})();
 
@@ -229,7 +229,7 @@ $("#runinj").onclick=()=>{const s=JSON.parse(py.globals.get("lab_inj")($("#injtx
 /* 3 provenance */
 async function ensureCrypto(){if(cryptoReady||!py)return;$("#pvwho").textContent="loading cryptography…";
  await py.loadPackage(["cryptography"]);
- py.runPython(`from aegis import provenance as P
+ py.runPython(`from variantry import provenance as P
 import base64, copy
 ENV = json.loads(${JSON.stringify(JSON.stringify(D.prov.envelope))})
 SBOM = json.loads(${JSON.stringify(JSON.stringify(D.prov.sbom))})

@@ -1,4 +1,4 @@
-"""Differential check: Aegis matcher vs. the compiled CodeQL queries, on the
+"""Differential check: Variantry matcher vs. the compiled CodeQL queries, on the
 same benchmark files. Reports per-rule agreement and every disagreement.
 
     python tools/codeql_diff.py --pack results/pack.json --src build/bench-src \\
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from aegis.match import match  # noqa: E402
+from variantry.match import match  # noqa: E402
 
 
 def norm(uri: str) -> str:
@@ -56,7 +56,7 @@ def main():
             total += 1
             agree += a_hit == c_hit
             if a_hit != c_hit:
-                dis.append({"file": m["path"], "aegis": a_hit, "codeql": c_hit})
+                dis.append({"file": m["path"], "variantry": a_hit, "codeql": c_hit})
         rows.append({"rule": rid, "lang": lang, "status": "compared", "disagreements": dis})
     summary = {"rules": len(rules), "compiled": sum(1 for r in rows if r["status"] == "compared"),
                "file_rule_pairs": total, "agreement": round(agree / max(1, total), 4)}

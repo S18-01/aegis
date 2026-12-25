@@ -9,6 +9,6 @@
     "file": "worker.py",
     "line": 9,
     "call": "pickle.loads",
-    "rule": "AEG-pickle-loads"
+    "rule": "VRY-pickle-loads"
   }
 }

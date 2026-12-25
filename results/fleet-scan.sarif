@@ -5,12 +5,12 @@
     {
       "tool": {
         "driver": {
-          "name": "aegis",
-          "informationUri": "https://github.com/S18-01/aegis",
+          "name": "variantry",
+          "informationUri": "https://github.com/S18-01/variantry",
           "rules": [
             {
-              "id": "AEG-go-http-no-timeout-B1",
-              "name": "AEG-go-http-no-timeout-B1",
+              "id": "VRY-go-http-no-timeout-B1",
+              "name": "VRY-go-http-no-timeout-B1",
               "shortDescription": {
                 "text": "HTTP server without timeouts"
               },
@@ -30,8 +30,8 @@
               }
             },
             {
-              "id": "AEG-go-tls-insecure-B3",
-              "name": "AEG-go-tls-insecure-B3",
+              "id": "VRY-go-tls-insecure-B3",
+              "name": "VRY-go-tls-insecure-B3",
               "shortDescription": {
                 "text": "TLS certificate verification disabled"
               },
@@ -51,8 +51,8 @@
               }
             },
             {
-              "id": "AEG-java-xxe-B1",
-              "name": "AEG-java-xxe-B1",
+              "id": "VRY-java-xxe-B1",
+              "name": "VRY-java-xxe-B1",
               "shortDescription": {
                 "text": "XML parser factory not hardened"
               },
@@ -72,8 +72,8 @@
               }
             },
             {
-              "id": "AEG-md5-password-B3",
-              "name": "AEG-md5-password-B3",
+              "id": "VRY-md5-password-B3",
+              "name": "VRY-md5-password-B3",
               "shortDescription": {
                 "text": "MD5 used to protect passwords"
               },
@@ -93,8 +93,8 @@
               }
             },
             {
-              "id": "AEG-sql-fstring-B2",
-              "name": "AEG-sql-fstring-B2",
+              "id": "VRY-sql-fstring-B2",
+              "name": "VRY-sql-fstring-B2",
               "shortDescription": {
                 "text": "SQL built with string formatting"
               },
@@ -114,8 +114,8 @@
               }
             },
             {
-              "id": "AEG-subprocess-shell-B1",
-              "name": "AEG-subprocess-shell-B1",
+              "id": "VRY-subprocess-shell-B1",
+              "name": "VRY-subprocess-shell-B1",
               "shortDescription": {
                 "text": "subprocess with shell=True on dynamic input"
               },
@@ -135,8 +135,8 @@
               }
             },
             {
-              "id": "AEG-yaml-load-B2",
-              "name": "AEG-yaml-load-B2",
+              "id": "VRY-yaml-load-B2",
+              "name": "VRY-yaml-load-B2",
               "shortDescription": {
                 "text": "yaml.load without a safe Loader"
               },
@@ -164,7 +164,7 @@
       },
       "results": [
         {
-          "ruleId": "AEG-md5-password-B3",
+          "ruleId": "VRY-md5-password-B3",
           "level": "error",
           "message": {
             "text": "MD5 used to protect passwords: return {\"etag\": hashlib.md5(body).hexdigest()}"
@@ -183,7 +183,7 @@
           ]
         },
         {
-          "ruleId": "AEG-sql-fstring-B2",
+          "ruleId": "VRY-sql-fstring-B2",
           "level": "error",
           "message": {
             "text": "SQL built with string formatting: cur = db().execute(f\"SELECT id, name FROM items WHERE name LIKE '%{q}%'\")"
@@ -202,7 +202,7 @@
           ]
         },
         {
-          "ruleId": "AEG-sql-fstring-B2",
+          "ruleId": "VRY-sql-fstring-B2",
           "level": "error",
           "message": {
             "text": "SQL built with string formatting: cur = db().execute(f\"SELECT * FROM items WHERE id = {item_id}\")"
@@ -221,7 +221,7 @@
           ]
         },
         {
-          "ruleId": "AEG-subprocess-shell-B1",
+          "ruleId": "VRY-subprocess-shell-B1",
           "level": "error",
           "message": {
             "text": "subprocess with shell=True on dynamic input: subprocess.run(\"reindex --all\", shell=True)"
@@ -240,7 +240,7 @@
           ]
         },
         {
-          "ruleId": "AEG-yaml-load-B2",
+          "ruleId": "VRY-yaml-load-B2",
           "level": "error",
           "message": {
             "text": "yaml.load without a safe Loader: return yaml.load(text, Loader=yaml.FullLoader)"
@@ -259,7 +259,7 @@
           ]
         },
         {
-          "ruleId": "AEG-yaml-load-B2",
+          "ruleId": "VRY-yaml-load-B2",
           "level": "error",
           "message": {
             "text": "yaml.load without a safe Loader: return yaml.load(text, Loader=yaml.FullLoader)"
@@ -278,7 +278,7 @@
           ]
         },
         {
-          "ruleId": "AEG-yaml-load-B2",
+          "ruleId": "VRY-yaml-load-B2",
           "level": "error",
           "message": {
             "text": "yaml.load without a safe Loader: return yaml.load(open(\"synonyms.yml\"), Loader=yaml.FullLoader)"
@@ -297,7 +297,7 @@
           ]
         },
         {
-          "ruleId": "AEG-go-http-no-timeout-B1",
+          "ruleId": "VRY-go-http-no-timeout-B1",
           "level": "error",
           "message": {
             "text": "HTTP server without timeouts: http.ListenAndServe(\":8443\", nil)"
@@ -316,7 +316,7 @@
           ]
         },
         {
-          "ruleId": "AEG-go-tls-insecure-B3",
+          "ruleId": "VRY-go-tls-insecure-B3",
           "level": "error",
           "message": {
             "text": "TLS certificate verification disabled: tr := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}"
@@ -335,7 +335,7 @@
           ]
         },
         {
-          "ruleId": "AEG-java-xxe-B1",
+          "ruleId": "VRY-java-xxe-B1",
           "level": "error",
           "message": {
             "text": "XML parser factory not hardened: DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();"

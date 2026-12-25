@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from aegis import attest as A
-from aegis import pack as P
+from variantry import attest as A
+from variantry import pack as P
 
 ROOT = Path(__file__).resolve().parent.parent
 

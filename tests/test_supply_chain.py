@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from aegis import fleet, pack as P, reach as R, vex as V
-from aegis.versions import cmp, osv_affected
+from variantry import fleet, pack as P, reach as R, vex as V
+from variantry.versions import cmp, osv_affected
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "examples" / "fleet"
@@ -69,7 +69,7 @@ def test_vex_draft_must_agree_and_be_grounded(draft, kept):
     s = V.statement("checkout-api", "pyyaml", "5.3.1", ADV, r, syms, FakeModel(draft), log)
     assert log[0]["kept"] is kept
     assert s["status"] == "affected"  # the model never changes the status
-    assert s["aegis_evidence"]["statement_origin"] == ("model:fake" if kept else "template")
+    assert s["variantry_evidence"]["statement_origin"] == ("model:fake" if kept else "template")
 
 
 def test_pack_sign_verify_tamper(tmp_path):

@@ -1,11 +1,11 @@
 {
-  "name": "Aegis assurance",
+  "name": "Variantry assurance",
   "head_sha": "",
   "status": "completed",
   "conclusion": "failure",
   "output": {
     "title": "7 exploitable \u00b7 2 to review \u00b7 10 closed with evidence",
-    "summary": "25 findings from CodeQL, Semgrep OSS, aegis-authz, grype \u2192 19 issues after dedupe. 92% of findings need no human triage.",
+    "summary": "25 findings from CodeQL, Semgrep OSS, variantry-authz, grype \u2192 19 issues after dedupe. 92% of findings need no human triage.",
     "text": "| verdict | location | CWE | owner | verified fix |\n|---|---|---|---|---|\n| exploitable | `checkout-api/checkout/config.py:9` | CWE-502 | @team-checkout | \u2705 |\n| exploitable | `checkout-api/sbom.cdx.json:1` | CWE-20 | @team-checkout |  |\n| exploitable | `ledger-java/src/Importer.java:10` | CWE-611 | @team-ledger @jvm-guild | \u2705 |\n| exploitable | `catalog-api/app.py:20` | CWE-89 | @team-catalog |  |\n| exploitable | `catalog-api/app.py:33` | CWE-639 | @team-catalog |  |\n| exploitable | `catalog-api/app.py:46` | CWE-306 | @team-catalog |  |\n| exploitable | `payments-go/main.go:10` | CWE-295 | @team-payments | \u2705 |\n| needs_review | `plugin-host/sbom.cdx.json:1` | CWE-20 | @team-platform |  |\n| needs_review | `catalog-api/app.py:53` | CWE-327 | @team-catalog |  |",
     "annotations": [
       {

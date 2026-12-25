@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# CI: compile Aegis rules to CodeQL, run them on the benchmark, diff against Aegis.
+# CI: compile Variantry rules to CodeQL, run them on the benchmark, diff against Variantry.
 # Expects: codeql on PATH, pack.json in cwd, Python/Go/Java toolchains.
 set -uo pipefail
 mkdir -p build results
 python tools/materialize_bench.py --out build/bench-src
-python -m aegis.codeql pack.json --out build/ql
+python -m variantry.codeql pack.json --out build/ql
 
 # 1. compile every query on its own; a query that doesn't compile is reported, not dropped silently
 echo "{" > build/codeql-compiled.json

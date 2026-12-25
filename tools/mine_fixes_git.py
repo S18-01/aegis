@@ -62,7 +62,7 @@ def git(cwd, *args, timeout=120):
 def mine_one(adv: dict) -> list[dict]:
     ext = EXT[adv["eco"]]
     for owner, repo, sha in adv["commits"]:
-        d = tempfile.mkdtemp(prefix="aegis-mine-")
+        d = tempfile.mkdtemp(prefix="variantry-mine-")
         try:
             git(d, "init", "-q")
             r = git(d, "fetch", "-q", "--depth=2", "--filter=blob:none", f"https://github.com/{owner}/{repo}", sha)

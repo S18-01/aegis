@@ -1,4 +1,4 @@
-// aegis-go-facts: reads Go source files and prints Aegis call facts as JSON lines.
+// variantry-go-facts: reads Go source files and prints Variantry call facts as JSON lines.
 //
 // A call fact is the language-neutral record the detector language matches on:
 // the qualified callee (import path resolved, receivers typed by the call or
@@ -6,7 +6,7 @@
 // positional arguments classified as constant / formatted / dynamic and
 // tainted / not, and the methods later called on the value it was bound to.
 //
-// Usage: aegis-go-facts file.go [file.go...]   ("-" reads one file from stdin)
+// Usage: variantry-go-facts file.go [file.go...]   ("-" reads one file from stdin)
 package main
 
 import (

@@ -1,5 +1,5 @@
 [project]
-name = "aegis-sc"
+name = "variantry-sc"
 version = "0.1.0"
 description = "Turns every security fix into a verified detector across all software artifacts, using LLMs with deterministic validation"
 requires-python = ">=3.10"
@@ -7,7 +7,7 @@ dependencies = []
 optional-dependencies = { sign = ["cryptography>=41"], test = ["pytest", "cryptography>=41"] }
 
 [project.scripts]
-aegis = "aegis.cli:main"
+variantry = "variantry.cli:main"
 
 [tool.setuptools]
-packages = ["aegis"]
+packages = ["variantry"]

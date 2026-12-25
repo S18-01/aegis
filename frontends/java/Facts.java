@@ -1,5 +1,5 @@
-// aegis-java-facts: parse Java with the JDK's own compiler front end (no
-// dependencies) and print Aegis call facts as JSON lines, in the same shape as
+// variantry-java-facts: parse Java with the JDK's own compiler front end (no
+// dependencies) and print Variantry call facts as JSON lines, in the same shape as
 // the Go and Python front ends.
 //
 //   java frontends/java/Facts.java File.java [File.java ...]

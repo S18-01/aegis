@@ -9,7 +9,7 @@
     {
       "file": "catalog-api/app.py",
       "line": 53,
-      "rule": "AEG-md5-password-B3",
+      "rule": "VRY-md5-password-B3",
       "lang": "python",
       "status": "no_template",
       "why": "the fix's edit doesn't map onto this site; left to a model or a person"
@@ -17,7 +17,7 @@
     {
       "file": "catalog-api/app.py",
       "line": 20,
-      "rule": "AEG-sql-fstring-B2",
+      "rule": "VRY-sql-fstring-B2",
       "lang": "python",
       "status": "no_template",
       "why": "the fix's edit doesn't map onto this site; left to a model or a person"
@@ -25,7 +25,7 @@
     {
       "file": "catalog-api/app.py",
       "line": 26,
-      "rule": "AEG-sql-fstring-B2",
+      "rule": "VRY-sql-fstring-B2",
       "lang": "python",
       "status": "no_template",
       "why": "the fix's edit doesn't map onto this site; left to a model or a person"
@@ -33,7 +33,7 @@
     {
       "file": "catalog-api/app.py",
       "line": 57,
-      "rule": "AEG-subprocess-shell-B1",
+      "rule": "VRY-subprocess-shell-B1",
       "lang": "python",
       "status": "no_template",
       "why": "the fix's edit doesn't map onto this site; left to a model or a person"
@@ -41,7 +41,7 @@
     {
       "file": "checkout-api/checkout/config.py",
       "line": 9,
-      "rule": "AEG-yaml-load-B2",
+      "rule": "VRY-yaml-load-B2",
       "lang": "python",
       "status": "verified",
       "label": "safe",
@@ -51,7 +51,7 @@
     {
       "file": "report-worker/worker.py",
       "line": 16,
-      "rule": "AEG-yaml-load-B2",
+      "rule": "VRY-yaml-load-B2",
       "lang": "python",
       "status": "verified",
       "label": "safe",
@@ -61,7 +61,7 @@
     {
       "file": "search-api/api.py",
       "line": 9,
-      "rule": "AEG-yaml-load-B2",
+      "rule": "VRY-yaml-load-B2",
       "lang": "python",
       "status": "verified",
       "label": "safe",
@@ -71,7 +71,7 @@
     {
       "file": "payments-go/main.go",
       "line": 19,
-      "rule": "AEG-go-http-no-timeout-B1",
+      "rule": "VRY-go-http-no-timeout-B1",
       "lang": "go",
       "status": "no_template",
       "why": "the fix's edit doesn't map onto this site; left to a model or a person"
@@ -79,7 +79,7 @@
     {
       "file": "payments-go/main.go",
       "line": 10,
-      "rule": "AEG-go-tls-insecure-B3",
+      "rule": "VRY-go-tls-insecure-B3",
       "lang": "go",
       "status": "verified",
       "label": "review",
@@ -89,7 +89,7 @@
     {
       "file": "ledger-java/src/Importer.java",
       "line": 8,
-      "rule": "AEG-java-xxe-B1",
+      "rule": "VRY-java-xxe-B1",
       "lang": "java",
       "status": "verified",
       "label": "safe",

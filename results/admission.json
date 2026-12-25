@@ -43,9 +43,9 @@
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis",
-          "aegis-authz",
-          "grype"
+          "grype",
+          "variantry",
+          "variantry-authz"
         ]
       },
       "findings": [
@@ -57,10 +57,10 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-md5-password-B3",
+          "rule": "VRY-md5-password-B3",
           "tools": [
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "needs_review",
           "why": "reachable: app.thumb; weak algorithm, but nothing shows it protects a secret"
@@ -73,11 +73,11 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-sql-fstring-B2",
+          "rule": "VRY-sql-fstring-B2",
           "tools": [
             "CodeQL",
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "exploitable",
           "why": "reachable: app.search; outside data reaches the call (q)"
@@ -90,11 +90,11 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-sql-fstring-B2",
+          "rule": "VRY-sql-fstring-B2",
           "tools": [
             "CodeQL",
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "not_exploitable",
           "why": "reachable: app.item; input is typed by the route (item_id:int)"
@@ -105,10 +105,10 @@
           "path": null,
           "reachability_analysed": true,
           "reachable": false,
-          "rule": "AEG-subprocess-shell-B1",
+          "rule": "VRY-subprocess-shell-B1",
           "tools": [
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "not_exploitable",
           "why": "no entry point reaches rebuild_index"
@@ -121,9 +121,9 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "aegis-authz:aegis/idor",
+          "rule": "variantry-authz:variantry/idor",
           "tools": [
-            "aegis-authz"
+            "variantry-authz"
           ],
           "triage": "exploitable",
           "why": "reachable: app.order; the missing check is on a live route"
@@ -136,9 +136,9 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "aegis-authz:aegis/missing-authn",
+          "rule": "variantry-authz:variantry/missing-authn",
           "tools": [
-            "aegis-authz"
+            "variantry-authz"
           ],
           "triage": "exploitable",
           "why": "reachable: app.export_orders; the missing check is on a live route"
@@ -159,9 +159,9 @@
       ],
       "allow": false,
       "deny": [
-        "reachable exploitable finding AEG-sql-fstring-B2 at app.py:20 (no exception)",
-        "reachable exploitable finding aegis-authz:aegis/idor at app.py:33 (no exception)",
-        "reachable exploitable finding aegis-authz:aegis/missing-authn at app.py:46 (no exception)"
+        "reachable exploitable finding VRY-sql-fstring-B2 at app.py:20 (no exception)",
+        "reachable exploitable finding variantry-authz:variantry/idor at app.py:33 (no exception)",
+        "reachable exploitable finding variantry-authz:variantry/missing-authn at app.py:46 (no exception)"
       ],
       "warn": [
         "build provenance: click 8.5.1 used (required by a declared package) but missing from the SBOM",
@@ -169,7 +169,7 @@
         "build provenance: jinja2 3.1.6 used (required by a declared package) but missing from the SBOM",
         "build provenance: markupsafe 3.0.4 used (required by a declared package) but missing from the SBOM",
         "build provenance: werkzeug 3.1.9 used (required by a declared package) but missing from the SBOM",
-        "finding AEG-md5-password-B3 at app.py:53 needs review"
+        "finding VRY-md5-password-B3 at app.py:53 needs review"
       ],
       "waived": []
     },
@@ -182,8 +182,8 @@
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis",
-          "grype"
+          "grype",
+          "variantry"
         ]
       },
       "findings": [
@@ -197,11 +197,11 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-yaml-load-B2",
+          "rule": "VRY-yaml-load-B2",
           "tools": [
             "CodeQL",
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "exploitable",
           "why": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)"
@@ -239,7 +239,7 @@
       ],
       "allow": false,
       "deny": [
-        "reachable exploitable finding AEG-yaml-load-B2 at checkout/config.py:9 (no exception)",
+        "reachable exploitable finding VRY-yaml-load-B2 at checkout/config.py:9 (no exception)",
         "reachable exploitable finding grype:CVE-2020-14343-pyyaml at sbom.cdx.json:1 (no exception)"
       ],
       "warn": [
@@ -259,7 +259,7 @@
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis"
+          "variantry"
         ]
       },
       "findings": [
@@ -272,7 +272,7 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-java-xxe-B1",
+          "rule": "VRY-java-xxe-B1",
           "triage": "exploitable"
         },
         {
@@ -295,9 +295,9 @@
       ],
       "allow": false,
       "deny": [
-        "build provenance: build did not complete: /home/claude/aegis-work/examples/fleet/ledger-java/src/StatementController.java:1: error: package org.springframework.web.bind.annotation does not exist",
+        "build provenance: build did not complete: src/StatementController.java:1: error: package org.springframework.web.bind.annotation does not exist",
         "dependency origin: repository http://maven.legacy-mirror.example/repo is plain http: artifacts can be swapped in transit",
-        "reachable exploitable finding AEG-java-xxe-B1 at src/Importer.java:8 (no exception)",
+        "reachable exploitable finding VRY-java-xxe-B1 at src/Importer.java:8 (no exception)",
         "reachable exploitable finding CodeQL:java/xxe,Semgrep OSS:java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing at src/Importer.java:10 (no exception)"
       ],
       "warn": [],
@@ -312,7 +312,7 @@
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis"
+          "variantry"
         ]
       },
       "findings": [
@@ -324,7 +324,7 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-go-http-no-timeout-B1",
+          "rule": "VRY-go-http-no-timeout-B1",
           "triage": "exploitable"
         },
         {
@@ -336,11 +336,11 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-go-tls-insecure-B3",
+          "rule": "VRY-go-tls-insecure-B3",
           "tools": [
             "CodeQL",
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "exploitable",
           "why": "reachable: main.main -> main.processorClient; the insecure configuration is live"
@@ -348,8 +348,8 @@
       ],
       "allow": false,
       "deny": [
-        "reachable exploitable finding AEG-go-http-no-timeout-B1 at main.go:19 (no exception)",
-        "reachable exploitable finding AEG-go-tls-insecure-B3 at main.go:10 (no exception)"
+        "reachable exploitable finding VRY-go-http-no-timeout-B1 at main.go:19 (no exception)",
+        "reachable exploitable finding VRY-go-tls-insecure-B3 at main.go:10 (no exception)"
       ],
       "warn": [
         "dependency origin: go.mod has no go.sum: module hashes can't be checked against the checksum database"
@@ -410,8 +410,8 @@
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis",
-          "grype"
+          "grype",
+          "variantry"
         ]
       },
       "findings": [
@@ -421,11 +421,11 @@
           "path": null,
           "reachability_analysed": true,
           "reachable": false,
-          "rule": "AEG-yaml-load-B2",
+          "rule": "VRY-yaml-load-B2",
           "tools": [
             "CodeQL",
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "not_exploitable",
           "why": "no entry point reaches legacy_import"
@@ -470,7 +470,7 @@
         "reachable_exploitable": 0,
         "tools": [
           "Semgrep OSS",
-          "aegis"
+          "variantry"
         ]
       },
       "findings": [
@@ -482,10 +482,10 @@
           ],
           "reachability_analysed": true,
           "reachable": true,
-          "rule": "AEG-yaml-load-B2",
+          "rule": "VRY-yaml-load-B2",
           "tools": [
             "Semgrep OSS",
-            "aegis"
+            "variantry"
           ],
           "triage": "not_exploitable",
           "why": "reachable: api.synonyms; no outside data reaches the call"
@@ -508,7 +508,7 @@
   "with_exception": {
     "exceptions": [
       {
-        "rule": "AEG-yaml-load-B2",
+        "rule": "VRY-yaml-load-B2",
         "file": "checkout/config.py",
         "owner": "team-checkout",
         "expires": "2027-01-15T00:00:00+00:00",
@@ -536,11 +536,11 @@
         ],
         "reachability_analysed": true,
         "reachable": true,
-        "rule": "AEG-yaml-load-B2",
+        "rule": "VRY-yaml-load-B2",
         "tools": [
           "CodeQL",
           "Semgrep OSS",
-          "aegis"
+          "variantry"
         ],
         "triage": "exploitable",
         "why": "reachable: app.import_cart -> checkout.config.parse_cart -> checkout.config._load; outside data reaches the call (text)",

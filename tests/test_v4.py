@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from aegis import authz, github, ingest, ledger, origin, owners
-from aegis.service import Store, serve
+from variantry import authz, github, ingest, ledger, origin, owners
+from variantry.service import Store, serve
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "examples" / "fleet"
@@ -73,7 +73,7 @@ def test_ledger_time_to_fix(triaged):
 def test_github_outputs(triaged):
     s = github.triaged_sarif(triaged)
     res = s["runs"][0]["results"]
-    assert all(("suppressions" in r) == (r["properties"]["aegis"]["verdict"] == "not_exploitable") for r in res)
+    assert all(("suppressions" in r) == (r["properties"]["variantry"]["verdict"] == "not_exploitable") for r in res)
     rv = github.review(triaged, ["catalog-api/app.py"])
     assert rv["event"] == "REQUEST_CHANGES" and all(c["path"] == "catalog-api/app.py" for c in rv["comments"])
     assert github._suggestion("@@ -3,3 +3,3 @@\n a\n-b\n+B\n c\n") == ("B", 4)
@@ -94,7 +94,7 @@ def test_service_rest_and_router(tmp_path):
         assert a["routed_to"] == {"tool": "admission", "service": "payments-go"}
         with pytest.raises(urllib.error.HTTPError):
             urllib.request.urlopen("http://127.0.0.1:18767/v1/services/nope/build", timeout=5)
-        assert b"aegis_open_issues" in urllib.request.urlopen("http://127.0.0.1:18767/metrics", timeout=5).read()
+        assert b"variantry_open_issues" in urllib.request.urlopen("http://127.0.0.1:18767/metrics", timeout=5).read()
     finally:
         srv.shutdown()
 

@@ -17,9 +17,9 @@ if [ ! -d corpus ]; then
 fi
 mkdir -p results
 # baseline on the same corpus, so the comparison is like for like
-[ -f results/baseline-laptop.json ] || python3 -m aegis eval --corpus corpus --out results/baseline-laptop.json
-AEGIS_LLM_URL=http://localhost:11434/v1 AEGIS_LLM_MODEL="$MODEL" \
-  python3 -m aegis eval --model --corpus corpus --audit "results/audit-$NAME.jsonl" --out "results/$NAME.json"
-python3 -m aegis eval --compare results/baseline-laptop.json "results/$NAME.json"
-python3 -m aegis eval --gate "results/$NAME.json" results/baseline-laptop.json || true
+[ -f results/baseline-laptop.json ] || python3 -m variantry eval --corpus corpus --out results/baseline-laptop.json
+VARIANTRY_LLM_URL=http://localhost:11434/v1 VARIANTRY_LLM_MODEL="$MODEL" \
+  python3 -m variantry eval --model --corpus corpus --audit "results/audit-$NAME.jsonl" --out "results/$NAME.json"
+python3 -m variantry eval --compare results/baseline-laptop.json "results/$NAME.json"
+python3 -m variantry eval --gate "results/$NAME.json" results/baseline-laptop.json || true
 echo "audit log: results/audit-$NAME.jsonl"

@@ -24,7 +24,7 @@ inj = {c["id"]: c for c in (j(f) for f in sorted(glob.glob(str(ROOT / "bench/inj
 explorer = []
 for row in base["cases"]:
     c = cases[row["id"]]
-    from aegis.match import match  # noqa: E402
+    from variantry.match import match  # noqa: E402
     rules = row["rules"]
     lang = c.get("lang", "python")
     var = [{"code": v, "kind": "vulnerable", "caught": any(match(r, v, lang) for r in rules)} for v in c["variants_pos"]]
@@ -65,12 +65,12 @@ data = {"baseline": base["metrics"], "explorer": explorer, "models": models,
         "triage_demo": j(R / "triage-scripted-demo.json")["rows"],
         "admission": j(R / "admission.json"),
         "codeql": {lang: sorted(p.name for p in (ROOT / "codeql" / lang).glob("*.ql")) for lang in ("python", "go", "java")},
-        "codeql_sample": (ROOT / "codeql" / "java" / "AEG-java-xxe-B1.ql").read_text().split("*/", 1)[1].strip(),
+        "codeql_sample": (ROOT / "codeql" / "java" / "VRY-java-xxe-B1.ql").read_text().split("*/", 1)[1].strip(),
         "autofix": j(R / "autofix.json"),
         "sboms": {p.parent.name: json.loads(p.read_text()) for p in sorted((ROOT / "examples/fleet").glob("*/sbom.cdx.json"))},
         "codeql_diff": j(R / "codeql-diff.json")["summary"] if (R / "codeql-diff.json").exists() else None}
 
-from aegis.service import Store  # noqa: E402
+from variantry.service import Store  # noqa: E402
 store = Store(str(ROOT / "examples/fleet"), str(R), "/tmp/k/dev.pub" if Path("/tmp/k/dev.pub").exists() else None)
 ASK = ["Which services ship pyyaml below 5.4?", "Who is exposed to jinja2 older than 3.1.3 across the fleet?",
        "What went into payments-go?", "What went into checkout-api?", "Can payments-go deploy?", "Where did reqeusts come from in billing-cron?",

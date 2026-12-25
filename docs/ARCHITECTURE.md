@@ -1,4 +1,4 @@
-# Aegis at organisation scale
+# Variantry at organisation scale
 
 What runs where when the fleet is thousands of repositories and the CI system sees tens of thousands of pushes a day.
 
@@ -41,7 +41,7 @@ push / PR webhook ──► change planner ──► scan queue (sharded by repo
 ## Run the scale benchmark
 
 ```bash
-python -m aegis.scale --pack results/pack.json --roots /path/to/checkouts ... --out results/scale.json
+python -m variantry.scale --pack results/pack.json --roots /path/to/checkouts ... --out results/scale.json
 ```
 
 CI's `scale-oss` job runs the same benchmark on large open-source repositories (Kubernetes, Django, Spring Framework and others; see `bench/scale-repos.txt`) on a 4-core runner.

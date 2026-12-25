@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from aegis import autofix, reach_facts as RF, sbom
+from variantry import autofix, reach_facts as RF, sbom
 
 ROOT = Path(__file__).resolve().parent.parent
 FLEET = ROOT / "examples" / "fleet"
@@ -50,7 +50,7 @@ def _pack():
 @pytest.mark.skipif(not (ROOT / "results" / "pack.json").exists(), reason="pack")
 def test_autofix_replays_fix_and_verifies(tmp_path):
     pack = _pack()
-    rule = next(r for r in pack["rules"] if r["id"] == "AEG-yaml-load-B2")
+    rule = next(r for r in pack["rules"] if r["id"] == "VRY-yaml-load-B2")
     p = tmp_path / "x.py"
     p.write_text("import yaml as y\n\ndef f(s):\n    return y.load(s, Loader=y.FullLoader)\n")
     out = autofix.fix_one(p, "x.py", 4, rule, pack)
@@ -64,7 +64,7 @@ def test_autofix_replays_fix_and_verifies(tmp_path):
 @pytest.mark.skipif(not (ROOT / "results" / "pack.json").exists(), reason="pack")
 def test_autofix_java_lifecycle_inserts_hardening_call(tmp_path):
     pack = _pack()
-    rule = next(r for r in pack["rules"] if r["id"] == "AEG-java-xxe-B1")
+    rule = next(r for r in pack["rules"] if r["id"] == "VRY-java-xxe-B1")
     p = tmp_path / "P.java"
     p.write_text("import javax.xml.parsers.DocumentBuilderFactory;\nclass P {\n  Object f(java.io.InputStream in) throws Exception {\n"
                  "    DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\n    return f.newDocumentBuilder().parse(in);\n  }\n}\n")
