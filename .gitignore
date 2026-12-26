@@ -12,3 +12,4 @@ results/audit*.jsonl
 build/
 bench/real-mined/*
 !bench/real-mined/_mined.json
+node_modules/

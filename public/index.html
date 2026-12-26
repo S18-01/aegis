@@ -33,7 +33,10 @@ nav .links a:hover{color:var(--txt)}
 .gh{display:inline-flex;align-items:center;border:1px solid var(--line2);padding:9px 16px;border-radius:999px;color:var(--txt)!important}
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:104px 0 56px;box-sizing:border-box;
  background:radial-gradient(ellipse 55% 65% at 74% 50%,rgba(155,123,255,.16),transparent 70%),radial-gradient(ellipse 40% 40% at 18% 85%,rgba(255,200,87,.06),transparent 70%)}
-#hero3d{position:absolute;top:14%;right:2%;width:46%;height:74%}
+#hero3d{position:absolute;top:10%;right:0;width:52%;height:84%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,transparent 100%)}
+#herocap{position:absolute;top:13%;right:3%;width:44%;display:flex;justify-content:space-between;gap:12px;pointer-events:none;z-index:2}
+#herocap .hcs{display:grid;gap:5px}#herocap span{font-size:13px;color:rgba(154,147,184,.5);transition:color .3s,transform .3s;display:flex;align-items:center;gap:8px}#herocap i{font:600 10.5px var(--m);font-style:normal;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid rgba(154,147,184,.35)}
+#herocap span.on{color:var(--txt);transform:translateX(4px)}#herocap span.on i{background:var(--au);color:#06050d;border-color:var(--au)}#herocap .cnt{font:600 13px var(--m);white-space:nowrap}#herocap .cnt.r{color:var(--rd)}#herocap .cnt.g{color:var(--gr)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .kicker{font:600 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--au);display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);padding:6px 12px;border-radius:999px;background:rgba(255,200,87,.05)}
 .kicker b{width:6px;height:6px;border-radius:50%;background:var(--au);box-shadow:0 0 10px var(--au);animation:pulse 1.6s infinite}
@@ -77,7 +80,7 @@ h2 em{font-style:normal;color:var(--vi)}
 .case[aria-pressed=true]{background:rgba(155,123,255,.09);border-color:rgba(155,123,255,.4);color:var(--txt)}
 .case .lg{font:600 10px var(--m);color:var(--au);width:30px}
 .stage{overflow:hidden;display:flex;flex-direction:column;min-width:0}
-#gate3d{width:100%;height:230px;display:block;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,rgba(155,123,255,.1),transparent 70%)}
+#gate3d{width:100%;height:290px;display:block;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,rgba(155,123,255,.1),transparent 70%)}
 .glabels{display:grid;grid-template-columns:repeat(5,1fr);padding:12px 18px 0;font:600 10px var(--m);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:center}
 .stbody{padding:20px 24px 24px;display:grid;gap:16px}
 .sthead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
@@ -168,7 +171,7 @@ footer p{max-width:900px;margin-top:10px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:1020px){.locks{grid-template-columns:1fr 1fr}.fleet{grid-template-columns:1fr 1fr}.funnel{grid-template-columns:1fr 1fr}.fn::after{display:none}.tri,.stat4{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.hero{padding:104px 0 64px;min-height:auto}.scroll{display:none}#hero3d{position:relative;order:2;top:auto;right:auto;width:calc(100% - 36px);height:310px;margin:8px 18px 0}.hero{flex-direction:column}.console,.ask,.sdetail,.grid2{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.stats{gap:24px}.list{max-height:300px}.iss>button{grid-template-columns:1fr;gap:8px}.iss .meta{justify-content:flex-start}}
+@media(max-width:860px){.hero{padding:104px 0 64px;min-height:auto}.scroll{display:none}#hero3d{position:relative;order:3;top:auto;right:auto;width:100%;height:360px;margin:0}#herocap{position:relative;order:2;top:auto;right:auto;width:auto;margin:22px 18px 0}.hero{flex-direction:column}.console,.ask,.sdetail,.grid2{grid-template-columns:1fr}nav .links a:not(.gh){display:none}.stats{gap:24px}.list{max-height:300px}.iss>button{grid-template-columns:1fr;gap:8px}.iss .meta{justify-content:flex-start}}
 @media(max-width:560px){.wrap{padding:0 20px}.locks,.tri,.stat4{grid-template-columns:1fr}.fleet{grid-template-columns:1fr 1fr}.svc{padding:14px}.svc .nm{font-size:14px}.funnel{grid-template-columns:1fr 1fr}.glabels{font-size:8px;padding:10px 8px 0}.stats strong{font-size:30px}section{padding:84px 0}.stbody{padding:16px}}
 @media(prefers-reduced-motion:reduce){.marq div,.kicker b{animation:none}}
 .arch{margin-top:40px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:stretch}
@@ -237,6 +240,7 @@ section{padding:96px 0}
 
 <header class="hero">
 <canvas id="hero3d" aria-hidden="true"></canvas>
+<div id="herocap" aria-hidden="true"><div class="hcs"><span data-s="0"><i>1</i>A security fix lands in one file</span><span data-s="1"><i>2</i>AI turns it into a rule, checks prove it</span><span data-s="2"><i>3</i>A scan sweeps all company code</span><span data-s="3"><i>4</i>Every copy is found and blocked</span></div><div class="cnt"></div></div>
 <div class="wrap">
 <span class="kicker"><b></b>LLM agents propose · deterministic checks prove · Python · Go · Java</span>
 <h1>One fix.<br><em>Every instance.</em></h1>
@@ -480,7 +484,8 @@ function diff(a,b){const A=a.split("\n"),Bb=b.split("\n"),n=A.length,m=Bb.length
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===Bb[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const o=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&A[i]===Bb[j]){o.push(["c"," "+A[i]]);i++;j++}else if(j<m&&(i>=n||L[i][j+1]>L[i+1][j])){o.push(["a","+"+Bb[j]]);j++}else{o.push(["d","-"+A[i]]);i++}}
  return o.filter(x=>x[1].trim()!=="").map(([c,t])=>`<div class="${c}">${esc(t)}</div>`).join("")}
-const gateOf=w=>/schema/.test(w)?0:/misses the vulnerable/.test(w)?1:/still fires/.test(w)?2:3;
+window.GATE=window.GATE||{q:null,load(e){this.q=e}};
+const gateOf=window.gateOf=w=>/schema/.test(w)?0:/misses the vulnerable/.test(w)?1:/still fires/.test(w)?2:3;
 function renderFilters(){$("#lf").innerHTML=["all","python","go","java"].map(l=>`<button aria-pressed="${l===LANG}" data-l="${l}">${l==="all"?"All":LF[l]} · ${D.explorer.filter(e=>l==="all"||e.lang===l).length}</button>`).join("");
  $("#lf").querySelectorAll("button").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;renderFilters();renderList()})}
 function stat(e){const vp=e.variants.filter(v=>v.kind==="vulnerable"),c=vp.filter(v=>v.caught).length;return !e.rules.length?["t-ex","no rule"]:c===vp.length?["t-ok",c+"/"+vp.length]:["t-rv",c+"/"+vp.length]}
@@ -700,83 +705,8 @@ python -m variantry.service --port 8088 &amp;
 curl -XPOST localhost:8088/v1/ask -d '{"question":"can payments-go deploy?"}'
 tools/regenerate.sh                                     <span class="c"># every number on this page</span>`;
 $("#copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#cmds").innerText);$("#copy").textContent="copied"};
-
-/* Hero: the fleet map. One fix lands, a rule is written, the scan finds every copy. */
-(function(){
-  const cv=document.getElementById("hero3d");if(!cv||!cv.getContext)return;
-  const cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const C=13,R=13,SRC=[2,3];let rs=7;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
-  const tiles=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++){const d=Math.hypot(c-SRC[0],r-SRC[1]);tiles.push({c,r,d,v:false,j:rnd()})}
-  const pick=tiles.filter(t=>t.d>2.5).sort((a,b)=>a.j-b.j).slice(0,13);pick.forEach(t=>t.v=true);
-  const MAXD=Math.max(...tiles.map(t=>t.d));
-  let W=0,H=0,s=1,ox=0,oy=0,mx=0,my=0,vis=true;
-  function fit(){const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    s=Math.min(W/(C*1.02),(H-90)/(R*0.53));ox=W/2;oy=86+Math.max(0,(H-90-R*s*.5)/2)}
-  addEventListener("resize",fit);fit();
-  cv.parentElement.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5},{passive:true});
-  const P=(c,r)=>[ox+(c-r)*s*.5+mx*10,oy+(c+r)*s*.25+my*6];
-  const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),rgb=(a,al)=>`rgba(${a[0]|0},${a[1]|0},${a[2]|0},${al})`;
-  const VI=[155,123,255],AU=[255,200,87],RD=[255,77,109],GR=[61,255,168],DK=[22,18,44];
-  const CYC=11,STEPS=["A security fix lands in one file","AI writes a search rule, checks prove it","Every other copy is found and blocked"];
-  function tile(t,T){const[x,y]=P(t.c,t.r),w=s*.5*.9,h=s*.25*.9;
-    const wave=(T-2.6)*3.4,hit=wave>=t.d,since=wave-t.d,isSrc=t.c===SRC[0]&&t.r===SRC[1];
-    let top=DK,al=.9,lift=2,glow=0;
-    if(isSrc){top=mix(AU,[255,236,170],.25+.25*Math.sin(T*5));glow=T<9.5?1:0;lift=6}
-    else if(t.v&&hit){const fix=T>7.4?Math.min(1,(T-7.4)/.8):0;top=mix(RD,GR,fix);lift=4+12*Math.min(1,since*1.5)*(1-fix*.6);glow=1}
-    else if(hit&&since<1.2){top=mix(VI,DK,since/1.2);top=mix(DK,top,.7)}
-    const fade=T>CYC-1?(CYC-T):1;if(!isSrc&&t.v&&hit)glow*=fade;
-    if(fade<1&&t.v&&hit){top=mix(DK,top,fade);lift=2+(lift-2)*fade}
-    const yy=y-lift;
-    if(glow){cx.save();cx.shadowColor=rgb(top,.9);cx.shadowBlur=18;}
-    cx.beginPath();cx.moveTo(x,yy-h);cx.lineTo(x+w,yy);cx.lineTo(x,yy+h);cx.lineTo(x-w,yy);cx.closePath();cx.fillStyle=rgb(top,al);cx.fill();
-    if(glow)cx.restore();
-    cx.fillStyle=rgb(mix(top,[0,0,0],.45),.95);cx.beginPath();cx.moveTo(x-w,yy);cx.lineTo(x,yy+h);cx.lineTo(x,y+h);cx.lineTo(x-w,y);cx.fill();
-    cx.fillStyle=rgb(mix(top,[0,0,0],.62),.95);cx.beginPath();cx.moveTo(x+w,yy);cx.lineTo(x,yy+h);cx.lineTo(x,y+h);cx.lineTo(x+w,y);cx.fill();
-    cx.strokeStyle=rgb(mix(top,[255,255,255],.25),.35);cx.lineWidth=1;cx.beginPath();cx.moveTo(x,yy-h);cx.lineTo(x+w,yy);cx.lineTo(x,yy+h);cx.lineTo(x-w,yy);cx.closePath();cx.stroke();
-    if(t.v&&hit&&fade>.3){cx.fillStyle="#fff";cx.font=`700 ${Math.max(10,s*.26)|0}px Space Grotesk,system-ui,sans-serif`;cx.textAlign="center";cx.fillText(T>7.6?"✓":"!",x,yy+4)}
-    return isSrc?[x,yy]:null}
-  function frame(T){cx.clearRect(0,0,W,H);let src=null;
-    tiles.forEach(t=>{const p=tile(t,T);if(p)src=p});
-    if(T>2.6&&T<7.4){const r=(T-2.6)*3.4;const[x,y]=P(SRC[0],SRC[1]);cx.save();cx.translate(x,y);cx.scale(1,.5);cx.beginPath();cx.arc(0,0,r*s*.5*1.41,0,7);cx.restore();cx.strokeStyle=rgb(AU,.55*Math.max(0,1-r/MAXD));cx.lineWidth=2;cx.stroke()}
-    if(src&&(T<1.1||T>3.4)&&T<CYC-1){cx.fillStyle="#ffc857";cx.font="700 10.5px JetBrains Mono,monospace";cx.textAlign="center";cx.fillText("FIX",src[0],src[1]-s*.25-6)}
-    if(src&&T>1.1&&T<3.4){const k=Math.min(1,(T-1.1)/.8),f=T>2.9?(3.4-T)/.5:1;const x=src[0],y=src[1]-18-k*26;
-      cx.globalAlpha=f;cx.fillStyle="rgba(11,9,23,.92)";cx.strokeStyle="#ffc857";cx.lineWidth=1.2;const tw=118,th=26;cx.beginPath();cx.roundRect?cx.roundRect(x-tw/2,y-th/2,tw,th,7):cx.rect(x-tw/2,y-th/2,tw,th);cx.fill();cx.stroke();
-      cx.fillStyle="#ffc857";cx.font="600 11.5px JetBrains Mono,monospace";cx.textAlign="center";cx.fillText("rule ✓ verified",x,y+4);cx.globalAlpha=1}
-    const found=tiles.filter(t=>t.v&&(T-2.6)*3.4>=t.d).length,st=T<1.1?0:T<2.6?1:2;
-    const by=18;cx.textAlign="left";
-    STEPS.forEach((txt,i)=>{const on=i===st&&T<CYC-1,x=8,y=by+i*17;cx.fillStyle=on?(i===2?"#3dffa8":i===1?"#ffc857":"#ffc857"):"rgba(154,147,184,.55)";cx.font=`${on?600:400} 12.5px Space Grotesk,system-ui,sans-serif`;cx.fillText(`${i+1}  ${txt}`,x,y)});
-    if(T>2.6){cx.textAlign="right";cx.fillStyle=T>7.4?"#3dffa8":"#ff4d6d";cx.font="600 12.5px JetBrains Mono,monospace";cx.fillText(T>7.4?`${found} copies blocked`:`${found} copies found`,W-8,by)}
-  }
-  if(RM){frame(8.2);return}
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-  const t0=performance.now();(function loop(){if(vis)frame(((performance.now()-t0)/1000)%CYC);requestAnimationFrame(loop)})();
-})();
-
-/* Fix → rule console: five gates, one token per candidate */
-(function(){
-  const cv=document.getElementById("gate3d");if(!cv||!cv.getContext)return;const cx=cv.getContext("2d");
-  let W=0,H=0,plan=[],t0=performance.now()/1000,vis=true;
-  const fit=()=>{const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
-  const GX=[.14,.32,.5,.68,.86];
-  window.GATE={load(e){plan=[];const ship=Math.min(e.rules.length,5);
-    e.rules.slice(0,5).forEach((r,k)=>plan.push({stop:5,ok:true,model:r.source!=="baseline",d:k*.35}));
-    e.rejected.slice(0,10-ship).forEach((r,k)=>plan.push({stop:gateOf(r.why),ok:false,d:(k+ship)*.35}));
-    t0=performance.now()/1000}};
-  if(CUR)GATE.load(D.explorer.find(e=>e.id===CUR));
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-  (function loop(){requestAnimationFrame(loop);if(!vis)return;const t=performance.now()/1000,T=t-t0;cx.clearRect(0,0,W,H);
-    const cy=H*.5,gs=GX.map(()=>null);
-    cx.strokeStyle="rgba(155,123,255,.3)";cx.lineWidth=2;cx.beginPath();cx.moveTo(0,cy);cx.lineTo(W,cy);cx.stroke();
-    const toks=plan.map((p,i)=>{const x0=-.04+Math.max(0,T-p.d)*.2,lim=p.ok?1.05:GX[Math.min(p.stop,4)]-.045,x=Math.min(x0,lim);
-      const at=GX.findIndex(g=>Math.abs(x-g)<.035);if(at>=0)gs[at]=p.ok||at<p.stop?"g":"r";
-      const stuck=!p.ok&&x0>=lim;if(stuck)gs[Math.min(p.stop,4)]="R";if(T-p.d>7)p.d=T+.5;
-      return{x,y:cy+Math.sin(i*1.7)*10,c:stuck?"#ff4d6d":p.ok&&x>GX[3]+.03?"#3dffa8":p.model?"#a58cff":"#ffc857"}});
-    GX.forEach((g,i)=>{const x=g*W,st=gs[i],col=st==="g"?"#3dffa8":st?"#ff4d6d":"#7d68d6";const pulse=st==="R"?.6+.4*Math.sin(t*10):1;
-      cx.save();cx.globalAlpha=pulse;cx.shadowColor=col;cx.shadowBlur=st?18:6;cx.strokeStyle=col;cx.lineWidth=4;cx.beginPath();cx.ellipse(x,cy,Math.min(16,W*.02),H*.3,0,0,7);cx.stroke();cx.restore()});
-    toks.forEach(k=>{cx.save();cx.shadowColor=k.c;cx.shadowBlur=14;cx.fillStyle=k.c;cx.beginPath();cx.arc(k.x*W,k.y,6,0,7);cx.fill();cx.restore()});
-  })();
-})();
 }
 </script>
+<script type="module" src="./v3d.js"></script>
 </body>
 </html>
