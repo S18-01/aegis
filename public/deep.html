@@ -325,6 +325,20 @@ body.deep .deep-s{padding-top:40px}
 .endcard h2{margin-bottom:12px}.endcard p{color:var(--mut);max-width:640px;margin:0 auto 24px}
 .endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .chap{min-height:64vh}.chap:last-child{min-height:86vh}
+
+.cta .btn.s.tourb{cursor:pointer}
+.sublinks{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:18px;font-size:14px}
+.sublinks a{color:var(--mut);transition:color .2s}.sublinks a:hover{color:var(--txt)}.sublinks .ci{display:inline-flex}
+.solve .ic svg{width:22px;height:22px}
+.author{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;border:1px solid var(--line2);border-radius:22px;padding:28px;background:linear-gradient(120deg,rgba(155,123,255,.1),rgba(255,200,87,.05))}
+.author .av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;color:#06050d;background:linear-gradient(135deg,#9b7bff,var(--au));box-shadow:0 0 40px rgba(155,123,255,.35)}
+.author h3{font-size:24px;margin:4px 0 6px}.author p{color:var(--mut);font-size:15px;max-width:620px}
+.author .al{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:340px}
+@media(max-width:900px){.author{grid-template-columns:1fr;text-align:left}.author .al{justify-content:flex-start;max-width:none}}
+/* rhythm: faint tint on alternating sections + glowing dividers */
+#impact,#solves,body.deep .deep-s.cur{background:linear-gradient(180deg,rgba(155,123,255,.035),rgba(155,123,255,.015))}
+#impact,#incident,#solves,#next,#author{position:relative}
+#impact::before,#incident::before,#solves::before,#next::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(900px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(155,123,255,.55),rgba(255,200,87,.45),transparent)}
 </style>
 </head>
 <body class="deep">
@@ -342,8 +356,9 @@ body.deep .deep-s{padding-top:40px}
 <span class="kicker"><b></b>LLM agents propose · deterministic checks prove</span>
 <h1>One fix.<br><em>Every instance.</em></h1>
 <p class="lede">When a security bug is fixed in one place, <b>the same mistake often still exists in many other places</b>. Variantry's AI reads the fix, <b>writes a rule that finds every copy</b> across a company's code, and automatic checks <b>prove each rule works before it is used</b>. Builds that still contain the bug are not allowed to ship.</p>
-<div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><a class="btn" href="#quick">How it works ↓</a><button class="btn tourb" id="tourgo">▶ 60-second tour</button><a class="btn s" href="https://github.com/S18-01/variantry">View source</a></div>
-<a href="https://github.com/S18-01/Variantry/actions/workflows/ci.yml" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:12.5px var(--m);color:var(--mut)"><img src="https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20" onerror="this.remove()"> tests, model evals, signed release &amp; large-repo scale run in GitHub Actions</a>
+<div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><button class="btn s tourb" id="tourgo">▶ 60-second tour</button></div>
+<div class="sublinks"><a href="#quick">How it works ↓</a><a href="https://github.com/S18-01/Variantry/actions/workflows/ci.yml" target="_blank" rel="noopener" class="ci"><img src="https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg" alt="CI status" height="18" onerror="this.remove()"></a><a href="https://github.com/S18-01/variantry">View source ↗</a><a href="./deep.html">Deep dive →</a></div>
+
 <div class="stats" id="kpis"></div>
 </div>
 <div class="scroll">SCROLL</div>
@@ -397,12 +412,12 @@ body.deep .deep-s{padding-top:40px}
 <div class="eyebrow reveal">Problems it solves</div>
 <h2 class="reveal">Built for the questions a supply-chain security team <em>asks every day.</em></h2>
 <div class="solve reveal">
- <a href="./lab.html"><span class="ic">✍︎</span><h3>"Is this build really what we think it is?"</h3><p>Each build gets a signed SLSA provenance record of what actually went in, checked against its package list. Swapped, injected or tampered packages are caught.</p><em>See it in the live lab →</em></a>
- <a href="#fleet"><span class="ic">⛨</span><h3>"Should this deploy be allowed?"</h3><p>Policy-based admission (OPA / Kyverno) reads the signed attestations and blocks any service with open exploitable issues or a broken record.</p><em>See the fleet →</em></a>
- <a href="#triage"><span class="ic">≋</span><h3>"Why are there so many alerts?"</h3><p>Findings from CodeQL, Semgrep and Grype are merged, checked for evidence and sent to the owning team. Manual triage drops by 92% on the sample fleet.</p><em>See triage →</em></a>
- <a href="#incident"><span class="ic">⚑</span><h3>"Are we affected by this advisory?"</h3><p>One query joins provenance, reachability and code owners, so you know in seconds which services really ship the vulnerable code.</p><em>Run the incident →</em></a>
- <a href="#ai"><span class="ic">◈</span><h3>"Can we trust the AI?"</h3><p>The models only propose. An evaluation harness, injection screening and deterministic gates decide, so a wrong or tricked model cannot ship a bad rule.</p><em>See the agents →</em></a>
- <a href="#console"><span class="ic">⌖</span><h3>"Where else is this bug, including IDOR?"</h3><p>Fixes become rules that also compile to custom CodeQL queries. Authorization checks find missing access control (IDOR) in Flask, FastAPI and Spring.</p><em>Watch a fix become a rule →</em></a>
+ <a href="./lab.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>"Is this build really what we think it is?"</h3><p>Each build gets a signed SLSA provenance record of what actually went in, checked against its package list. Swapped, injected or tampered packages are caught.</p><em>See it in the live lab →</em></a>
+ <a href="#fleet"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/><circle cx="12" cy="15.5" r="1.6"/></svg></span><h3>"Should this deploy be allowed?"</h3><p>Policy-based admission (OPA / Kyverno) reads the signed attestations and blocks any service with open exploitable issues or a broken record.</p><em>See the fleet →</em></a>
+ <a href="#triage"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></svg></span><h3>"Why are there so many alerts?"</h3><p>Findings from CodeQL, Semgrep and Grype are merged, checked for evidence and sent to the owning team. Manual triage drops by 92% on the sample fleet.</p><em>See triage →</em></a>
+ <a href="#incident"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span><h3>"Are we affected by this advisory?"</h3><p>One query joins provenance, reachability and code owners, so you know in seconds which services really ship the vulnerable code.</p><em>Run the incident →</em></a>
+ <a href="#ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><path d="M9.5 12l1.8 1.8 3.2-3.6"/></svg></span><h3>"Can we trust the AI?"</h3><p>The models only propose. An evaluation harness, injection screening and deterministic gates decide, so a wrong or tricked model cannot ship a bad rule.</p><em>See the agents →</em></a>
+ <a href="#console"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8 11h6M11 8v6"/></svg></span><h3>"Where else is this bug, including IDOR?"</h3><p>Fixes become rules that also compile to custom CodeQL queries. Authorization checks find missing access control (IDOR) in Flask, FastAPI and Spring.</p><em>Watch a fix become a rule →</em></a>
 </div>
 </div></section>
 
@@ -577,6 +592,14 @@ body.deep .deep-s{padding-top:40px}
 <div class="panel term reveal" style="margin-top:36px"><div class="bar"><i></i><i></i><i></i><span>bash</span><button id="copy">copy</button></div><pre id="cmds"></pre></div>
 </div></section>
 
+<section id="author"><div class="wrap">
+<div class="author reveal">
+ <div class="av" aria-hidden="true">SM</div>
+ <div class="ai"><div class="eyebrow">Built by</div><h3>Siddharth Muragundla</h3><p>Security engineer · M.Eng. in Cybersecurity, University of Maryland. I designed and built Variantry end to end: the detector engine, the AI agents and their guardrails, provenance and admission, and this site.</p></div>
+ <div class="al"><a class="btn p" href="https://siddharth-muragundla.vercel.app/" target="_blank" rel="noopener">Portfolio ↗</a><a class="btn s" href="https://www.linkedin.com/in/siddhum" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn s" href="https://github.com/S18-01" target="_blank" rel="noopener">GitHub ↗</a><a class="btn s" href="mailto:siddharthroy1435@gmail.com">Email</a></div>
+</div>
+</div></section>
+
 <footer><div class="wrap">
 <div><b style="color:var(--txt)">Variantry</b> · built by Siddharth Muragundla · <a href="https://github.com/S18-01/variantry" class="vio">github.com/S18-01/variantry</a></div>
 <p>About the data: the curated fixes (Python, Go, Java), the triage and access-control cases, and the example fleet were written for this benchmark. They're modelled on public vulnerability classes, and no code is copied from affected projects. The scanner SARIF here is sample input in each tool's format; CI runs the real CodeQL, Semgrep and Grype on the same fleet and posts the triaged results to GitHub code scanning. The gate's noise corpus is real third-party code. A CI job mines real fix commits from the GitHub Advisory Database. Model rows appear only after CI has run that model.</p>
@@ -593,9 +616,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const IM=D.ingest.metrics,B=D.baseline;
 
-$("#kpis").innerHTML=(D.scale_oss?[[(D.scale_oss.lines/1e6).toFixed(1)+"M",`lines of Kubernetes, Django, Spring + 5 more, scanned in ${Math.round(D.scale_oss.cold_seconds/60)} min`],[Math.round(D.scale_oss.incremental_seconds)+"s",`re-scan after ${D.scale_oss.incremental_changed_files} files change`]]:
+$("#kpis").innerHTML=(D.scale_oss?[[(D.scale_oss.lines/1e6).toFixed(1)+"M",`lines of real code scanned in ${Math.round(D.scale_oss.cold_seconds/60)} min`],[Math.round(D.scale_oss.incremental_seconds)+"s",`re-check after a code change`]]:
  [[(D.scale.lines/1e6).toFixed(1)+"M",`lines across ${D.scale.repos} real repos in ${Math.round(D.scale.cold_seconds)}s`],[D.scale.incremental_seconds+"s","re-scan per push (content-addressed)"]]).concat([
- [pct(IM.human_triage_reduction),"of sample-fleet scanner findings need no human"],[IM.wrong_closures,"real vulnerabilities closed by mistake (sample fleet)"]])
+ [pct(IM.human_triage_reduction),"of alerts need no human (sample)"],[IM.wrong_closures,"real issues closed by mistake"]])
  .map(([b,s])=>`<div><strong>${b}</strong><span>${s}</span></div>`).join("");
 const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-toto","DSSE","OpenVEX","CycloneDX","Kyverno","Rego","gRPC","Ollama","CODEOWNERS","metamorphic testing","prompt-injection suite"];
 $("#marq").innerHTML=mq.concat(mq).map(x=>`<span>${x}</span>`).join("");
