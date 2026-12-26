@@ -65,7 +65,13 @@ def derive(case_id: str, pre: str, post: str, corpus, proposer=None, hint: str =
         out.verdicts += vb
         out.rules += _admit(vb, corpus, budget, noise)
     if proposer is not None:
-        out.model = proposer.propose(case_id, pre, post, hint, lang=lang)
+        from .llm import BudgetExceeded
+        try:
+            out.model = proposer.propose(case_id, pre, post, hint, lang=lang)
+        except BudgetExceeded:  # out of model calls: keep the deterministic result for this case
+            out.model = {"detectors": [], "error": "model call budget used up; baseline only"}
+            out.noise = len(noise)
+            return out
         seen = [ {k: v for k, v in r.items() if k in ("call", "kwargs", "args")} for r in out.rules]
         fresh = [d for d in out.model["detectors"]
                  if {k: v for k, v in d.items() if k in ("call", "kwargs", "args")} not in seen]

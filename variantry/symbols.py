@@ -189,8 +189,13 @@ def fetch_fix(owner, repo, sha, work: Path, imp: str):
     """Fix diff (pre/post per changed package file) and the package tree at the parent revision."""
     work.mkdir(parents=True, exist_ok=True)
     git(work, "init", "-q")
-    if git(work, "fetch", "-q", "--depth=2", "--filter=blob:none", f"https://github.com/{owner}/{repo}", sha).returncode:
-        return None
+    import time
+    for attempt in range(3):  # transient network/DNS/rate-limit failures are common over many fetches
+        if not git(work, "fetch", "-q", "--depth=2", "--filter=blob:none", f"https://github.com/{owner}/{repo}", sha).returncode:
+            break
+        time.sleep(2 * (attempt + 1))
+    else:
+        return "fetch-failed"
     names = git(work, "diff", "--name-only", "--no-renames", "FETCH_HEAD^", "FETCH_HEAD").stdout.decode().splitlines()
     files = [f for f in names if f.endswith(".py") and not TEST_RX.search(f) and module_of(f, imp)]
     if not files:
@@ -250,6 +255,9 @@ def derive(adv: dict, pkg: str, client=None, audit=None) -> dict:
         d = Path(tempfile.mkdtemp(prefix="variantry-sym-"))
         try:
             fix = fetch_fix(owner, repo, sha, d, imp)
+            if fix == "fetch-failed":
+                res["status"] = "fetch failed (network); not evaluated"
+                continue
             if not fix:
                 res["status"] = "fix commit has no change in the package source"
                 continue
@@ -309,6 +317,7 @@ def main(argv=None):
         print(f"{ghsa} {pkg}: {r['status']}, {len(r['changed'])} changed, {len(r['symbols'])} symbols "
               f"{r['symbols'][:4]}", flush=True)
     summary = {"advisories": len(out), "derived": sum(r["status"] == "derived" for r in out.values()),
+               "fetch_failed": sum(r["status"].startswith("fetch failed") for r in out.values()),
                "with_symbols": sum(bool(r["symbols"]) for r in out.values()),
                "model": getattr(client, "model", None) if client else None}
     Path(a.out).write_text(json.dumps({"summary": summary, "advisories": out}, indent=2) + "\n")

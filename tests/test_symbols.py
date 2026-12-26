@@ -90,3 +90,15 @@ def test_corpus_memo_distinguishes_guard_rules(tmp_path):
     c = Corpus([str(tmp_path)])
     assert len(c.hits({"call": "open"})) == 1
     assert c.hits({"call": "open", "unguarded": {"by": ["os.path.realpath"]}}) == []
+
+
+def test_model_budget_exhaustion_keeps_baseline_rules():
+    from variantry.llm import Budget, Proposer
+    from variantry.pipeline import derive
+    pre = "import yaml\ndef f(p):\n    return yaml.load(open(p))\n"
+    post = "import yaml\ndef f(p):\n    return yaml.load(open(p), Loader=yaml.SafeLoader)\n"
+    base = derive("b", pre, post, None)
+    prop = Proposer(FakeClient({"detectors": []}), None, Budget(max_calls=0))
+    d = derive("m", pre, post, None, prop)
+    assert base.rules and len(d.rules) == len(base.rules)
+    assert d.model["error"].startswith("model call budget")
