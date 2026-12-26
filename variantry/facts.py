@@ -83,7 +83,8 @@ def facts_for_source(source: str, lang: str, name: str = "src") -> list[dict]:
     suffix = {"go": ".go", "java": ".java"}[lang]
     with tempfile.TemporaryDirectory() as d:
         # Java wants the file named after its public class; the parser alone doesn't care.
-        p = os.path.join(d, name + suffix)
+        base = os.path.basename(name)  # name may be a nested path such as go/case/main.go
+        p = os.path.join(d, base if base.endswith(suffix) else base + suffix)
         Path(p).write_text(source)
         facts = facts_for_files([p], lang)[p]
     for f in facts:

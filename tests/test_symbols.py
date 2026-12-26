@@ -102,3 +102,10 @@ def test_model_budget_exhaustion_keeps_baseline_rules():
     d = derive("m", pre, post, None, prop)
     assert base.rules and len(d.rules) == len(base.rules)
     assert d.model["error"].startswith("model call budget")
+
+
+def test_prime_accepts_nested_names_with_extension():
+    from variantry.match import facts, prime
+    src = 'package x\nimport "os/exec"\nfunc f(c string) { exec.Command("sh", "-c", c) }\n'
+    prime([(src, "go", "go/case_pre/main.go")])
+    assert facts(src, "go", "go/case_pre/main.go")

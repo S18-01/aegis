@@ -26,7 +26,9 @@ def prime(items: list[tuple[str, str, str]], batch: int = 200):
             for i, (src, name) in enumerate(xs):
                 sub = os.path.join(d, str(i))
                 os.mkdir(sub)
-                p = os.path.join(sub, name + {"go": ".go", "java": ".java"}[lang])
+                ext = {"go": ".go", "java": ".java"}[lang]
+                base = os.path.basename(name)  # name may be a nested path such as go/case/main.go
+                p = os.path.join(sub, base if base.endswith(ext) else base + ext)
                 with open(p, "w") as f:
                     f.write(src)
                 paths.append(p)

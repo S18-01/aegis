@@ -12,6 +12,6 @@
   ],
   "variants_neg": [
     "package main\n\nimport (\n\t\"crypto/rand\"\n)\n\nfunc key(b []byte) {\n\trand.Read(b)\n}\n",
-    "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc pick(n int) int {\n\treturn n % 7\n}\n"
+    "package main\n\nfunc pick(n int) int {\n\treturn n % 7\n}\n"
   ]
 }

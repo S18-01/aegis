@@ -15,6 +15,8 @@ def case(id, lang, cwe, title, ref, pre, post, pos, neg):
 
 
 def go(body, imports):
+    if not imports:
+        return "package main\n\n" + body
     return "package main\n\nimport (\n" + "".join(f'\t"{i}"\n' for i in imports) + ")\n\n" + body
 
 
@@ -55,7 +57,7 @@ case("go-math-rand-token", "go", "CWE-338", "Session token from math/rand", "Wea
      [go("func key(b []byte) {\n\tmrand.Read(b)\n}\n", ["math/rand"]).replace('"math/rand"', 'mrand "math/rand"'),
       go("func otp() int {\n\treturn rand.Intn(1000000)\n}\n", ["math/rand"])],
      [go("func key(b []byte) {\n\trand.Read(b)\n}\n", ["crypto/rand"]),
-      go("func pick(n int) int {\n\treturn n % 7\n}\n", ["fmt"])])
+      go("func pick(n int) int {\n\treturn n % 7\n}\n", [])])
 
 case("go-md5-password", "go", "CWE-327", "MD5 used for password hashing", "Weak hash class",
      go("func hashPw(pw string) string {\n\tsum := md5.Sum([]byte(pw))\n\treturn hex.EncodeToString(sum[:])\n}\n", ["crypto/md5", "encoding/hex"]),
