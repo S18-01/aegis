@@ -187,7 +187,7 @@ function hero() {
     const T = time % CYC, fade = 1 - seg(T, CYC - 0.9, CYC);
     // camera orbit
     const a = 0.62 + Math.sin(time * 0.07) * 0.35 + mx * 0.25;
-    const wide = innerWidth > 860, R0 = wide ? 30 : 29;
+    const wide = innerWidth > 1100, R0 = wide ? 30 : 29;
     camera.position.set(Math.sin(a) * R0, 15.5 - my * 2, Math.cos(a) * R0);
     camera.lookAt(0, wide ? 1.2 : 0.2, 0);
     // patch drops
