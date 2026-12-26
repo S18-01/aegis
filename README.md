@@ -73,6 +73,8 @@ Measured on a 2-core machine over every real codebase on it: third-party Python 
 | Issues | 126 in 36 repos after merging 57 duplicate matches; 11 closed with evidence |
 | Model calls on the scan path | **0** (models run once per fix, in the rule factory) |
 
+**On large open-source repositories** (CI `scale-oss` job, 4 cores, `results/scale-oss.json`): Kubernetes, Django, Spring Framework, Elasticsearch, Moby, Airflow, Terraform and Home Assistant, **11.2M lines in 57,333 files, scanned cold in 372 s**; re-scan after 573 files change (1%): **12 s**; full re-scan from cache: **7.8 s**. Raw rule matches on these repos are not presented as vulnerabilities; the run measures throughput.
+
 Results are keyed by `sha256(file) + pack digest`, so a push re-scans only what changed and a new pack only invalidates its own results. Workers are stateless and parallel per file. CI's `scale-oss` job runs the same benchmark on Kubernetes, Django, Spring Framework, Moby, Airflow, Terraform, Elasticsearch and Home Assistant. The org-scale deployment design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## On real advisories

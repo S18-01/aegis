@@ -363,8 +363,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const IM=D.ingest.metrics,B=D.baseline;
 
-$("#kpis").innerHTML=[[(D.scale.lines/1e6).toFixed(1)+"M",`lines across ${D.scale.repos} real repos in ${Math.round(D.scale.cold_seconds)}s`],[D.scale.incremental_seconds+"s","re-scan per push (content-addressed)"],
- [pct(IM.human_triage_reduction),"of scanner findings need no human"],[IM.wrong_closures,"real vulnerabilities closed by mistake"]]
+$("#kpis").innerHTML=(D.scale_oss?[[(D.scale_oss.lines/1e6).toFixed(1)+"M",`lines of Kubernetes, Django, Spring + 5 more, scanned in ${Math.round(D.scale_oss.cold_seconds/60)} min`],[Math.round(D.scale_oss.incremental_seconds)+"s",`re-scan after ${D.scale_oss.incremental_changed_files} files change`]]:
+ [[(D.scale.lines/1e6).toFixed(1)+"M",`lines across ${D.scale.repos} real repos in ${Math.round(D.scale.cold_seconds)}s`],[D.scale.incremental_seconds+"s","re-scan per push (content-addressed)"]]).concat([
+ [pct(IM.human_triage_reduction),"of sample-fleet scanner findings need no human"],[IM.wrong_closures,"real vulnerabilities closed by mistake (sample fleet)"]])
  .map(([b,s])=>`<div><strong>${b}</strong><span>${s}</span></div>`).join("");
 const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-toto","DSSE","OpenVEX","CycloneDX","Kyverno","Rego","gRPC","Ollama","CODEOWNERS","Python · Go · Java","metamorphic testing","prompt-injection suite"];
 $("#marq").innerHTML=mq.concat(mq).map(x=>`<span>${x}</span>`).join("");
@@ -401,7 +402,7 @@ $("#design").innerHTML=[["Content-addressed results","key = sha256(file) + pack 
  ["Rule factory off the hot path","LLMs run once per fix to propose rules; every scan is deterministic"],
  ["Attestations as OCI referrers","per-artifact in-toto signal stored next to the image, checked by Kyverno at deploy"],
  ["One API for every team","REST + gRPC answers: builds, dependencies, owners, admission"]].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("");
-$("#scalenote").innerHTML=D.scale_oss?`Large open-source repositories (CI, 4 cores): ${D.scale_oss.repos} repos, ${fmt(D.scale_oss.lines)} lines in ${D.scale_oss.cold_seconds}s.`:
+$("#scalenote").innerHTML=D.scale_oss?`<b>On large open-source repositories</b> (GitHub Actions, 4 cores): ${esc(D.scale_oss.repositories.map(r=>r.split("/")[1]).join(", "))}: <b>${fmt(D.scale_oss.lines)} lines</b> in ${fmt(D.scale_oss.files)} files, cold scan ${Math.round(D.scale_oss.cold_seconds)} s; re-scan after ${D.scale_oss.incremental_changed_files} files change: <b>${D.scale_oss.incremental_seconds} s</b>; from cache: ${D.scale_oss.warm_seconds} s. Raw matches there are not counted as vulnerabilities.`:
  `CI runs the same benchmark on large open-source repositories (Kubernetes, Django, Spring Framework, Moby, Airflow, Terraform, Elasticsearch, Home Assistant) on a 4-core runner; those numbers appear here after the first run.`;}
 
 /* console */

@@ -1,0 +1,25 @@
+{
+  "repos": 8,
+  "files": 57333,
+  "lines": 11197767,
+  "rules": 79,
+  "workers": 4,
+  "cold_seconds": 371.9,
+  "files_per_second": 154.2,
+  "lines_per_second": 30110,
+  "warm_seconds": 7.82,
+  "incremental_changed_files": 573,
+  "incremental_seconds": 11.94,
+  "repositories": [
+    "kubernetes/kubernetes",
+    "django/django",
+    "spring-projects/spring-framework",
+    "elastic/elasticsearch",
+    "moby/moby",
+    "apache/airflow",
+    "hashicorp/terraform",
+    "home-assistant/core"
+  ],
+  "source": "GitHub Actions run 51840928544, job scale-oss (ubuntu-latest, 4 cores), shallow clones",
+  "note": "Raw rule matches are not reported as vulnerabilities; this run measures throughput and caching."
+}
