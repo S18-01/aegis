@@ -305,13 +305,36 @@ section{padding:96px 0}
 #tour .tp{height:3px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}#tour .tp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vi,#9b7bff),var(--au))}
 #tourx{position:absolute;top:12px;right:12px;border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:5px 10px;font:12px inherit;font-family:inherit;cursor:pointer}
 .tourhl{outline:2px solid var(--au);outline-offset:8px;border-radius:16px;transition:outline-color .3s}
+
+/* main / deep split */
+.links .nm,.links .nd{display:contents}body:not(.deep) .links .nd{display:none}body.deep .links .nm{display:none}
+body.main .deep-s{display:none}
+body.deep .hero,body.deep .main-s,body.deep .deep-s{display:none}body.deep .deep-s.cur{display:block}
+#deephead{display:none}body.deep #deephead{display:block;padding:100px 0 0}
+#deephead .dh{font-size:clamp(34px,4.4vw,56px);margin:10px 0 12px;max-width:none}#deephead .dsub{color:var(--mut);max-width:720px;font-size:16.5px}
+#dtabs{display:none;position:sticky;top:64px;z-index:20;background:rgba(6,5,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}body.deep #dtabs{display:block}
+.dtl{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.dtl::-webkit-scrollbar{display:none}
+.dtl a{flex:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.dtl a.on{background:var(--au);border-color:var(--au);color:#06050d}
+body.deep .deep-s{padding-top:40px}
+.dnav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.dnav a{font-weight:600;color:var(--au)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7bff,var(--au))}
+.endcard{text-align:center;border:1px solid var(--line2);border-radius:24px;padding:48px 24px;background:radial-gradient(ellipse at 50% 0,rgba(155,123,255,.16),transparent 70%)}
+.endcard h2{margin-bottom:12px}.endcard p{color:var(--mut);max-width:640px;margin:0 auto 24px}
+.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chap{min-height:64vh}.chap:last-child{min-height:86vh}
 </style>
 </head>
-<body>
+<body class="main">
 <nav><div class="wrap"><a class="logo" href="#"><i></i>Variantry</a>
-<div class="links"><a href="./lab.html" style="color:var(--au)">Live lab</a><a href="#quick">Story</a><a href="#impact">Impact</a><a href="#solves">Solves</a><a href="#incident">Incident</a><a href="#system">System</a><a href="#ai">AI</a><a href="#console">Fix → rule</a><a href="#real">Real-world</a><a href="#limits">Limits</a><a class="gh" href="https://github.com/S18-01/variantry">GitHub ↗</a></div></div></nav>
+<div class="links"><span class="nm"><a href="./lab.html" style="color:var(--au)">Live lab</a><a href="#quick">Story</a><a href="#impact">Impact</a><a href="#incident">Incident</a><a href="#solves">Solves</a><a href="./deep.html">Deep dive →</a></span><span class="nd"><a href="./index.html">← Overview</a><a href="./lab.html" style="color:var(--au)">Live lab</a></span><a class="gh" href="https://github.com/S18-01/variantry">GitHub ↗</a></div></div></nav>
 
 <div id="tour" aria-live="polite"><div class="tt"></div><div class="tp"><i></i></div><button id="tourx">Stop tour ✕</button></div>
+<div id="prog"><i></i></div>
+<div id="deephead"><div class="wrap"><div class="eyebrow">Deep dive for engineers</div><h1 class="dh">How Variantry works, <em>in detail.</em></h1><p class="dsub">Architecture, AI evaluation, benchmarks, scale and the fleet controls. One topic at a time; every number is reproducible from the repo.</p></div></div>
+<div id="dtabs"><div class="wrap"><div class="dtl" role="tablist"><a href="#system">System</a><a href="#ai">AI agents</a><a href="#console">Fix → rule</a><a href="#real">Real-world</a><a href="#scale">Scale</a><a href="#triage">Triage</a><a href="#fleet">Fleet</a><a href="#exposure">Exposure</a><a href="#ask">Ask</a><a href="#proof">Proof</a><a href="#limits">Limits</a><a href="#run">Run it</a><a href="#glossary">Glossary</a></div></div></div>
 <header class="hero">
 <canvas id="hero3d" aria-hidden="true"></canvas>
 <div id="herocap" aria-hidden="true"><div class="hcs"><span data-s="0"><i>1</i>A security fix lands in one file</span><span data-s="1"><i>2</i>AI turns it into a rule, checks prove it</span><span data-s="2"><i>3</i>A scan sweeps all company code</span><span data-s="3"><i>4</i>Every copy is found and blocked</span></div><div class="cnt"></div></div>
@@ -328,10 +351,10 @@ section{padding:96px 0}
 
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-<section id="quick"><div class="wrap">
+<section id="quick" class="main-s"><div class="wrap">
 <div class="eyebrow reveal">Variantry in 60 seconds · scroll the story</div>
 <h2 class="reveal">The same bug usually lives in many places. <em>Variantry finds all of them.</em></h2>
-<p class="qprob reveal">When a security bug is fixed, <b>copies of the same mistake often remain</b> in other code across the company, written a little differently each time. Today security engineers hunt for them by hand, one at a time. Variantry automates that hunt.</p>
+<p class="qprob reveal">Scroll through five short chapters: the problem, the fix, the hunt, the cleanup and the gate.</p>
 <div class="story" id="story">
  <div class="stage"><canvas id="story3d" aria-hidden="true"></canvas>
   <div class="chips"><span data-c="0">Problem</span><span data-c="1">Fix</span><span data-c="2">Hunt</span><span data-c="3">Cleanup</span><span data-c="4">Gate</span></div>
@@ -345,29 +368,9 @@ section{padding:96px 0}
   <article class="chap" data-c="4"><span class="cn">5 · The gate</span><h3>Only proven builds reach production.</h3><p>Every build carries a signed record of exactly what went into it. At deploy time the admission gate checks that record: the signed, clean build goes through, and a tampered one is stopped.</p><div class="kv"><b>5 of 5</b> tampering types in the live lab are caught</div></article>
  </div>
 </div>
-<div class="qwhy reveal">
- <div><b>AI proposes, code proves</b>No AI answer is used until a deterministic check confirms it, so a wrong or tricked model can't cause harm.</div>
- <div><b>Proof travels with the software</b>Every build carries a signed record of exactly what went into it, checked before deploy.</div>
- <div><b>Measured, not claimed</b>Tested on 943 real GitHub security fixes and 11 million lines of open-source code.</div>
-</div>
-<details class="gloss reveal"><summary>Words used on this page, explained simply</summary><dl>
-<dt>Security advisory</dt><dd>A public notice that a bug was found and fixed, for example on GitHub.</dd>
-<dt>Rule / detector</dt><dd>A pattern that finds code containing the same mistake.</dd>
-<dt>Variant</dt><dd>Another copy of the same bug, often written slightly differently.</dd>
-<dt>Triage</dt><dd>Deciding whether a scanner alert is real, and who should fix it.</dd>
-<dt>Gate</dt><dd>An automatic test a rule must pass before it is used.</dd>
-<dt>Prompt injection</dt><dd>Text hidden in code that tries to trick the AI into doing something else.</dd>
-<dt>SBOM</dt><dd>The ingredients list of an app: the packages it says it contains.</dd>
-<dt>Provenance (SLSA)</dt><dd>A signed record of what actually went into a build and where it was built. SLSA is the industry standard for it.</dd>
-<dt>Attestation</dt><dd>A signed statement about a build, such as "scanned, no open issues".</dd>
-<dt>Admission control</dt><dd>A check at deploy time that blocks apps without valid proof.</dd>
-<dt>Reachability</dt><dd>Whether an app's code can actually reach the vulnerable function.</dd>
-<dt>VEX</dt><dd>A note saying a known vulnerability does not affect a product, with the reason.</dd>
-<dt>CodeQL</dt><dd>GitHub's code-analysis engine. Variantry can export its rules to it.</dd>
-</dl></details>
 </div></section>
 
-<section id="impact"><div class="wrap">
+<section id="impact" class="main-s"><div class="wrap">
 <div class="eyebrow reveal">What changes for a security team</div>
 <h2 class="reveal">Flip the switch. <em>See the difference.</em></h2>
 <p class="short reveal"><b>In short:</b> the same five daily problems, without Variantry and with it. Every "with" number is measured in this repo.</p>
@@ -381,7 +384,16 @@ section{padding:96px 0}
 </div>
 </div></section>
 
-<section id="solves"><div class="wrap">
+<section id="incident" class="main-s"><div class="wrap">
+<div class="eyebrow reveal">Live incident simulator</div>
+<h2 class="reveal">A vulnerability just dropped. <em>Are we affected?</em></h2>
+<p class="short reveal"><b>In short:</b> pick a package and announce the advisory. Variantry checks every service's signed build record and shows who really needs to act. This runs on the real exposure results for the 8-service sample fleet.</p>
+<div class="inc reveal">
+ <div class="incbar"><div class="pk" id="incpk"></div><button class="btn p" id="incgo">Announce it ⚡</button></div>
+ <div class="inclog" id="inclog"><div class="idle">Choose a package, then tap <b>Announce it</b>.</div></div>
+</div>
+</div></section>
+<section id="solves" class="main-s"><div class="wrap">
 <div class="eyebrow reveal">Problems it solves</div>
 <h2 class="reveal">Built for the questions a supply-chain security team <em>asks every day.</em></h2>
 <div class="solve reveal">
@@ -394,17 +406,17 @@ section{padding:96px 0}
 </div>
 </div></section>
 
-<section id="incident"><div class="wrap">
-<div class="eyebrow reveal">Live incident simulator</div>
-<h2 class="reveal">A vulnerability just dropped. <em>Are we affected?</em></h2>
-<p class="short reveal"><b>In short:</b> pick a package and announce the advisory. Variantry checks every service's signed build record and shows who really needs to act. This runs on the real exposure results for the 8-service sample fleet.</p>
-<div class="inc reveal">
- <div class="incbar"><div class="pk" id="incpk"></div><button class="btn p" id="incgo">Announce it ⚡</button></div>
- <div class="inclog" id="inclog"><div class="idle">Choose a package, then tap <b>Announce it</b>.</div></div>
+<section id="next" class="main-s"><div class="wrap">
+<div class="endcard reveal">
+ <h2>See it work. <em>Then go deeper.</em></h2>
+ <p>Run the real engine in your browser, take the guided tour, or open the engineering deep dive: architecture, AI evaluation, benchmarks, scale and every number on this site.</p>
+ <div class="endbtns"><a class="btn p" href="./lab.html">Try the live lab →</a><button class="btn tourb" onclick="document.getElementById('tourgo').click()">▶ 60-second tour</button><a class="btn" href="./deep.html">Deep dive for engineers →</a><a class="btn" href="https://github.com/S18-01/variantry">GitHub ↗</a></div>
 </div>
 </div></section>
 
-<section id="system"><div class="wrap">
+
+
+<section id="system" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">00 · The system</div>
 <h2 class="reveal">One loop from <em>"a fix landed"</em> to <em>"it can't ship anywhere."</em></h2>
 <p class="short reveal"><b>In short:</b> Variantry is one pipeline: it learns from a fix, finds every copy of the bug, and stops unsafe builds from shipping. Hover or tap a box to see what that step does.</p>
@@ -414,7 +426,7 @@ section{padding:96px 0}
 </div></section>
 
 
-<section id="ai" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="ai" class="deep-s" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">01 · Where the models work</div>
 <h2 class="reveal">Four LLM agents. <em>None of them is trusted.</em></h2>
 <p class="short reveal"><b>In short:</b> AI does the thinking, but it is never taken at its word. Every AI answer is checked by code before it is used.</p>
@@ -424,7 +436,7 @@ section{padding:96px 0}
 <p class="note reveal" id="ainote"></p>
 </div></section>
 
-<section id="scale" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="scale" class="deep-s" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">01b · Built for thousands of repositories</div>
 <h2 class="reveal">Real code, at fleet scale. <em>Seconds per push.</em></h2>
 <p class="short reveal"><b>In short:</b> Fast enough for a whole company: millions of lines of code, and a re-check after each change takes seconds.</p>
@@ -437,7 +449,7 @@ section{padding:96px 0}
 <p class="note reveal" id="scalenote"></p>
 </div></section>
 
-<section id="console"><div class="wrap">
+<section id="console" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">02 · Patch-to-detector</div>
 <h2 class="reveal">Watch a fix become a rule, <em>or get rejected trying.</em></h2>
 <p class="short reveal"><b>In short:</b> Pick a fix and watch its candidate rules get tested. Only rules that catch the bug, and nothing else, are kept.</p>
@@ -457,7 +469,7 @@ section{padding:96px 0}
 </div>
 </div></section>
 
-<section id="real"><div class="wrap">
+<section id="real" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">03 · Measured on real advisories, not curated cases</div>
 <h2 class="reveal">943 real fixes. <em>Scored without curating anything.</em></h2>
 <p class="short reveal"><b>In short:</b> Tested on 943 real security fixes from GitHub, not hand-picked examples.</p>
@@ -470,7 +482,7 @@ section{padding:96px 0}
 <p class="note reveal" id="rbnote"></p>
 </div></section>
 
-<section id="triage" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="triage" class="deep-s" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">04 · Triage the scanners you already run</div>
 <h2 class="reveal">Less manual triage, <em>and nothing real thrown away.</em></h2>
 <p class="short reveal"><b>In short:</b> Scanners raise many false alarms. Variantry checks each alert for evidence and sends real issues to the right team, so people review less.</p>
@@ -480,7 +492,7 @@ section{padding:96px 0}
 <div class="queue reveal" id="queue"></div><button class="more-btn" id="qmore"></button>
 </div></section>
 
-<section id="fleet"><div class="wrap">
+<section id="fleet" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">05 · Build provenance → assurance signal → admission</div>
 <h2 class="reveal">Every service carries proof. <em>No clean proof, no deploy.</em></h2>
 <p class="short reveal"><b>In short:</b> Every app gets a signed record of exactly what went into it. Apps without a clean record are not allowed to deploy.</p>
@@ -489,7 +501,7 @@ section{padding:96px 0}
 <div class="panel sdetail reveal" id="sdet"></div>
 </div></section>
 
-<section id="exposure"><div class="wrap">
+<section id="exposure" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">06 · Fleet-wide exposure</div>
 <h2 class="reveal">"Who ships this?" <em>Answered from the build, not the SBOM.</em></h2>
 <p class="short reveal"><b>In short:</b> When a new vulnerability is announced, it shows in seconds which apps really use the affected code, and who owns them.</p>
@@ -501,7 +513,7 @@ section{padding:96px 0}
 <p class="note reveal" id="exnote"></p>
 </div></section>
 
-<section id="ask" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="ask" class="deep-s" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">07 · Ask any service</div>
 <h2 class="reveal">What went in, where it came from, <em>who owns the fix.</em></h2>
 <p class="short reveal"><b>In short:</b> Ask in plain English, like “can payments deploy?”, and get an answer backed by evidence, not guesses.</p>
@@ -510,7 +522,7 @@ section{padding:96px 0}
   <div class="panel ans"><div class="route" id="aroute"></div><div class="bubble" id="atext"></div><div class="box"><h5>Evidence <span id="aep"></span></h5><pre class="json" id="aev"></pre></div></div></div>
 </div></section>
 
-<section id="proof" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<section id="proof" class="deep-s" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
 <div class="eyebrow reveal">08 · Proof · inputs, targets and models change</div>
 <h2 class="reveal">Reliable when the code, the language <em>or the model changes.</em></h2>
 <p class="short reveal"><b>In short:</b> It keeps working when code is rewritten, the language changes, or a different AI model is used.</p>
@@ -526,7 +538,7 @@ section{padding:96px 0}
 <p class="note reveal" id="proofnote"></p>
 </div></section>
 
-<section id="limits"><div class="wrap">
+<section id="limits" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">Honest limits &amp; what's next</div>
 <h2 class="reveal">What it doesn't do yet. <em>And what comes next.</em></h2>
 <div class="limits reveal">
@@ -538,7 +550,27 @@ section{padding:96px 0}
 </div>
 </div></section>
 
-<section id="run"><div class="wrap">
+<section id="glossary" class="deep-s"><div class="wrap">
+<div class="eyebrow reveal">Glossary</div>
+<h2 class="reveal">Words used on this site, <em>explained simply.</em></h2>
+<details class="gloss reveal" open><summary>Words used on this page, explained simply</summary><dl>
+<dt>Security advisory</dt><dd>A public notice that a bug was found and fixed, for example on GitHub.</dd>
+<dt>Rule / detector</dt><dd>A pattern that finds code containing the same mistake.</dd>
+<dt>Variant</dt><dd>Another copy of the same bug, often written slightly differently.</dd>
+<dt>Triage</dt><dd>Deciding whether a scanner alert is real, and who should fix it.</dd>
+<dt>Gate</dt><dd>An automatic test a rule must pass before it is used.</dd>
+<dt>Prompt injection</dt><dd>Text hidden in code that tries to trick the AI into doing something else.</dd>
+<dt>SBOM</dt><dd>The ingredients list of an app: the packages it says it contains.</dd>
+<dt>Provenance (SLSA)</dt><dd>A signed record of what actually went into a build and where it was built. SLSA is the industry standard for it.</dd>
+<dt>Attestation</dt><dd>A signed statement about a build, such as "scanned, no open issues".</dd>
+<dt>Admission control</dt><dd>A check at deploy time that blocks apps without valid proof.</dd>
+<dt>Reachability</dt><dd>Whether an app's code can actually reach the vulnerable function.</dd>
+<dt>VEX</dt><dd>A note saying a known vulnerability does not affect a product, with the reason.</dd>
+<dt>CodeQL</dt><dd>GitHub's code-analysis engine. Variantry can export its rules to it.</dd>
+</dl></details>
+</div></section>
+
+<section id="run" class="deep-s"><div class="wrap">
 <div class="eyebrow reveal">09 · Run it</div>
 <h2 class="reveal">Every number on this page is <em>reproducible.</em></h2>
 <p class="short reveal"><b>In short:</b> Every number on this page can be regenerated from the code in the repo.</p>
@@ -835,6 +867,24 @@ curl -XPOST localhost:8088/v1/ask -d '{"question":"can payments-go deploy?"}'
 tools/regenerate.sh                                     <span class="c"># every number on this page</span>`;
 $("#copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#cmds").innerText);$("#copy").textContent="copied"};
 
+
+/* ---------- progress bar, main/deep routing ---------- */
+{
+  const bar=$("#prog i");const pr=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"};addEventListener("scroll",pr,{passive:true});pr();
+  const B=document.body.classList;
+  if(B.contains("main")){document.querySelectorAll('a[href^="#"]').forEach(a=>{const el=document.getElementById(a.getAttribute("href").slice(1));if(el&&el.classList.contains("deep-s"))a.href="./deep.html"+a.getAttribute("href")})}
+  if(B.contains("deep")){
+    const secs=[...document.querySelectorAll(".deep-s")],tabs=[...document.querySelectorAll(".dtl a")];
+    secs.forEach((s,i)=>{const p=secs[i-1],n=secs[i+1],nm=x=>(tabs.find(t=>t.getAttribute("href")==="#"+x.id)||{}).textContent||x.id;const d=document.createElement("div");d.className="wrap dnav";d.innerHTML=(p?`<a href="#${p.id}">← ${nm(p)}</a>`:"<span></span>")+(n?`<a href="#${n.id}">${nm(n)} →</a>`:`<a href="./index.html">Back to overview →</a>`);s.appendChild(d)});
+    const show=(id,scroll)=>{const s=secs.find(x=>x.id===id)||secs[0];secs.forEach(x=>x.classList.toggle("cur",x===s));tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+s.id));
+      s.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));
+      const tb=tabs.find(t=>t.classList.contains("on"));tb&&tb.scrollIntoView({block:"nearest",inline:"center"});
+      requestAnimationFrame(()=>dispatchEvent(new Event("resize")));
+      if(scroll){const y=$("#dtabs").offsetTop-64;if(scrollY>y)scrollTo({top:y})}};
+    addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+    history.scrollRestoration="manual";show(location.hash.slice(1),false);setTimeout(()=>scrollTo(0,0),0);
+  }
+}
 /* ---------- scroll story progress ---------- */
 {
   const chaps=[...document.querySelectorAll(".chap")],chips=[...document.querySelectorAll(".story .chips span")];
@@ -891,7 +941,7 @@ $("#copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#c
    [()=>{to("#impact");window.IMPACT&&IMPACT(0);setTimeout(()=>window.IMPACT&&IMPACT(1),2600)},"What changes for the team: days of manual hunting become minutes, and 92% of alerts need no human.",6000],
    [()=>to("#solves"),"It answers the daily questions: is this build genuine, should it deploy, are we affected, can we trust the AI?",5000],
    [()=>{to("#incident");setTimeout(()=>window.INCIDENT&&INCIDENT(),900)},"Live incident: an advisory drops, and within seconds we know which services really need to act.",7000],
-   [()=>to("#console"),"Under the hood: watch a real fix turn into rules. Bad rules are rejected at the gate that caught them.",5000],
+   [()=>to("#next"),"Want the details? The engineering deep dive covers architecture, AI evaluation, benchmarks and scale.",5000],
    [()=>to(".hero",200),"That's Variantry. Try the live lab to run the real engine in your browser.",4000]];
   const total=steps.reduce((a,s)=>a+s[2],0);
   const stop=()=>{run++;box.classList.remove("on")};

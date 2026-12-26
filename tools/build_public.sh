@@ -6,6 +6,7 @@ python3 tools/build_site.py
 python3 tools/build_lab.py
 mkdir -p public
 cp site/index.html site/lab.html site/og.jpg public/
+python3 tools/split_pages.py
 [ -x tools/build_3d.sh ] && tools/build_3d.sh || echo "3D bundle skipped (keeps committed public/v3d.js)"
 cat > public/_headers <<'H'
 /*
