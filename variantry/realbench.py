@@ -92,7 +92,7 @@ def main(argv=None):
     prop = None
     if a.model:
         from .llm import Budget, OpenAICompatClient, Proposer
-        prop = Proposer(OpenAICompatClient.from_env(), str(ROOT / "results" / "audit-realbench.jsonl"), Budget(max_calls=len(cases) * 3 + 5)  # first proposal + up to 2 repair rounds per case)
+        prop = Proposer(OpenAICompatClient.from_env(), str(ROOT / "results" / "audit-realbench.jsonl"), Budget(max_calls=len(cases) * 3 + 5))  # first proposal + up to 2 repair rounds per case
     rows, errors = [], []
     t1 = time.time()
     for i, c in enumerate(cases, 1):
