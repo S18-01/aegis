@@ -37,7 +37,7 @@ for row in base["cases"]:
 models = []
 for f in sorted(glob.glob(str(R / "*.json"))):
     name = Path(f).stem
-    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale", "prov", "exposure", "realbench", "symbols", "rb-", "ai-run")):
+    if name in ("baseline", "fleet", "pack", "metamorphic", "admission") or name.startswith(("real-", "fleet", "triage", "att-", "codeql", "autofix", "scale", "prov", "exposure", "realbench", "symbols", "rb-", "ai-run", "ai-results")):
         continue
     d = j(f)
     if "metrics" in d and d.get("config", {}).get("model"):
@@ -109,6 +109,7 @@ data["ai"] = {"base_recall": base["metrics"]["variant_recall"], "model_recall": 
               "why": ({"advisory": why["advisory"], "package": why["package"].split("/", 1)[1], "summary": why["summary"],
                        "changed": len(why["derivation"]["changed"]), "symbols": why["derivation"]["symbols"],
                        "path": why["candidate_path"]} if why else None)}
+data["ai_results"] = j(R / "ai-results.json") if (R / "ai-results.json").exists() else None
 data["prov"] = {p.stem[6:]: j(p) for p in sorted(R.glob("provv-*.json")) if not p.stem.startswith("provv-shared")}
 data["prov_shared"] = j(R / "provv-shared-runner-checkout-api.json") if (R / "provv-shared-runner-checkout-api.json").exists() else None
 ex = j(R / "exposure-sweep.json") if (R / "exposure-sweep.json").exists() else None

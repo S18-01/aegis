@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Variantry: LLM agents that turn security fixes into verified detectors">
+<meta property="og:description" content="One fix, every instance. Python, Go and Java, signed SLSA provenance and admission control, and a live in-browser lab.">
+<meta property="og:image" content="https://variantry.pages.dev/og.jpg">
+<meta property="og:url" content="https://variantry.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
 <title>Variantry · One fix. Every instance.</title>
 <meta name="description" content="Variantry turns every security fix into a verified detector across Python, Go and Java, triages the scanners you already run, and only lets software ship with a clean, signed assurance signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +31,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav .links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--mut)}
 nav .links a:hover{color:var(--txt)}
 .gh{display:inline-flex;align-items:center;border:1px solid var(--line2);padding:9px 16px;border-radius:999px;color:var(--txt)!important}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:104px 0 56px;box-sizing:border-box;
  background:radial-gradient(ellipse 55% 65% at 74% 50%,rgba(155,123,255,.16),transparent 70%),radial-gradient(ellipse 40% 40% at 18% 85%,rgba(255,200,87,.06),transparent 70%)}
 #hero3d{position:absolute;top:12%;right:2%;width:44%;height:76%}
 .hero .wrap{position:relative;z-index:2;width:100%}
@@ -221,6 +226,7 @@ section{padding:96px 0}
 <h1>One fix.<br><em>Every instance.</em></h1>
 <p class="lede">LLM agents read every security fix and <b>write the detector</b>, <b>map each advisory to the functions it makes vulnerable</b>, and <b>triage findings with tools</b>. A deterministic gate proves every model output before it counts, and software ships only with a <b>clean, signed assurance signal</b>.</p>
 <div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><a class="btn" href="#ai">How the models work ↓</a><a class="btn s" href="https://github.com/S18-01/variantry">View source</a></div>
+<a href="https://github.com/S18-01/Variantry/actions/workflows/ci.yml" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:12.5px var(--m);color:var(--mut)"><img src="https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20" onerror="this.remove()"> tests, model evals, signed release &amp; large-repo scale run in GitHub Actions</a>
 <div class="stats" id="kpis"></div>
 </div>
 <div class="scroll">SCROLL</div>
@@ -371,21 +377,21 @@ const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-t
 $("#marq").innerHTML=mq.concat(mq).map(x=>`<span>${x}</span>`).join("");
 
 /* ai */
-if(D.ai){const A=D.ai,mv=(x,f)=>x==null?'<span style="color:var(--am)">pending model run</span>':f(x);
+if(D.ai){const AR=D.ai_results,A=D.ai,mv=(x,f)=>x==null?'<span style="color:var(--am)">pending model run</span>':f(x);
  const cards=[
   {k:"Agent 1 · rule writer",h:"Fix → detector",p:"Reads the fix diff and writes rules for the whole API family and every unsafe value. For logic bugs it writes missing-guard rules: the sink without the check the fix added, plus every equivalent check.",g:"Gate: must hit the vulnerable code, miss the fix, stay quiet on a real corpus. Additive only: the model can't remove a baseline rule.",
-   m:[`baseline ${(100*A.base_recall).toFixed(1)}% held-out recall`,mv(A.model_recall,x=>`model ${(100*x).toFixed(1)}%`),`injection ${A.injection}`]},
+   m:[`baseline ${(100*A.base_recall).toFixed(1)}% held-out recall`,AR?`3 local models (1.5B–3B): +0 recall vs same-run baseline; ${AR.rule_writer.models.reduce((a,m)=>a+m.gate_rejected,0)} bad rules rejected`:'model run not loaded',`injection ${A.injection}`]},
   {k:"Agent 2 · vulnerable-API mapper",h:"Advisory → functions",p:"Advisories name a package, not the vulnerable functions. Variantry diffs the real fix commit, lifts changed functions to the public API through the package's own call graph, and the model picks the entry points that actually expose the bug.",g:"Guardrail: the model may only choose lifted candidates (each with a verified call path) or symbols that exist in the package. Invented names are dropped and logged.",
-   m:[`${A.sym.derived}/${A.sym.advisories} fleet advisories derived from fix commits`,mv(A.sym_model,x=>`model kept ${x.kept}, dropped ${x.dropped}`)]},
+   m:[`${A.sym.derived}/${A.sym.advisories} fleet advisories derived from fix commits`,AR?`${AR.mapper_example.package}: model narrowed ${AR.mapper_example.candidates} candidates to ${AR.mapper_example.kept.length}`:'model run not loaded']},
   {k:"Agent 3 · triage agent",h:"Finding → verdict",p:"Investigates each ambiguous finding with tools: entry points, callers, function source, argument flow. Closes nothing it can't prove.",g:"Validator: every verdict must cite tool output, agree with the call graph, and point to real sanitizing code (not comments).",
-   m:[`baseline ${A.triage_det}`,mv(A.triage_model,x=>`model ${x}`)]},
+   m:[`baseline ${A.triage_det}`,AR?`validator rejected ${AR.triage_agent.model_verdicts_rejected}/${AR.triage_agent.cases} model verdicts; wrong closures ${AR.triage_agent.wrong_definite_deterministic} → ${AR.triage_agent.wrong_definite_with_agent}`:'model run not loaded']},
   {k:"Agent 4 · ask router",h:"Question → evidence",p:"Routes plain-language questions (\"which services ship pyyaml below 5.4?\") to a fixed set of tools over the signed artifacts.",g:"Its pick is checked against the tool list and service names; the answer is rendered from evidence, never from model memory.",m:["REST · gRPC · Ask"]}];
  $("#aigrid").innerHTML=cards.map(c=>`<div class="aic"><div class="k">${c.k}</div><h4>${c.h}</h4><p>${esc(c.p)}</p><div class="g">${esc(c.g)}</div><div class="m">${c.m.map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
  const w=A.why;
  $("#aiwhy").innerHTML=w?`<div><b>${esc(w.advisory)}</b> in ${esc(w.package)} (${esc(w.summary)}). The fix commit changed ${w.changed} functions; lifting them through PyYAML's call graph gives <code>${esc(w.symbols.join(", "))}</code>.</div>
   <div class="chain"><span class="nd">plugin-host</span>${w.path.map(c=>`<span class="ar">→</span><span class="nd">${esc(c)}</span>`).join("")}</div>
   <div style="color:var(--mut)">So deterministically, plugin-host reaches the changed code through <code>yaml.safe_load</code>. But this advisory is about FullLoader: <code>safe_load</code> only shares helper code with the fix. A shared helper isn't proof, so Variantry records a <b>candidate path</b>, not an exposure, and asks the model which entry points expose the bug. Only a model answer that passes the guardrail can turn it into "exposed".</div>`:"";
- $("#ainote").innerHTML=A.model_name?`Model results: ${esc(A.model_name)}, run with <code>scripts/ai_eval.sh</code>.`:`Model numbers fill in from <code>scripts/ai_eval.sh</code> (Ollama on a laptop, or any OpenAI-compatible endpoint) and the CI jobs. Until then, cards show the no-model baseline, measured here.`;}
+ $("#ainote").innerHTML=AR?`<b>Measured with real models</b> (Ollama in GitHub Actions; ${esc(AR.source.split('(')[0].trim())}): small local models (1.5B–3B) proposed rules and verdicts, and the deterministic checks rejected the bad ones, so recall never dropped below the same-run baseline and the agent closed no real bug by mistake. They didn't add recall either: the guardrails make it safe to swap in a stronger model and measure it with the same harness (<code>scripts/ai_eval.sh</code>, any OpenAI-compatible endpoint).`:`Model numbers come from <code>scripts/ai_eval.sh</code> and the CI jobs.`;}
 
 /* scale */
 {const S2=D.scale,fmt=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n);
@@ -452,7 +458,7 @@ if(D.realbench){const M=D.realbench.metrics,T=M.temporal,pc=x=>(100*x).toFixed(1
  $("#rbcaught").innerHTML=D.realbench.caught.length?D.realbench.caught.slice(0,6).map(c=>`<div><span class="tag t-ok">caught</span> <a class="mono" href="${esc(c.reference)}" target="_blank" rel="noopener">${esc(c.caught)}</a> <span style="color:var(--mut)">${esc(c.lang)} · ${esc(c.cwe)} · ${esc(c.file.split("/").pop())}</span><div style="color:var(--mut);font-size:12.5px;margin-top:3px">rule on <code>${esc(c.call||c.rule)}</code>, learned from ${esc(c.learned_from)} (${esc(c.learned_cwe)}), a different project</div></div>`).join(""):
   `<div style="color:var(--mut)">No later advisory was caught by an earlier rule in this sample (${T.test_api_misuse} API-misuse advisories in the test period). Reported as measured.</div>`;
  const sd=typeof T.split_date==="object"?Object.entries(T.split_date).map(([l,d])=>`${l} ${d.slice(0,10)}`).join(", "):String(T.split_date||"").slice(0,10);
- $("#rbnote").innerHTML=`Split per language at 70% by publish date (${esc(sd)}): rules learned from ${T.train_advisories} earlier advisories, tested on ${T.test_advisories} later ones in other projects. On real fixes the gate alone was too permissive: a refactor removes ordinary calls (Queue.add, ValueError) and a rule on them separates vulnerable from fixed. So every rule is tiered: a general rule must target a known sink or a security-relevant parameter; the rest are kept only as project-local regression guards. ${T.fires_on_fixed_code} later advisories still had a rule firing on their fixed code. Rules from one project's fix rarely predict another project's next bug (${T.caught_api_misuse} of ${T.test_api_misuse} later API-misuse advisories); their job is variant analysis inside the codebase that was fixed and regression guards. ${M.errors} of ${M.all.files} cases crashed the pipeline and count as failures. Deterministic run; the model-proposer run is a CI job.`;}
+ $("#rbnote").innerHTML=`Split per language at 70% by publish date (${esc(sd)}): rules learned from ${T.train_advisories} earlier advisories, tested on ${T.test_advisories} later ones in other projects. On real fixes the gate alone was too permissive: a refactor removes ordinary calls (Queue.add, ValueError) and a rule on them separates vulnerable from fixed. So every rule is tiered: a general rule must target a known sink or a security-relevant parameter; the rest are kept only as project-local regression guards. ${T.fires_on_fixed_code} later advisories still had a rule firing on their fixed code. Rules from one project's fix rarely predict another project's next bug (${T.caught_api_misuse} of ${T.test_api_misuse} later API-misuse advisories); their job is variant analysis inside the codebase that was fixed and regression guards. ${M.errors} of ${M.all.files} cases crashed the pipeline and count as failures. Deterministic run shown; with a 3B model on a 150-file slice the gate again kept noise flat (1 of 42 fixed files), and model recall on real fixes is re-measured by the <code>real-fixes</code> CI job.`;}
 
 /* triage */
 const VT={exploitable:["t-ex","exploitable"],needs_review:["t-rv","needs review"],not_exploitable:["t-ok","closed"]};
@@ -617,7 +623,7 @@ const first=document.querySelector('#archsvg .nd[data-k="gate"]');first&&first.d
 $("#cmds").innerHTML=`<span class="c"># fix → proven rules, in three languages</span>
 python -m variantry derive bench/cases/java-xxe.json
 python -m variantry eval --out results/baseline.json        <span class="c"># + injection suite</span>
-./scripts/laptop_eval.sh                                <span class="c"># same, with a local model</span>
+./scripts/ai_eval.sh                                    <span class="c"># every LLM agent vs. baseline, local model</span>
 
 <span class="c"># triage the scanners you already run</span>
 python -m variantry.ingest examples/fleet scans/*.sarif --out ingest.json

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 python3 tools/build_site.py
 python3 tools/build_lab.py
 mkdir -p public
-cp site/index.html site/lab.html site/glx.js public/
+cp site/index.html site/lab.html site/glx.js site/og.jpg public/
 cat > public/_headers <<'H'
 /*
   X-Content-Type-Options: nosniff

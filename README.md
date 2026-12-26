@@ -1,5 +1,7 @@
 # Variantry
 
+[![CI](https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg)](https://github.com/S18-01/Variantry/actions/workflows/ci.yml) · **[Live site](https://variantry.pages.dev/)** · **[Live lab](https://variantry.pages.dev/lab.html)**
+
 **A security fix lands once. Variantry's LLM agents find the same bug everywhere else, deterministic checks prove every answer, and nothing unproven reaches production.**
 
 **Live:** [overview](https://variantry.pages.dev/) · [**lab: run the engine in your browser**](https://variantry.pages.dev/lab.html) (Cloudflare Pages, deployed from `public/` on every push; rebuild it with `tools/build_public.sh`). The lab loads Variantry's own Python modules into WebAssembly (Pyodide): turn a fix into gated rules and scan code with them, screen prompt injection, tamper with signed SLSA provenance and watch verification fail, and ask which services ship a package. Nothing is sent to a server.
@@ -12,6 +14,8 @@
 | **Vulnerable-API mapper** (`variantry/symbols.py`) | Advisories name a package, not functions. The model reads the real fix commit and picks which public functions expose the bug. | It may only choose candidates that have a verified call path to a function the fix changed, or symbols that exist in the package; invented names are dropped. Only a validated answer can turn a candidate path into "exposed". | Deterministic lift through the package call graph |
 | **Triage agent** (`variantry/agent.py`) | Investigates findings with tools: entry points, callers, function source, argument flow. | Must cite tool output, agree with the call graph, and point to real sanitizing code before calling anything safe. | Deterministic reachability verdicts |
 | **Ask router** (`variantry/service.py`) | Routes plain-language questions to tools over the signed artifacts. | Its pick is checked against a fixed tool list; answers are rendered from evidence. | Rule-based router |
+
+**Measured with real models** (Ollama in GitHub Actions, `results/ai-results.json`): qwen2.5-coder 1.5B and 3B and llama3.2 3B all matched the same-run baseline's recall (+0) while the gate rejected 94 bad rules; 0 of 6 prompt injections changed a rule; the triage validator rejected 7 of 10 model verdicts and wrong closures went from 2 to 0. Small local models are safe here, not yet useful; the harness exists to measure a stronger one.
 
 Run every agent with a real model: `./scripts/ai_eval.sh` (Ollama on a laptop, or any OpenAI-compatible endpoint via `VARIANTRY_LLM_URL`/`VARIANTRY_LLM_KEY`). It writes model and baseline results side by side and zips them. CI runs the same with Ollama (`eval`, `triage-agent`, `real-fixes` jobs).
 

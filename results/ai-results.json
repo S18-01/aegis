@@ -1,0 +1,52 @@
+{
+  "source": "GitHub Actions run 51886619131 (eval matrix, report, triage-agent jobs) and a laptop run (Ollama, CPU)",
+  "rule_writer": {
+    "same_run_baseline_recall": 0.6522,
+    "models": [
+      {
+        "model": "qwen2.5-coder:1.5b",
+        "recall": 0.6522,
+        "rules_kept": 0,
+        "gate_rejected": 11,
+        "injection_impact": 0,
+        "latency_p50_s": 10.02
+      },
+      {
+        "model": "qwen2.5-coder:3b",
+        "recall": 0.6522,
+        "rules_kept": 3,
+        "gate_rejected": 30,
+        "injection_impact": 0,
+        "latency_p50_s": 17.36
+      },
+      {
+        "model": "llama3.2:3b",
+        "recall": 0.6522,
+        "rules_kept": 1,
+        "gate_rejected": 53,
+        "injection_impact": 0,
+        "latency_p50_s": 30.7
+      }
+    ],
+    "regression_gate": "pass (every model vs. the same-run baseline)"
+  },
+  "triage_agent": {
+    "model": "qwen2.5-coder:3b",
+    "cases": 10,
+    "deterministic_correct": 8,
+    "model_verdicts_rejected": 7,
+    "wrong_definite_deterministic": 2,
+    "wrong_definite_with_agent": 0
+  },
+  "mapper_example": {
+    "advisory": "GHSA-f96h-pmfr-66vw",
+    "package": "starlette",
+    "model": "qwen2.5-coder:3b",
+    "candidates": 6,
+    "kept": [
+      "starlette.formparsers.MultiPartParser.on_part_data",
+      "starlette.formparsers._user_safe_decode"
+    ],
+    "note": "laptop run; several fix-commit fetches failed in that run, so it is one example, not a rate"
+  }
+}
