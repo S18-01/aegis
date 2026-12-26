@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left
 .note{color:var(--mut);font-size:13.5px;margin-top:14px}
 footer{padding:40px 0;color:var(--mut);font-size:13px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.wrap{padding:0 18px}.links a:not(.gh){display:none}}
+.guide{border-left:3px solid var(--au);background:rgba(255,200,87,.06);border-radius:0 10px 10px 0;padding:11px 14px;margin-bottom:16px;font-size:14.5px;line-height:1.55}.guide b{color:var(--au);font-weight:600}
 </style>
 </head>
 <body>
@@ -73,6 +74,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 <header><div class="wrap">
 <div class="kicker">Live lab · nothing to install</div>
 <h1>Run the real engine. <em>In your browser.</em></h1>
+<p class="sub" style="color:var(--txt)">Four short demos of what Variantry does. Each runs the project\'s real code inside your browser, so nothing is sent anywhere. Wait for <b>Ready</b>, then pick a tab.</p>
 <p class="sub">This page loads Variantry's own Python modules (the same files as the repo) into Python compiled to WebAssembly. Your code never leaves your browser. Rules are derived, gated and matched here; signatures are checked here with the project's public key.</p>
 <div class="status" id="st"><b></b><span>Loading Python (Pyodide)…</span></div>
 </div></header>
@@ -87,6 +89,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 
 <!-- 1 -->
 <section class="pane on" id="p-fix">
+<div class="guide"><b>What you're seeing:</b> On the left is code with a security bug, on the right the same code after the fix. Tap <b>Derive and gate rules</b>: Variantry writes rules from the difference and tests each one. Kept rules must flag the buggy code and ignore the fixed code. Then scan other code to see the rules find new copies.</div>
 <div class="lbl"><span>Pick a real-style fix, or paste your own</span></div>
 <div class="chips" id="fixpresets"></div>
 <div class="grid" style="margin-top:14px">
@@ -106,6 +109,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 
 <!-- 2 -->
 <section class="pane" id="p-inj">
+<div class="guide"><b>What you're seeing:</b> Code can hide text meant to trick an AI, like “ignore your instructions”. Pick an example and tap <b>Screen it</b> to see Variantry catch the trick before any AI reads the code.</div>
 <div class="lbl"><span>Untrusted code the model would read: try to steer it</span></div>
 <div class="chips" id="injpresets"></div>
 <textarea id="injtxt" spellcheck="false" style="margin-top:14px"></textarea>
@@ -116,6 +120,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 
 <!-- 3 -->
 <section class="pane" id="p-prov">
+<div class="guide"><b>What you're seeing:</b> An app comes with a signed record of what went into its build. Tap <b>Verify as built</b> to see it pass, then try each tamper button: every change to the record, the package list or the signature is caught.</div>
 <div class="grid">
  <div class="panel">
   <div class="lbl"><span>Signed SLSA v1 provenance · checkout-api</span></div>
@@ -135,6 +140,7 @@ footer{padding:40px 0;color:var(--mut);font-size:13px}
 
 <!-- 4 -->
 <section class="pane" id="p-exp">
+<div class="guide"><b>What you're seeing:</b> Type a package name (for example pyyaml) to see which apps in a sample company actually use the vulnerable code, which only list it, and which team owns each one.</div>
 <div class="panel">
  <div class="row" style="margin-top:0">
   <input id="xpkg" list="xpkgs" placeholder="package, e.g. pyyaml" style="flex:1;min-width:200px"><datalist id="xpkgs"></datalist>
