@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Variantry: LLM agents that turn security fixes into verified detectors">
-<meta property="og:description" content="One fix, every instance. Python, Go and Java, signed SLSA provenance and admission control, and a live in-browser lab.">
+<meta property="og:description" content="One fix, every instance. Verified detectors, signed SLSA provenance and admission control, and a live in-browser lab.">
 <meta property="og:image" content="https://variantry.pages.dev/og.jpg">
 <meta property="og:url" content="https://variantry.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <title>Variantry · Deep dive for engineers</title>
-<meta name="description" content="Variantry turns every security fix into a verified detector across Python, Go and Java, triages the scanners you already run, and only lets software ship with a clean, signed assurance signal.">
+<meta name="description" content="Variantry turns every security fix into a verified detector across a company's code, triages the scanners you already run, and only lets software ship with a clean, signed assurance signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -339,9 +339,9 @@ body.deep .deep-s{padding-top:40px}
 <canvas id="hero3d" aria-hidden="true"></canvas>
 <div id="herocap" aria-hidden="true"><div class="hcs"><span data-s="0"><i>1</i>A security fix lands in one file</span><span data-s="1"><i>2</i>AI turns it into a rule, checks prove it</span><span data-s="2"><i>3</i>A scan sweeps all company code</span><span data-s="3"><i>4</i>Every copy is found and blocked</span></div><div class="cnt"></div></div>
 <div class="wrap">
-<span class="kicker"><b></b>LLM agents propose · deterministic checks prove · Python · Go · Java</span>
+<span class="kicker"><b></b>LLM agents propose · deterministic checks prove</span>
 <h1>One fix.<br><em>Every instance.</em></h1>
-<p class="lede">When a security bug is fixed in one place, <b>the same mistake often still exists in many other places</b>. Variantry's AI reads the fix, <b>writes a rule that finds every copy</b> across a company's Python, Go and Java code, and automatic checks <b>prove each rule works before it is used</b>. Builds that still contain the bug are not allowed to ship.</p>
+<p class="lede">When a security bug is fixed in one place, <b>the same mistake often still exists in many other places</b>. Variantry's AI reads the fix, <b>writes a rule that finds every copy</b> across a company's code, and automatic checks <b>prove each rule works before it is used</b>. Builds that still contain the bug are not allowed to ship.</p>
 <div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><a class="btn" href="#quick">How it works ↓</a><button class="btn tourb" id="tourgo">▶ 60-second tour</button><a class="btn s" href="https://github.com/S18-01/variantry">View source</a></div>
 <a href="https://github.com/S18-01/Variantry/actions/workflows/ci.yml" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:12.5px var(--m);color:var(--mut)"><img src="https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20" onerror="this.remove()"> tests, model evals, signed release &amp; large-repo scale run in GitHub Actions</a>
 <div class="stats" id="kpis"></div>
@@ -363,7 +363,7 @@ body.deep .deep-s{padding-top:40px}
   <article class="chap" data-c="0"><span class="cn">1 · The problem</span><h3>A vulnerability is announced. The alerts pour in.</h3><p>Scanners flood the security team with alerts. Many are duplicates, or point at code the app never runs. Somewhere in the pile are the few that really matter, and copies of the same bug hide across hundreds of repositories.</p></article>
   <article class="chap" data-c="1"><span class="cn">2 · The fix</span><h3>One patch becomes a proven search rule.</h3><p>A team fixes the bug once. Variantry's AI reads the patch and writes a rule that describes the mistake. Before the rule is trusted, automatic checks prove it flags the old code and stays silent on the fixed code.</p><code>- yaml.load(data)
 + yaml.safe_load(data)</code></article>
-  <article class="chap" data-c="2"><span class="cn">3 · The hunt</span><h3>Every copy lights up, across the whole company.</h3><p>The rule sweeps all Python, Go and Java code at once and finds the same mistake even when it is written differently. A full scan of 11.2 million lines takes about 6 minutes; after a code change, re-checking takes 12 seconds.</p></article>
+  <article class="chap" data-c="2"><span class="cn">3 · The hunt</span><h3>Every copy lights up, across the whole company.</h3><p>The rule sweeps every repository at once and finds the same mistake even when it is written differently. A full scan of 11.2 million lines takes about 6 minutes; after a code change, re-checking takes 12 seconds.</p></article>
   <article class="chap" data-c="3"><span class="cn">4 · The cleanup</span><h3>The noise disappears. Real issues go to their owners.</h3><p>Duplicates are merged, and alerts with no evidence are closed with a written reason. What's left is real and reachable, and each issue goes straight to the team that owns that code.</p><div class="kv"><b>92%</b> of scanner findings needed no human <i>(sample fleet)</i></div></article>
   <article class="chap" data-c="4"><span class="cn">5 · The gate</span><h3>Only proven builds reach production.</h3><p>Every build carries a signed record of exactly what went into it. At deploy time the admission gate checks that record: the signed, clean build goes through, and a tampered one is stopped.</p><div class="kv"><b>5 of 5</b> tampering types in the live lab are caught</div></article>
  </div>
@@ -597,7 +597,7 @@ $("#kpis").innerHTML=(D.scale_oss?[[(D.scale_oss.lines/1e6).toFixed(1)+"M",`line
  [[(D.scale.lines/1e6).toFixed(1)+"M",`lines across ${D.scale.repos} real repos in ${Math.round(D.scale.cold_seconds)}s`],[D.scale.incremental_seconds+"s","re-scan per push (content-addressed)"]]).concat([
  [pct(IM.human_triage_reduction),"of sample-fleet scanner findings need no human"],[IM.wrong_closures,"real vulnerabilities closed by mistake (sample fleet)"]])
  .map(([b,s])=>`<div><strong>${b}</strong><span>${s}</span></div>`).join("");
-const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-toto","DSSE","OpenVEX","CycloneDX","Kyverno","Rego","gRPC","Ollama","CODEOWNERS","Python · Go · Java","metamorphic testing","prompt-injection suite"];
+const mq=["CodeQL","Semgrep","Grype","SARIF 2.1","GHAS","Sigstore keyless","in-toto","DSSE","OpenVEX","CycloneDX","Kyverno","Rego","gRPC","Ollama","CODEOWNERS","metamorphic testing","prompt-injection suite"];
 $("#marq").innerHTML=mq.concat(mq).map(x=>`<span>${x}</span>`).join("");
 
 /* ai */
@@ -937,7 +937,7 @@ $("#copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#c
   const to=(sel,off=80)=>{const el=typeof sel==="string"?$(sel):sel;if(el)scrollTo({top:Y(el)-off,behavior:"smooth"});return el};
   const steps=[
    [()=>to(".hero",200),"Variantry: when a security bug is fixed once, it finds and blocks every other copy of it across a company's code.",6000],
-   ...[0,1,2,3,4].map(i=>[()=>{const c=document.querySelectorAll(".chap")[i];to(c,innerWidth<900?60:innerHeight*.2)},["① A vulnerability is announced and scanner alerts pile up.","② One fix: the AI writes a rule, and checks prove it before it's trusted.","③ The rule sweeps all Python, Go and Java code. Every copy lights up.","④ Noise is closed with evidence; real issues go to their owners.","⑤ Signed builds pass the deploy gate. Tampered ones are stopped."][i],5200]),
+   ...[0,1,2,3,4].map(i=>[()=>{const c=document.querySelectorAll(".chap")[i];to(c,innerWidth<900?60:innerHeight*.2)},["① A vulnerability is announced and scanner alerts pile up.","② One fix: the AI writes a rule, and checks prove it before it's trusted.","③ The rule sweeps every repository at once. Every copy lights up.","④ Noise is closed with evidence; real issues go to their owners.","⑤ Signed builds pass the deploy gate. Tampered ones are stopped."][i],5200]),
    [()=>{to("#impact");window.IMPACT&&IMPACT(0);setTimeout(()=>window.IMPACT&&IMPACT(1),2600)},"What changes for the team: days of manual hunting become minutes, and 92% of alerts need no human.",6000],
    [()=>to("#solves"),"It answers the daily questions: is this build genuine, should it deploy, are we affected, can we trust the AI?",5000],
    [()=>{to("#incident");setTimeout(()=>window.INCIDENT&&INCIDENT(),900)},"Live incident: an advisory drops, and within seconds we know which services really need to act.",7000],
