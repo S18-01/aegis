@@ -187,9 +187,9 @@ function hero() {
     const T = time % CYC, fade = 1 - seg(T, CYC - 0.9, CYC);
     // camera orbit
     const a = 0.62 + Math.sin(time * 0.07) * 0.35 + mx * 0.25;
-    const wide = innerWidth > 860, R0 = wide ? 26 : 27;
+    const wide = innerWidth > 860, R0 = wide ? 26 : 29;
     camera.position.set(Math.sin(a) * R0, 15.5 - my * 2, Math.cos(a) * R0);
-    camera.lookAt(0, wide ? 2.6 : 1.2, 0);
+    camera.lookAt(0, wide ? 2.6 : 0.2, 0);
     // patch drops
     const drop = seg(T, 0.2, 1.3);
     chip.position.set(SRC.x, SRC.h + 0.06 + (1 - drop) * 6, SRC.z); chip.rotation.y = (1 - drop) * 2.5 + 0.3;
@@ -286,12 +286,13 @@ function tunnel() {
     plan.forEach((p) => (p.done = false)); t0 = now; docked = 0;
   };
   if (window.GATE.q) window.GATE.load(window.GATE.q);
-  const fitCam = () => { const a = canvas.clientWidth / Math.max(canvas.clientHeight, 1); return Math.max(14, 30 / a); };
+  const fitCam = () => { const a = canvas.clientWidth / Math.max(canvas.clientHeight, 1); return Math.min(26, Math.max(14, 30 / a)); };
   let last = 0;
   run((time) => {
     now = time; const dt = Math.min(0.05, time - last); last = time; const T = time - t0;
     const Z = fitCam();
-    camera.position.set(-12.5 + Math.sin(time * 0.15) * 0.8, 3.1, Z * 0.62); camera.lookAt(2.2, -0.2, 0);
+    const k = innerWidth > 860 ? 1 : 1.35;
+    camera.position.set((-12.5 + Math.sin(time * 0.15) * 0.8) * k, 3.1 * k, Z * 0.62 * k); camera.lookAt(2.2, -0.2, 0);
     gates.forEach((g) => { g.flash = Math.max(0, g.flash - dt * 1.6); g.col.copy(C.vi); });
     plan.forEach((p, i) => {
       const m = crystals[i]; if (!m) return; m.visible = true;
