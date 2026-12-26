@@ -90,10 +90,7 @@ function dust(n, spread, y0, y1, color) {
 /* Hero: the code city. One patch lands, a rule crystal forms, a scan  */
 /* wall sweeps the city and every variant lights up, then is blocked.  */
 /* ------------------------------------------------------------------ */
-function hero() {
-  const canvas = document.getElementById("hero3d"); if (!canvas) return;
-  let S; try { S = stage(canvas, { fov: 34, bloom: [0.7, 0.45, 0.22] }); } catch (e) { canvas.style.display = "none"; return; }
-  const { scene, camera, run } = S;
+function buildCity(scene) {
   scene.add(new THREE.HemisphereLight(0x8f7bff, 0x0b0820, 0.55));
   const key = new THREE.DirectionalLight(0xc9b8ff, 1.3); key.position.set(-6, 12, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0xffc857, 0.5); rim.position.set(8, 4, -10); scene.add(rim);
@@ -176,24 +173,15 @@ function hero() {
   const sweep = new THREE.Mesh(new THREE.PlaneGeometry(0.12, N * GAP + 2), new THREE.MeshBasicMaterial({ color: C.au, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false }));
   sweep.rotation.x = -Math.PI / 2; sweep.position.y = 0.03; scene.add(sweep);
   scene.add(dust(420, 30, 0.2, 8, 0x9b7bff));
-
-  const cap = document.getElementById("herocap"), steps = cap ? [...cap.querySelectorAll("[data-s]")] : [], cnt = cap && cap.querySelector(".cnt");
   const X0 = -half - 1, X1 = half + 1, CYC = 12;
-  let mx = 0, my = 0;
-  canvas.closest(".hero").addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   const tmp = new THREE.Color();
-
-  run((time) => {
-    const T = time % CYC, fade = 1 - seg(T, CYC - 0.9, CYC);
-    // camera orbit
-    const a = 0.62 + Math.sin(time * 0.07) * 0.35 + mx * 0.25;
-    const wide = innerWidth > 1100, R0 = wide ? 30 : 29;
-    camera.position.set(Math.sin(a) * R0, 15.5 - my * 2, Math.cos(a) * R0);
-    camera.lookAt(0, wide ? 1.2 : 0.2, 0);
+  // apply(T): T is the story clock (0 patch drops .. 3 scan starts .. 7.6 blocked .. 12 reset)
+  function apply(T, time, loop = true) {
+    const fade = loop ? 1 - seg(T, CYC - 0.9, CYC) : 1;
     // patch drops
     const drop = seg(T, 0.2, 1.3);
     chip.position.set(SRC.x, SRC.h + 0.06 + (1 - drop) * 6, SRC.z); chip.rotation.y = (1 - drop) * 2.5 + 0.3;
-    chip.visible = T < 2.2; chip.scale.setScalar(T > 1.7 ? 1 - seg(T, 1.7, 2.2) : 1);
+    chip.visible = T >= 0 && T < 2.2; chip.scale.setScalar(T > 1.7 ? 1 - seg(T, 1.7, 2.2) : 1);
     const hit = seg(T, 1.2, 2.4);
     shock.material.opacity = T > 1.2 && T < 2.4 ? (1 - hit) * 0.9 : 0; shock.scale.setScalar(0.4 + hit * 3.5);
     src.cap.material.color.copy(capBase).lerp(C.au, Math.min(1, Math.max(seg(T, 1.15, 1.35) * fade, 0.3)));
@@ -224,7 +212,26 @@ function hero() {
       v.ring.material.opacity = block * fade; v.ring.scale.setScalar(0.6 + block * 0.4 + Math.sin(time * 3 + v.c.r * 7) * 0.04);
       const lp = v.link.geometry.attributes.position; lp.setXYZ(0, gem.position.x, gem.position.y, gem.position.z); lp.setXYZ(1, v.c.x, v.c.h + lift + 0.05, v.c.z); lp.needsUpdate = true;
       v.link.material.opacity = k * (1 - seg(T, 7.2, 8.0)) * 0.75;
-    });
+    });    return found;
+  }
+  return { apply, half, SRC, vars, CYC };
+}
+
+function hero() {
+  const canvas = document.getElementById("hero3d"); if (!canvas) return;
+  let S; try { S = stage(canvas, { fov: 34, bloom: [0.7, 0.45, 0.22] }); } catch (e) { canvas.style.display = "none"; return; }
+  const { scene, camera, run } = S;
+  const city = buildCity(scene);
+  const cap = document.getElementById("herocap"), steps = cap ? [...cap.querySelectorAll("[data-s]")] : [], cnt = cap && cap.querySelector(".cnt");
+  let mx = 0, my = 0;
+  canvas.closest(".hero").addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+  run((time) => {
+    const T = time % city.CYC, fade = 1 - seg(T, city.CYC - 0.9, city.CYC);
+    const a = 0.62 + Math.sin(time * 0.07) * 0.35 + mx * 0.25;
+    const wide = innerWidth > 1100, R0 = wide ? 30 : 29;
+    camera.position.set(Math.sin(a) * R0, 15.5 - my * 2, Math.cos(a) * R0);
+    camera.lookAt(0, wide ? 1.2 : 0.2, 0);
+    const found = city.apply(T, time);
     if (steps.length) {
       const st = T < 1.6 ? 0 : T < 3.0 ? 1 : T < 7.6 ? 2 : 3;
       steps.forEach((el, i) => el.classList.toggle("on", i === st && fade > 0.5));
@@ -326,5 +333,89 @@ function tunnel() {
   });
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Scroll story: the same city, driven by scroll position (window.STORY_P */
+/* runs 0..5 across five chapters): alert storm, fix, hunt, cleanup, gate. */
+/* ------------------------------------------------------------------ */
+function story() {
+  const canvas = document.getElementById("story3d"); if (!canvas) return;
+  let S; try { S = stage(canvas, { fov: 34, bloom: [0.7, 0.45, 0.22] }); } catch (e) { canvas.style.display = "none"; return; }
+  const { scene, camera, run } = S;
+  const city = buildCity(scene), { half, vars } = city;
+  // the alert storm
+  const AN = 170, aGeo = new THREE.BoxGeometry(0.36, 0.2, 0.03);
+  const alerts = new THREE.InstancedMesh(aGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true }), AN);
+  const A = Array.from({ length: AN }, (_, k) => ({ x: (rnd() - 0.5) * half * 2.2, y: 2.2 + rnd() * 5, z: (rnd() - 0.5) * half * 2.2, r: rnd(), keep: k < vars.length, v: vars[k % vars.length] }));
+  const col = new THREE.Color();
+  A.forEach((a, k) => alerts.setColorAt(k, col.set(a.r < 0.55 ? 0xff3d63 : a.r < 0.85 ? 0xffa24a : 0xffc857)));
+  scene.add(alerts);
+  const q = new THREE.Quaternion(), e3 = new THREE.Euler(), v3 = new THREE.Vector3(), sc = new THREE.Vector3(), mm = new THREE.Matrix4();
+  // the admission gate beside the city
+  const gx = half + 5.5;
+  const gate = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.08, 10, 6), new THREE.MeshStandardMaterial({ color: 0x2a2150, emissive: 0x7d68d6, emissiveIntensity: 1.2, roughness: 0.3, metalness: 0.6 }));
+  gate.rotation.y = Math.PI / 2; gate.rotation.x = Math.PI / 6; gate.position.set(gx, 1.3, 0); scene.add(gate);
+  const film = new THREE.Mesh(new THREE.CircleGeometry(1.2, 6), new THREE.MeshBasicMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.08, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  film.rotation.copy(gate.rotation); film.position.copy(gate.position); scene.add(film);
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(12, 0.5), new THREE.MeshBasicMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.12, toneMapped: false }));
+  lane.rotation.x = -Math.PI / 2; lane.position.set(gx, 0.02, 0); scene.add(lane);
+  const gTag = labelSprite("admission gate", "#c9b8ff", 290); gTag.scale.multiplyScalar(0.7); gTag.position.set(gx, 3.2, 0); scene.add(gTag);
+  const pkg = (hex) => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), new THREE.MeshStandardMaterial({ color: 0x111, emissive: hex, emissiveIntensity: 0.9, roughness: 0.3 })), new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.78, 0.78, 0.78)), new THREE.LineBasicMaterial({ color: hex, toneMapped: false }))); scene.add(g); return g; };
+  const good = pkg(0x3dffa8), bad = pkg(0xff3d63);
+  const goodTag = labelSprite("signed build  ✓", "#3dffa8", 290), badTag = labelSprite("tampered build  ✗", "#ff3d63", 310);
+  [goodTag, badTag].forEach((t) => { t.scale.multiplyScalar(0.6); scene.add(t); });
+  const cams = [
+    [new THREE.Vector3(0, 27, 29), new THREE.Vector3(0, 2.5, 0)],
+    [new THREE.Vector3(city.SRC.x - 7, 9, city.SRC.z + 12), new THREE.Vector3(city.SRC.x, 2, city.SRC.z)],
+    [new THREE.Vector3(16, 17, 21), new THREE.Vector3(0, 0.6, 0)],
+    [new THREE.Vector3(-15, 16, 19), new THREE.Vector3(0, 1.4, 0)],
+    [new THREE.Vector3(gx - 11, 8, 15), new THREE.Vector3(gx + 0.5, 1.1, 0)],
+  ];
+  const cp = new THREE.Vector3(), cl = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3();
+  let first = true;
+  run((time) => {
+    const p = Math.max(0, Math.min(4.999, window.STORY_P || 0)), ch = Math.floor(p), f = p - ch;
+    const T = p < 1 ? -1 : p < 2 ? (p - 1) * 3.1 : p < 3 ? 3 + (p - 2) * 4.3 : p < 4 ? 7.4 : 7.6 + Math.min(1, (p - 4) * 2);
+    city.apply(T, time, false);
+    // camera: glide between chapter keyframes
+    const k = ease(Math.max(0, (f - 0.55) / 0.45)), nx = Math.min(4, ch + 1);
+    tp.copy(cams[ch][0]).lerp(cams[nx][0], k); tl.copy(cams[ch][1]).lerp(cams[nx][1], k);
+    tp.x += Math.sin(time * 0.2) * 0.8; tp.y += Math.sin(time * 0.27) * 0.3;
+    if (first) { cp.copy(tp); cl.copy(tl); first = false; } else { cp.lerp(tp, 0.06); cl.lerp(tl, 0.06); }
+    camera.position.copy(cp); camera.lookAt(cl);
+    // alerts: storm (ch0), hang dim (ch1-2), collapse to the real ones (ch3), gone (ch4)
+    const clean = p < 3 ? 0 : ease(Math.min(1, (p - 3) / 0.8)), gone = ease(Math.max(0, (p - 3.9) / 0.4));
+    const dim = p < 1 ? 1 : p < 1.6 ? 1 - (p - 1) * 1.2 : p < 3 ? 0.25 : 0.25 + 0.75 * clean;
+    alerts.material.opacity = dim * (1 - gone);
+    A.forEach((a, i) => {
+      const bob = Math.sin(time * 1.3 + a.r * 20) * 0.15;
+      let x = a.x, y = a.y + bob, z = a.z, s = 1;
+      if (a.keep) { const tx = a.v.c.x, ty = a.v.c.h + 1.4, tz = a.v.c.z; x += (tx - x) * clean; y += (ty - y) * clean; z += (tz - z) * clean; s = 1 + clean * 0.4; }
+      else { y -= clean * (a.y + 0.5); s = 1 - clean; }
+      e3.set(0, time * 0.4 + a.r * 6, Math.sin(time + a.r * 9) * 0.25); q.setFromEuler(e3);
+      mm.compose(v3.set(x, y, z), q, sc.set(s, s, s)); alerts.setMatrixAt(i, mm);
+    });
+    alerts.instanceMatrix.needsUpdate = true; alerts.visible = gone < 1;
+    // the gate: signed build passes, tampered build is stopped and broken up
+    const g1 = ease(Math.max(0, Math.min(1, (p - 4.0) / 0.45))), g2 = ease(Math.max(0, Math.min(1, (p - 4.3) / 0.4))), brk = ease(Math.max(0, Math.min(1, (p - 4.7) / 0.25)));
+    const showGate = p > 3.6;
+    [gate, film, lane, gTag, good, bad, goodTag, badTag].forEach((o) => (o.visible = showGate));
+    good.position.set(gx - 5 + g1 * 9.5, 0.55, 0); good.rotation.y = time;
+    bad.position.set(gx - 5 + g2 * 3.6, 0.55, 0); bad.rotation.y = -time; bad.scale.setScalar(1 - brk);
+    goodTag.position.copy(good.position).add(v3.set(0, 1.1, 0)); goodTag.material.opacity = g1 > 0 ? 1 : 0;
+    badTag.position.copy(bad.position).add(v3.set(0, 1.1, 0)); badTag.material.opacity = g2 > 0.05 ? 1 - brk * 0.3 : 0;
+    const passing = Math.abs(good.position.x - gx) < 0.8, blocked = g2 > 0.95;
+    col.copy(C.vi); if (passing) col.copy(C.gr); if (blocked) col.copy(C.rd).multiplyScalar(1 + Math.sin(time * 10) * 0.3);
+    gate.material.emissive.copy(col); film.material.color.copy(col); film.material.opacity = blocked ? 0.28 : passing ? 0.2 : 0.08;
+  });
+}
+
+function whenNear(id, fn) {
+  const el = document.getElementById(id); if (!el) return;
+  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: "400px" });
+  io.observe(el);
+}
+
 hero();
-tunnel();
+whenNear("story3d", story);
+whenNear("gate3d", tunnel);

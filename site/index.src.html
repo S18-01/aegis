@@ -236,12 +236,82 @@ section{padding:96px 0}
 .gloss summary{cursor:pointer;padding:12px 0;font-weight:600}.gloss dl{display:grid;grid-template-columns:200px 1fr;gap:8px 18px;padding:4px 0 16px;font-size:14.5px}
 .gloss dt{color:var(--au);font-family:var(--m);font-size:13px;padding-top:2px}.gloss dd{color:var(--mut)}
 @media(max-width:860px){.qsteps,.qwhy{grid-template-columns:1fr}.qstep:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px}.gloss dl{grid-template-columns:1fr;gap:2px}.gloss dd{margin-bottom:10px}}
+
+/* story */
+.story{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;margin-top:10px}
+.story .stage{grid-column:2;grid-row:1;position:sticky;top:10vh;height:80vh;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#06050d}
+.story canvas{width:100%;height:100%;display:block}
+.story .chips{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.story .chips span{font:600 11px var(--m);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);background:rgba(6,5,13,.7);transition:.3s}
+.story .chips span.on{color:#06050d;background:var(--au);border-color:var(--au)}
+.story .chips span.done{color:var(--txt)}
+.scrollhint{position:absolute;bottom:12px;right:16px;font:12px var(--m);color:var(--mut);letter-spacing:.1em}
+.story .chaps{grid-column:1;grid-row:1}
+.chap{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .45s;padding:20px 0}
+.chap.on{opacity:1}
+.chap:last-child{min-height:100vh}
+.chap .cn{font:600 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--au);margin-bottom:10px}
+.chap h3{font-size:clamp(24px,2.6vw,34px);line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}
+.chap p{color:var(--mut);font-size:16.5px;max-width:520px}
+.chap code{margin-top:16px;display:block;width:max-content;font-size:13px;padding:10px 14px;border-radius:10px;background:#07060f;border:1px solid var(--line);white-space:pre;color:#d9d2ff}
+.chap .kv{margin-top:16px;font-size:14.5px;color:var(--mut);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.chap .kv b{font-size:26px;font-weight:700;color:var(--gr);width:auto}.chap .kv i{font-size:12.5px}
+@media(max-width:900px){.story{display:block}.story .stage{top:58px;height:44vh;z-index:3;border-radius:16px}.chap{min-height:46vh;justify-content:flex-start;padding-top:22px;opacity:.35}.chap.on{opacity:1}.chap:last-child{min-height:70vh}}
+/* impact */
+.flip{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:999px;padding:4px;margin:6px 0 22px;background:rgba(255,255,255,.02)}
+.flip button{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:600 14.5px inherit;font-family:inherit;padding:10px 20px;border-radius:999px;cursor:pointer;transition:color .3s}
+.flip button.on{color:#06050d}.flip i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--gr);transition:transform .45s cubic-bezier(.7,0,.2,1),background .45s}
+.flip.m0 i{background:var(--rd)}.flip.m1 i{transform:translateX(100%)}
+.imp{display:grid;gap:10px}
+.imp .row{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(255,255,255,.015);transition:border-color .4s,background .4s}
+.imp .q{font-weight:600;font-size:15.5px}
+.imp .a{position:relative;min-height:46px}.imp .a span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:15px;color:var(--mut);transition:opacity .4s,transform .4s}
+.imp .a b{color:var(--txt);margin:0 4px 0 0}
+.imp[data-m="1"] .w0,.imp[data-m="0"] .w1{opacity:0;transform:translateY(-20%);pointer-events:none}
+.imp[data-m="1"] .row{border-color:rgba(61,255,168,.25);background:rgba(61,255,168,.03)}.imp[data-m="1"] .w1 b{color:var(--gr)}
+.imp[data-m="0"] .row{border-color:rgba(255,77,109,.22);background:rgba(255,77,109,.03)}.imp[data-m="0"] .w0 b{color:var(--rd)}
+@media(max-width:760px){.imp .row{grid-template-columns:1fr;gap:8px}.imp .a{min-height:66px}}
+/* solves */
+.solve{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.solve a{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(155,123,255,.07),transparent 70%);transition:transform .3s,border-color .3s}
+.solve a:hover{transform:translateY(-4px);border-color:var(--line2)}
+.solve .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(255,200,87,.12);color:var(--au)}
+.solve h3{font-size:18px;line-height:1.25}.solve p{color:var(--mut);font-size:14.5px;flex:1}.solve em{font-style:normal;color:var(--au);font-size:14px;font-weight:600}
+@media(max-width:900px){.solve{grid-template-columns:1fr}}
+/* incident */
+.inc{border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:#07060f}
+.incbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.pk{display:flex;flex-wrap:wrap;gap:8px}.pk button{font:600 13px var(--m);padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--mut);cursor:pointer}
+.pk button.on{border-color:var(--au);color:var(--au);background:rgba(255,200,87,.08)}
+.inclog{padding:18px;min-height:220px;font-size:14.5px}.inclog .idle{color:var(--mut)}
+.ln{display:flex;gap:10px;align-items:baseline;margin-bottom:8px;opacity:0;transform:translateY(6px);animation:lnin .35s forwards}
+.ln .ts{font:12px var(--m);color:var(--mut);min-width:48px}
+@keyframes lnin{to{opacity:1;transform:none}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.vs div{border:1px solid var(--line);border-radius:14px;padding:14px}.vs b{display:block;font-size:34px;line-height:1}.vs .r b{color:var(--rd)}.vs .g b{color:var(--gr)}.vs span{color:var(--mut);font-size:13.5px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sv{border:1px solid var(--line);border-radius:14px;padding:14px;opacity:0;animation:lnin .4s forwards}
+.sv .nm{font:600 14px var(--m)}.sv .st{display:inline-block;margin:8px 0;font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:999px}
+.sv.act{border-color:rgba(255,77,109,.35)}.sv.act .st{background:rgba(255,77,109,.14);color:var(--rd)}
+.sv.noise .st{background:rgba(154,147,184,.14);color:var(--mut)}
+.sv p{font-size:13px;color:var(--mut)}
+/* limits */
+.limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.limits div{border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:14.5px}.limits b{display:block;color:var(--txt);margin-bottom:6px;font-size:15.5px}
+/* tour */
+.tourb{cursor:pointer;font-family:inherit}
+#tour{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);visibility:hidden;opacity:0;transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s,visibility .45s;z-index:60;width:min(680px,calc(100% - 24px));background:rgba(10,8,22,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:14px 16px 12px;transition:transform .45s cubic-bezier(.7,0,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#tour.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+#tour .tt{font-size:15.5px;line-height:1.45;padding-right:96px;min-height:44px}
+#tour .tp{height:3px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}#tour .tp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vi,#9b7bff),var(--au))}
+#tourx{position:absolute;top:12px;right:12px;border:1px solid var(--line2);background:none;color:var(--mut);border-radius:999px;padding:5px 10px;font:12px inherit;font-family:inherit;cursor:pointer}
+.tourhl{outline:2px solid var(--au);outline-offset:8px;border-radius:16px;transition:outline-color .3s}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#"><i></i>Variantry</a>
-<div class="links"><a href="./lab.html" style="color:var(--au)">Live lab</a><a href="#quick">How it works</a><a href="#system">System</a><a href="#ai">AI</a><a href="#scale">Scale</a><a href="#console">Fix → rule</a><a href="#triage">Triage</a><a href="#real">Real-world</a><a href="#fleet">Fleet</a><a href="#exposure">Exposure</a><a href="#ask">Ask</a><a href="#proof">Proof</a><a class="gh" href="https://github.com/S18-01/variantry">GitHub ↗</a></div></div></nav>
+<div class="links"><a href="./lab.html" style="color:var(--au)">Live lab</a><a href="#quick">Story</a><a href="#impact">Impact</a><a href="#solves">Solves</a><a href="#incident">Incident</a><a href="#system">System</a><a href="#ai">AI</a><a href="#console">Fix → rule</a><a href="#real">Real-world</a><a href="#limits">Limits</a><a class="gh" href="https://github.com/S18-01/variantry">GitHub ↗</a></div></div></nav>
 
+<div id="tour" aria-live="polite"><div class="tt"></div><div class="tp"><i></i></div><button id="tourx">Stop tour ✕</button></div>
 <header class="hero">
 <canvas id="hero3d" aria-hidden="true"></canvas>
 <div id="herocap" aria-hidden="true"><div class="hcs"><span data-s="0"><i>1</i>A security fix lands in one file</span><span data-s="1"><i>2</i>AI turns it into a rule, checks prove it</span><span data-s="2"><i>3</i>A scan sweeps all company code</span><span data-s="3"><i>4</i>Every copy is found and blocked</span></div><div class="cnt"></div></div>
@@ -249,7 +319,7 @@ section{padding:96px 0}
 <span class="kicker"><b></b>LLM agents propose · deterministic checks prove · Python · Go · Java</span>
 <h1>One fix.<br><em>Every instance.</em></h1>
 <p class="lede">When a security bug is fixed in one place, <b>the same mistake often still exists in many other places</b>. Variantry's AI reads the fix, <b>writes a rule that finds every copy</b> across a company's Python, Go and Java code, and automatic checks <b>prove each rule works before it is used</b>. Builds that still contain the bug are not allowed to ship.</p>
-<div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><a class="btn" href="#quick">How it works in 30 seconds ↓</a><a class="btn s" href="https://github.com/S18-01/variantry">View source</a></div>
+<div class="cta"><a class="btn p" href="./lab.html">Try the live lab →</a><a class="btn" href="#quick">How it works ↓</a><button class="btn tourb" id="tourgo">▶ 60-second tour</button><a class="btn s" href="https://github.com/S18-01/variantry">View source</a></div>
 <a href="https://github.com/S18-01/Variantry/actions/workflows/ci.yml" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:12.5px var(--m);color:var(--mut)"><img src="https://github.com/S18-01/Variantry/actions/workflows/ci.yml/badge.svg" alt="CI status" height="20" onerror="this.remove()"> tests, model evals, signed release &amp; large-repo scale run in GitHub Actions</a>
 <div class="stats" id="kpis"></div>
 </div>
@@ -259,21 +329,27 @@ section{padding:96px 0}
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
 <section id="quick"><div class="wrap">
-<div class="eyebrow reveal">Variantry in 30 seconds</div>
+<div class="eyebrow reveal">Variantry in 60 seconds · scroll the story</div>
 <h2 class="reveal">The same bug usually lives in many places. <em>Variantry finds all of them.</em></h2>
 <p class="qprob reveal">When a security bug is fixed, <b>copies of the same mistake often remain</b> in other code across the company, written a little differently each time. Today security engineers hunt for them by hand, one at a time. Variantry automates that hunt.</p>
-<div class="qsteps reveal">
- <div class="qstep"><span class="n">1</span><h3>A bug gets fixed</h3><p>Someone patches a security bug, in an open-source library or in one of the company's own services.</p><code>- yaml.load(data)
-+ yaml.safe_load(data)</code></div>
- <div class="qstep"><span class="n">2</span><h3>AI writes a search rule</h3><p>An AI model reads the fix and writes a rule that describes the mistake. Automatic checks prove the rule catches the old code and ignores the fixed code. Bad rules are thrown out.</p><code>rule: yaml.load without a safe Loader  ✓ verified</code></div>
- <div class="qstep"><span class="n">3</span><h3>Every copy is found and blocked</h3><p>The rule scans all company code. Each real copy goes to the team that owns it, and builds that still contain the bug cannot be deployed.</p><code>13 copies found · 7 teams notified · 5 deploys blocked</code></div>
+<div class="story" id="story">
+ <div class="stage"><canvas id="story3d" aria-hidden="true"></canvas>
+  <div class="chips"><span data-c="0">Problem</span><span data-c="1">Fix</span><span data-c="2">Hunt</span><span data-c="3">Cleanup</span><span data-c="4">Gate</span></div>
+  <div class="scrollhint">scroll ↓</div></div>
+ <div class="chaps">
+  <article class="chap" data-c="0"><span class="cn">1 · The problem</span><h3>A vulnerability is announced. The alerts pour in.</h3><p>Scanners flood the security team with alerts. Many are duplicates, or point at code the app never runs. Somewhere in the pile are the few that really matter, and copies of the same bug hide across hundreds of repositories.</p></article>
+  <article class="chap" data-c="1"><span class="cn">2 · The fix</span><h3>One patch becomes a proven search rule.</h3><p>A team fixes the bug once. Variantry's AI reads the patch and writes a rule that describes the mistake. Before the rule is trusted, automatic checks prove it flags the old code and stays silent on the fixed code.</p><code>- yaml.load(data)
++ yaml.safe_load(data)</code></article>
+  <article class="chap" data-c="2"><span class="cn">3 · The hunt</span><h3>Every copy lights up, across the whole company.</h3><p>The rule sweeps all Python, Go and Java code at once and finds the same mistake even when it is written differently. A full scan of 11.2 million lines takes about 6 minutes; after a code change, re-checking takes 12 seconds.</p></article>
+  <article class="chap" data-c="3"><span class="cn">4 · The cleanup</span><h3>The noise disappears. Real issues go to their owners.</h3><p>Duplicates are merged, and alerts with no evidence are closed with a written reason. What's left is real and reachable, and each issue goes straight to the team that owns that code.</p><div class="kv"><b>92%</b> of scanner findings needed no human <i>(sample fleet)</i></div></article>
+  <article class="chap" data-c="4"><span class="cn">5 · The gate</span><h3>Only proven builds reach production.</h3><p>Every build carries a signed record of exactly what went into it. At deploy time the admission gate checks that record: the signed, clean build goes through, and a tampered one is stopped.</p><div class="kv"><b>5 of 5</b> tampering types in the live lab are caught</div></article>
+ </div>
 </div>
 <div class="qwhy reveal">
  <div><b>AI proposes, code proves</b>No AI answer is used until a deterministic check confirms it, so a wrong or tricked model can't cause harm.</div>
  <div><b>Proof travels with the software</b>Every build carries a signed record of exactly what went into it, checked before deploy.</div>
  <div><b>Measured, not claimed</b>Tested on 943 real GitHub security fixes and 11 million lines of open-source code.</div>
 </div>
-<p class="note reveal">The example numbers in step 3 illustrate the flow; the measured results are further down the page.</p>
 <details class="gloss reveal"><summary>Words used on this page, explained simply</summary><dl>
 <dt>Security advisory</dt><dd>A public notice that a bug was found and fixed, for example on GitHub.</dd>
 <dt>Rule / detector</dt><dd>A pattern that finds code containing the same mistake.</dd>
@@ -289,6 +365,43 @@ section{padding:96px 0}
 <dt>VEX</dt><dd>A note saying a known vulnerability does not affect a product, with the reason.</dd>
 <dt>CodeQL</dt><dd>GitHub's code-analysis engine. Variantry can export its rules to it.</dd>
 </dl></details>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<div class="eyebrow reveal">What changes for a security team</div>
+<h2 class="reveal">Flip the switch. <em>See the difference.</em></h2>
+<p class="short reveal"><b>In short:</b> the same five daily problems, without Variantry and with it. Every "with" number is measured in this repo.</p>
+<div class="flip reveal"><button data-m="0">Without Variantry</button><button data-m="1" class="on">With Variantry</button><i></i></div>
+<div class="imp reveal" id="imp" data-m="1">
+ <div class="row"><div class="q">Finding every copy of a bug</div><div class="a"><span class="w0">Engineers search repo by repo, by hand. Copies written a little differently slip through.</span><span class="w1"><b>~6 min</b> for one verified rule to scan 11.2M lines of real open-source code; <b>12 s</b> to re-check after a change.</span></div></div>
+ <div class="row"><div class="q">Scanner alerts a person must read</div><div class="a"><span class="w0">All of them, including duplicates and code that is never reached.</span><span class="w1"><b>8%</b>. The other 92% are merged or closed with evidence <i>(sample fleet)</i>.</span></div></div>
+ <div class="row"><div class="q">Real issues closed by mistake</div><div class="a"><span class="w0">An AI triage model on its own wrongly closed <b>2</b> real issues (measured).</span><span class="w1"><b>0</b>. Every AI verdict is checked against evidence before it counts.</span></div></div>
+ <div class="row"><div class="q">"Are we affected?" when an advisory drops</div><div class="a"><span class="w0">Every service that lists the package raises an alert: <b>59</b> alerts to chase.</span><span class="w1"><b>38,877</b> advisories swept in seconds; <b>40</b> real issues, each with an owner <i>(sample fleet)</i>.</span></div></div>
+ <div class="row"><div class="q">Tampered or unproven builds</div><div class="a"><span class="w0">Can reach production if nobody checks what went into them.</span><span class="w1">Stopped at deploy. <b>5 of 8</b> sample services are blocked until their issues are fixed.</span></div></div>
+</div>
+</div></section>
+
+<section id="solves"><div class="wrap">
+<div class="eyebrow reveal">Problems it solves</div>
+<h2 class="reveal">Built for the questions a supply-chain security team <em>asks every day.</em></h2>
+<div class="solve reveal">
+ <a href="./lab.html"><span class="ic">✍︎</span><h3>"Is this build really what we think it is?"</h3><p>Each build gets a signed SLSA provenance record of what actually went in, checked against its package list. Swapped, injected or tampered packages are caught.</p><em>See it in the live lab →</em></a>
+ <a href="#fleet"><span class="ic">⛨</span><h3>"Should this deploy be allowed?"</h3><p>Policy-based admission (OPA / Kyverno) reads the signed attestations and blocks any service with open exploitable issues or a broken record.</p><em>See the fleet →</em></a>
+ <a href="#triage"><span class="ic">≋</span><h3>"Why are there so many alerts?"</h3><p>Findings from CodeQL, Semgrep and Grype are merged, checked for evidence and sent to the owning team. Manual triage drops by 92% on the sample fleet.</p><em>See triage →</em></a>
+ <a href="#incident"><span class="ic">⚑</span><h3>"Are we affected by this advisory?"</h3><p>One query joins provenance, reachability and code owners, so you know in seconds which services really ship the vulnerable code.</p><em>Run the incident →</em></a>
+ <a href="#ai"><span class="ic">◈</span><h3>"Can we trust the AI?"</h3><p>The models only propose. An evaluation harness, injection screening and deterministic gates decide, so a wrong or tricked model cannot ship a bad rule.</p><em>See the agents →</em></a>
+ <a href="#console"><span class="ic">⌖</span><h3>"Where else is this bug, including IDOR?"</h3><p>Fixes become rules that also compile to custom CodeQL queries. Authorization checks find missing access control (IDOR) in Flask, FastAPI and Spring.</p><em>Watch a fix become a rule →</em></a>
+</div>
+</div></section>
+
+<section id="incident"><div class="wrap">
+<div class="eyebrow reveal">Live incident simulator</div>
+<h2 class="reveal">A vulnerability just dropped. <em>Are we affected?</em></h2>
+<p class="short reveal"><b>In short:</b> pick a package and announce the advisory. Variantry checks every service's signed build record and shows who really needs to act. This runs on the real exposure results for the 8-service sample fleet.</p>
+<div class="inc reveal">
+ <div class="incbar"><div class="pk" id="incpk"></div><button class="btn p" id="incgo">Announce it ⚡</button></div>
+ <div class="inclog" id="inclog"><div class="idle">Choose a package, then tap <b>Announce it</b>.</div></div>
+</div>
 </div></section>
 
 <section id="system"><div class="wrap">
@@ -411,6 +524,18 @@ section{padding:96px 0}
   <div data-t="fx"><div class="panel term"><div class="bar"><i></i><i></i><i></i><span>fix-forward · verified by re-scan</span></div><pre id="fixes"></pre></div></div>
 </div>
 <p class="note reveal" id="proofnote"></p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+<div class="eyebrow reveal">Honest limits &amp; what's next</div>
+<h2 class="reveal">What it doesn't do yet. <em>And what comes next.</em></h2>
+<div class="limits reveal">
+ <div><b>Small models add safety, not recall yet.</b> Local 1.5B to 3B models passed every guardrail but found nothing the built-in engine missed. Next: evaluate larger models with the same harness.</div>
+ <div><b>Logic-bug rules are Python only.</b> Missing-guard rules (for example a missing permission check) work for Python today. Next: Go and Java.</div>
+ <div><b>The 8-service fleet is a sample.</b> Fleet, triage and exposure numbers come from it; scale numbers come from 8 real open-source codebases.</div>
+ <div><b>Reachability needs named functions.</b> When an advisory doesn't name the vulnerable function, Variantry says "in the build, unproven" instead of guessing.</div>
+ <div><b>Not run in production yet.</b> Next: a GitHub App rollout across an org, with the same signed rule packs and admission policies.</div>
+</div>
 </div></section>
 
 <section id="run"><div class="wrap">
@@ -709,6 +834,74 @@ python -m variantry.service --port 8088 &amp;
 curl -XPOST localhost:8088/v1/ask -d '{"question":"can payments-go deploy?"}'
 tools/regenerate.sh                                     <span class="c"># every number on this page</span>`;
 $("#copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#cmds").innerText);$("#copy").textContent="copied"};
+
+/* ---------- scroll story progress ---------- */
+{
+  const chaps=[...document.querySelectorAll(".chap")],chips=[...document.querySelectorAll(".story .chips span")];
+  const upd=()=>{const anc=innerHeight*(innerWidth<900?.9:.6);let p=0;
+    chaps.forEach(c=>{const r=c.getBoundingClientRect();p+=Math.max(0,Math.min(1,(anc-r.top)/r.height))});
+    window.STORY_P=p;const ch=Math.min(4,Math.floor(p));
+    chaps.forEach((c,i)=>c.classList.toggle("on",i===ch));
+    chips.forEach((c,i)=>{c.classList.toggle("on",i===ch);c.classList.toggle("done",i<ch)})};
+  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+}
+/* ---------- without / with switch ---------- */
+{
+  const fl=$(".flip"),imp=$("#imp");let auto=true;
+  const set=m=>{imp.dataset.m=m;fl.className="flip reveal in on vis m"+m;fl.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m==m))};
+  fl.querySelectorAll("button").forEach(b=>b.onclick=()=>{auto=false;set(b.dataset.m)});
+  set(0);let n=0;new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto&&n++===0){setTimeout(()=>auto&&set(1),1600)}}).observe(imp);
+  window.IMPACT=set;
+}
+/* ---------- incident simulator ---------- */
+{
+  const R=(D.exposure&&D.exposure.rows)||[],S=D.exposure?D.exposure.summary:{};
+  const nice=p=>p.replace(/^pkg:[^/]+\//,"").replace(/^com\.fasterxml\.jackson\.core\//,"").replace(/^org\.springframework\//,"").replace(/^golang\.org\/x\//,"x/");
+  const order=["pkg:pypi/jinja2","pkg:pypi/pyyaml","pkg:pypi/requests","pkg:maven/com.fasterxml.jackson.core/jackson-databind","pkg:golang/golang.org/x/net","pkg:pypi/starlette"];
+  const pks=order.filter(p=>R.some(r=>r.package===p));let cur=pks[0],busy=false;
+  const bar=$("#incpk");bar.innerHTML=pks.map(p=>`<button data-p="${esc(p)}"${p===cur?' class="on"':""}>${esc(nice(p))}</button>`).join("");
+  bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.p;bar.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#inclog").innerHTML='<div class="idle">Tap <b>Announce it</b>.</div>'});
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  async function go(){if(busy)return;busy=true;const log=$("#inclog");log.innerHTML="";
+    const rows=R.filter(r=>r.package===cur),adv=[...new Set(rows.map(r=>r.advisory))],top=rows.slice().sort((a,b)=>(b.severity==="CRITICAL")-(a.severity==="CRITICAL"))[0];
+    const line=(ts,h)=>{const d=document.createElement("div");d.className="ln";d.innerHTML=`<span class="ts">${ts}</span><span>${h}</span>`;log.appendChild(d)};
+    line("0.0s",`⚠ Advisory published: <b>${esc(top.advisory)}</b> · ${esc(top.severity)} · ${esc(top.summary)}${adv.length>1?` <span style="color:var(--mut)">(+${adv.length-1} more for ${esc(nice(cur))})</span>`:""}`);await sleep(700);
+    line("0.2s",`Plain package-list scan: <b>${rows.length}</b> alerts across services that list ${esc(nice(cur))}…`);await sleep(800);
+    line("0.4s",`Checking each service's <b>signed build record</b>: was it really built in, and who owns it?`);await sleep(900);
+    const by={};rows.forEach(r=>{(by[r.service]=by[r.service]||{s:r.service,rows:[]}).rows.push(r)});
+    const svcs=Object.values(by).map(o=>({...o,act:o.rows.some(r=>r.verdict.startsWith("exposed")),r:o.rows[0]}));
+    const act=rows.filter(r=>r.verdict.startsWith("exposed")).length;
+    const vs=document.createElement("div");vs.className="vs";vs.innerHTML=`<div class="r"><b>${rows.length}</b><span>alerts a plain scanner raises</span></div><div class="g"><b>${act}</b><span>need action after Variantry's check</span></div>`;log.appendChild(vs);await sleep(300);
+    const g=document.createElement("div");g.className="svcs";log.appendChild(g);
+    for(const [i,o] of svcs.sort((a,b)=>b.act-a.act).entries()){const r=o.r,el=document.createElement("div");el.className="sv "+(o.act?"act":"noise");el.style.animationDelay=(i*.15)+"s";
+      el.innerHTML=`<div class="nm">${esc(o.s)}</div><span class="st">${o.act?"Fix needed: it's in the build":"Noise: listed, never built"}</span><p>${o.act?`Owner <b style="color:var(--txt)">${esc((r.owners||[]).join(", "))}</b> notified · upgrade to ${esc(r.fix_version||"a fixed version")} · deploy ${r.deploy==="blocked"?"already blocked":"allowed today, flagged"}`:`Closed with a VEX note: ${esc(r.why.split("(")[0])}`}</p>`;g.appendChild(el)}
+    await sleep(svcs.length*150+400);
+    line("1.2s",act?`Done. <b>${act}</b> real issue${act>1?"s":""} routed to ${[...new Set(svcs.filter(o=>o.act).flatMap(o=>o.r.owners||[]))].length} owner team(s); ${rows.length-act} alert${rows.length-act===1?"":"s"} closed with evidence.`:`Done. <b>No service</b> actually ships the vulnerable code. All ${rows.length} alerts closed with evidence, and nobody gets paged.`);
+    busy=false}
+  $("#incgo").onclick=go;window.INCIDENT=go;
+}
+/* ---------- 60-second tour ---------- */
+{
+  const box=$("#tour"),tt=box.querySelector(".tt"),tp=box.querySelector(".tp i");let run=0;
+  const Y=el=>el.getBoundingClientRect().top+scrollY;
+  const to=(sel,off=80)=>{const el=typeof sel==="string"?$(sel):sel;if(el)scrollTo({top:Y(el)-off,behavior:"smooth"});return el};
+  const steps=[
+   [()=>to(".hero",200),"Variantry: when a security bug is fixed once, it finds and blocks every other copy of it across a company's code.",6000],
+   ...[0,1,2,3,4].map(i=>[()=>{const c=document.querySelectorAll(".chap")[i];to(c,innerWidth<900?60:innerHeight*.2)},["① A vulnerability is announced and scanner alerts pile up.","② One fix: the AI writes a rule, and checks prove it before it's trusted.","③ The rule sweeps all Python, Go and Java code. Every copy lights up.","④ Noise is closed with evidence; real issues go to their owners.","⑤ Signed builds pass the deploy gate. Tampered ones are stopped."][i],5200]),
+   [()=>{to("#impact");window.IMPACT&&IMPACT(0);setTimeout(()=>window.IMPACT&&IMPACT(1),2600)},"What changes for the team: days of manual hunting become minutes, and 92% of alerts need no human.",6000],
+   [()=>to("#solves"),"It answers the daily questions: is this build genuine, should it deploy, are we affected, can we trust the AI?",5000],
+   [()=>{to("#incident");setTimeout(()=>window.INCIDENT&&INCIDENT(),900)},"Live incident: an advisory drops, and within seconds we know which services really need to act.",7000],
+   [()=>to("#console"),"Under the hood: watch a real fix turn into rules. Bad rules are rejected at the gate that caught them.",5000],
+   [()=>to(".hero",200),"That's Variantry. Try the live lab to run the real engine in your browser.",4000]];
+  const total=steps.reduce((a,s)=>a+s[2],0);
+  const stop=()=>{run++;box.classList.remove("on")};
+  async function start(){const id=++run;box.classList.add("on");let done=0;
+    for(const [fn,txt,ms] of steps){if(id!==run)return;tt.textContent=txt;fn();
+      const t0=performance.now();while(performance.now()-t0<ms){if(id!==run)return;tp.style.width=((done+performance.now()-t0)/total*100)+"%";await new Promise(r=>setTimeout(r,100))}done+=ms}
+    if(id===run){tt.innerHTML='Thanks for watching. <a href="./lab.html" style="color:var(--au);font-weight:600">Open the live lab →</a>';tp.style.width="100%";setTimeout(()=>id===run&&box.classList.remove("on"),6000)}}
+  $("#tourgo").onclick=start;$("#tourx").onclick=stop;
+  ["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,e=>{if(box.classList.contains("on")&&!box.contains(e.target))stop()},{passive:true}));
+}
 }
 </script>
 <script type="module" src="./v3d.js"></script>
