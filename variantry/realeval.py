@@ -41,7 +41,8 @@ def main(argv=None):
         return 1
     roots = a.corpus if a.corpus is not None else [r for r in DEFAULT_CORPUS if Path(r).exists()]
     corpus = Corpus(roots) if roots else None
-    prop = Proposer(OpenAICompatClient.from_env(), a.audit, Budget(max_calls=len(cases) * 3 + 5))  # first proposal + up to 2 repair rounds per case if a.model else None
+    # budget: first proposal + up to 2 repair rounds per case
+    prop = Proposer(OpenAICompatClient.from_env(), a.audit, Budget(max_calls=len(cases) * 3 + 5)) if a.model else None
     rows, by_cwe = [], defaultdict(list)
     for c in cases:
         d = derive(c["id"], c["pre"], c["post"], corpus, prop, c["cwe"])
